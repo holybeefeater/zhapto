@@ -75,8 +75,9 @@ def main():
         page.wait_for_url("**/cart.html"); settle(); page.click("#nag-later"); page.wait_for_timeout(900)
         page.screenshot(path=str(OUT / "screenshot-1-drip-and-sneaking.png"))
 
+        page.goto(srv.base_url + "/learnpro/payment.html"); settle()
+        page.screenshot(path=str(OUT / "screenshot-2-subscription-trap.png"))
         page.goto(srv.base_url + "/showtix/index.html"); settle()
-        page.screenshot(path=str(OUT / "screenshot-2-scareware-and-timer.png"))
         page.get_by_role("button", name="Book · ₹250").click(); page.wait_for_url("**/seats.html")
         page.get_by_role("button", name="Select seat A1").click()
         page.get_by_role("button", name="Proceed", exact=True).click(); page.wait_for_url("**/checkout.html"); settle()

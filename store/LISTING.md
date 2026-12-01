@@ -1,6 +1,6 @@
 # Chrome Web Store submission: Zhapto
 
-Upload `store/zhapto-1.0.0.zip` (built with `python scripts/package_extension.py --store`). The fields below map one-to-one to the Developer Dashboard. Brave installs from the Chrome Web Store, so one listing covers both browsers.
+Upload `store/zhapto-1.0.1.zip` (built with `python scripts/package_extension.py --store`). The fields below map one-to-one to the Developer Dashboard. Brave installs from the Chrome Web Store, so one listing covers both browsers.
 
 ## Store listing tab
 
@@ -13,30 +13,32 @@ Upload `store/zhapto-1.0.0.zip` (built with `python scripts/package_extension.py
 | **Homepage URL** | https://zhapto.vercel.app/ |
 | **Support URL** | https://github.com/holybeefeater/zhapto/issues |
 | **Store icon** | `extension/icons/icon128.png` (128×128) |
-| **Screenshots** (1280×800) | `screenshot-1-drip-and-sneaking.png`, `screenshot-2-scareware-and-timer.png`, `screenshot-3-shaming-and-untick.png`, `screenshot-4-forced-consent.png`, `screenshot-5-fair-checkout.png` |
+| **Screenshots** (1280×800) | `screenshot-1-drip-and-sneaking.png`, `screenshot-2-subscription-trap.png`, `screenshot-3-shaming-and-untick.png`, `screenshot-4-forced-consent.png`, `screenshot-5-fair-checkout.png` |
 | **Small promo tile** (440×280) | `promo-small-440x280.png` |
 | **Marquee promo tile** (1400×560) | `promo-marquee-1400x560.png` |
 
 ### Description
 
+No brand names: the Chrome Web Store treats lists of other companies' names as keyword spam (rejection "Yellow Argon", 1 Dec 2026).
+
 ```
 Zhapto shows you what a checkout is hiding before you pay.
 
-It reads the checkout page you are on and checks it against the 13 dark patterns listed in Annexure 1 of the CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023: false urgency, basket sneaking, confirm shaming, forced action, subscription traps, interface interference, bait and switch, drip pricing, disguised ads, nagging, trick questions, SaaS billing and rogue malware.
+It reads the checkout page you are on and checks it against the 13 dark patterns listed in the CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023, such as drip pricing, basket sneaking and false urgency.
 
 What it does
-• Marks the trick on the page: pre-ticked add-ons, countdowns that restart, shaming "No thanks" links and tiny decline buttons get a tag with their CCPA number.
-• Tracks the price to Pay: it remembers the price on the product card and shows the bill growing, with every fee that was not shown upfront (handling, small-cart, rain, convenience fees).
-• Unticks sneaked add-ons: one button removes the pass, donation or protection that was ticked for you. It only acts when you press it, and it never pays.
-• Saves evidence: a screenshot and a JSON file of the findings go to your Downloads, ready for a complaint to the National Consumer Helpline.
+• Marks the trick on the page: pre-ticked add-ons, countdowns that restart and shaming "No thanks" links get a tag with their CCPA number.
+• Reads the bill: it puts the item total next to the amount to pay and lists every fee and add-on in between, including fees the product page never showed.
+• Unticks sneaked add-ons with one button. It acts only when you press it and never pays.
+• Saves evidence: a screenshot and a findings file go to your Downloads, ready for a consumer complaint.
 
 Where it runs
-Zepto, Blinkit, Swiggy Instamart, BigBasket, BookMyShow, District, Physics Wallah, Unacademy and upGrad. On any other shop, press "Scan this site" to allow that one site.
+On popular Indian quick-commerce, ticketing and ed-tech websites by default. On any other shop, press "Scan this site" to allow that one site.
 
 Privacy
-Nothing leaves your browser. No account, no server, no analytics, no ads. The first price you saw is kept in session storage and cleared when the browser closes.
+Nothing leaves your browser. No account, no server, no analytics, no ads.
 
-Findings are technical evidence, not a legal determination. Open source: https://github.com/holybeefeater/zhapto
+Findings are technical evidence, not a legal determination.
 ```
 
 ## Privacy practices tab

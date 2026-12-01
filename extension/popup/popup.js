@@ -44,11 +44,11 @@ function renderStatus(tab, s) {
   const c = $("#count");
   c.hidden = false;
   c.textContent = `${count} found`;
-  const d = s.drip;
-  const hidden = d ? d.undisclosed.reduce((t, f) => t + (f.amount || 0), 0) : 0;
+  const b = s.bill;
+  const hidden = b ? (b.undisclosed || []).reduce((t, f) => t + (f.amount || 0), 0) : 0;
   main.innerHTML = `
     <div class="site"><b>${esc(s.title || new URL(tab.url).hostname)}</b><span>${esc(s.url)}</span></div>
-    ${d && d.first_shown != null ? `<div class="meter"><span class="muted">First price → now</span><span class="big">${money(d.first_shown)} → <span class="${d.delta_abs > 0 ? "hl" : ""}">${money(d.final_payable)}</span></span><span class="muted">${hidden ? `${money(hidden)} in fees not shown upfront` : "No hidden fees on this page"}</span></div>` : ""}
+    ${b && b.base != null ? `<div class="meter"><span class="muted">Items → to pay</span><span class="big">${money(b.base)} → <span class="${b.extra > 0 ? "hl" : ""}">${money(b.total)}</span></span><span class="muted">${hidden ? `${money(hidden)} in fees was not on the product page` : b.extra > 0 ? `+${money(b.extra)} in fees and add-ons` : "Nothing charged on top of the items"}</span></div>` : ""}
     ${count ? `<ul>${s.findings.map((f) => `<li><span class="no ${f.confirmed ? "" : "no--review"}">${String(f.no).padStart(2, "0")}</span><span><b>${esc(f.name)}</b><span class="ev">${esc(f.evidence)}</span></span></li>`).join("")}</ul>` : `<p class="pad muted">No dark patterns found on this page.</p>`}
     <div class="actions">
       ${s.untick ? `<button class="btn btn--primary" id="untick">Untick ${s.untick} add-on${s.untick > 1 ? "s" : ""}</button>` : ""}

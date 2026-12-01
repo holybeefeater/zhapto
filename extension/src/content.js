@@ -16,7 +16,8 @@
   async function sset(k, v) { try { await chrome.storage.session.set({ [key(k)]: v }); } catch { /* storage unavailable */ } }
 
   const view = { timersStored: false, dialogsCounted: new Set() };
-  let state = { findings: [], drip: null, total: null, first: null, firstText: "", marks: true, collapsed: false, plan: [] };
+  let state = { findings: [], bill: null, marks: true, collapsed: false, plan: [] };
+  const PRODUCT_TTL_MS = 60 * 60 * 1000; // the product page we remember is the last one, for an hour
 
   // ---------------------------------------------------------------- price next to a clicked "Add/Buy/Book"
   const AMT = /(?:₹|Rs\.?|INR)\s*[\d,]+(?:\.\d{1,2})?/i;
@@ -40,16 +41,12 @@
   }
   document.addEventListener("click", (ev) => {
     const t = ev.target instanceof Element ? ev.target.closest("button, a, [role=button], input[type=submit]") : null;
-    if (!t || t.closest("zhapto-xray") || state.first) return;
+    if (!t || t.closest("zhapto-xray")) return;
     const label = (t.innerText || t.getAttribute("aria-label") || t.value || "").trim();
     if (!E.regex.ADD_INTENT_RE.test(label)) return;
+    // Remember what the product page said, so fees that first appear in the bill can be told apart.
     const near = priceNear(t);
-    const amount = near ? E.parseInr(near.text) : null;
-    if (amount == null) return;
-    state.first = { amount, text: near.text, context: near.context, url: location.href, at: Date.now() };
-    state.firstText = (document.body.innerText || "").slice(0, 30000);
-    sset("first", state.first);
-    sset("firstText", state.firstText);
+    sset("product", { text: (document.body.innerText || "").slice(0, 30000), price: near ? E.parseInr(near.text) : null, url: location.href, at: Date.now() });
   }, true);
 
   // ---------------------------------------------------------------- scanning
@@ -89,14 +86,14 @@
     const findings = E.runScreen(snap);
     const nag = E.naggingFinding(snap, counts);
     if (nag) findings.push(nag);
-    state.first = state.first || (await sget("first", null));
-    state.firstText = state.firstText || (await sget("firstText", ""));
-    const { drip, finding, total } = E.dripFinding(snap, state.first, state.firstText);
+    const product = await sget("product", null);
+    const fresh = product && Date.now() - product.at < PRODUCT_TTL_MS ? product : null;
+    const bill = E.billBreakdown(snap.line_items);
+    const { undisclosed, disclosed, finding } = E.billFinding(snap, bill, fresh ? fresh.text : "");
     if (finding) findings.push(finding);
 
     state.findings = findings;
-    state.drip = drip;
-    state.total = total;
+    state.bill = bill ? { ...bill, undisclosed, disclosed, product_seen: !!fresh } : null;
     state.snap = snap;
     state.plan = planUntick(snap, findings);
     render();
@@ -196,15 +193,26 @@
   function render() {
     mount();
     const list = byPattern(state.findings);
-    const d = state.drip;
-    const hidden = d ? d.undisclosed.reduce((s, f) => s + (f.amount || 0), 0) : 0;
-    const meter = d && d.first_shown != null
-      ? `<div class="meter">
-           <div class="meter__row"><span class="muted">First price → now</span><span class="big">${money(d.first_shown)} → <b class="${d.delta_abs > 0 ? "hl" : ""}">${money(d.final_payable)}</b></span></div>
-           <div class="bar" aria-hidden="true"><i style="width:${Math.min(100, (d.first_shown / Math.max(d.final_payable, d.first_shown)) * 100)}%"></i><i class="bar__hidden" style="width:${Math.min(100, (hidden / Math.max(d.final_payable, 1)) * 100)}%"></i></div>
-           <p class="small mono">${d.delta_abs > 0 ? `+${money(d.delta_abs)} (${d.delta_pct}%)` : "No increase"} · ${hidden ? `${money(hidden)} not shown upfront` : d.disclosed.length ? "fees were shown upfront" : "no extra fees"}</p>
-         </div>`
-      : `<p class="meter meter--empty small">${state.total ? "Price meter starts when you add an item from a product card." : "Add an item and Zhapto keeps its price for the bill."}</p>`;
+    const b = state.bill;
+    const sum = (xs) => xs.reduce((t, f) => t + (f.amount || 0), 0);
+    let meter;
+    if (!b) meter = `<p class="meter meter--empty small">No bill on this page yet. The price meter appears at the cart.</p>`;
+    else if (b.base == null) meter = `<div class="meter"><div class="meter__row"><span class="muted">${esc(b.total_label)}</span><span class="big">${money(b.total)}</span></div></div>`;
+    else {
+      const extras = [...b.fees, ...b.addons];
+      const hidden = sum(b.undisclosed);
+      const note = !extras.length ? "Nothing charged on top of the items."
+        : `+${money(b.extra)}: ${extras.map((f) => `${esc(f.label)} ${money(f.amount)}`).join(", ")}`;
+      const where = !b.fees.length ? "" : !b.product_seen ? "Open the product page first to check which fees it showed."
+        : hidden ? `${money(hidden)} of fees was not on the product page.` : "Every fee was on the product page.";
+      meter = `<div class="meter">
+           <div class="meter__row"><span class="muted">Items → to pay</span><span class="big">${money(b.base)} → <b class="${b.extra > 0 ? "hl" : ""}">${money(b.total)}</b></span></div>
+           <div class="bar" aria-hidden="true"><i style="width:${Math.min(100, (b.base / Math.max(b.total, b.base, 1)) * 100)}%"></i><i class="bar__hidden" style="width:${Math.min(100, (Math.max(b.extra, 0) / Math.max(b.total, 1)) * 100)}%"></i></div>
+           <p class="small mono">${note}</p>
+           ${where ? `<p class="small">${where}</p>` : ""}
+           ${b.consistent ? "" : `<p class="small muted">These lines do not add up to the total; some may be off screen.</p>`}
+         </div>`;
+    }
     const items = list.length
       ? `<ul class="list">${list.map((f) => `<li><button class="item" data-key="${esc(f.pattern)}"><span class="no ${f.confirmed ? "" : "no--review"}">${String(E.PATTERNS[f.pattern].no).padStart(2, "0")}</span><span><b>${esc(E.PATTERNS[f.pattern].name)}</b><span class="ev">${esc(f.confirmed ? f.evidence : "Needs review: " + f.evidence)}</span></span></button></li>`).join("")}</ul>`
       : `<p class="clean">No dark patterns found on this page.</p>`;
@@ -268,7 +276,7 @@
       reply({
         url: location.href, title: document.title,
         findings: byPattern(state.findings).map((f) => ({ pattern: f.pattern, no: E.PATTERNS[f.pattern].no, name: E.PATTERNS[f.pattern].name, evidence: f.evidence, confirmed: f.confirmed })),
-        drip: state.drip, untick: state.plan.length, marks: state.marks,
+        bill: state.bill, untick: state.plan.length, marks: state.marks,
       });
     } else if (msg?.type === "zx:untick") { untick().then((done) => reply({ done })); return true; }
     else if (msg?.type === "zx:marks") { state.marks = !state.marks; render(); reply({ marks: state.marks }); }
@@ -278,7 +286,7 @@
         tool: "Zhapto extension 1.0", standard: "CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (Annexure 1)",
         captured_at: new Date().toISOString(), url: location.href, title: document.title,
         findings: state.findings.map(({ idx, ...f }) => ({ ...f, name: E.PATTERNS[f.pattern].name, annexure: E.PATTERNS[f.pattern].no })),
-        drip: state.drip, first_price: state.first, line_items: s.line_items || [], dialogs: s.dialogs || [], timers: s.timers || [],
+        bill: state.bill, line_items: s.line_items || [], dialogs: s.dialogs || [], timers: s.timers || [],
         note: "Captured locally by the Zhapto extension. Technical evidence, not a legal finding.",
       });
     }

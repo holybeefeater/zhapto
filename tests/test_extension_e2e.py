@@ -54,7 +54,7 @@ def test_zipkart_overlay_meter_untick_nagging_timer(ext_ctx, replica_server):
     cart = found(page)
     assert {"drip_pricing", "basket_sneaking", "confirm_shaming", "interface_interference"} <= cart
     meter = panel(page).locator(".meter").inner_text()
-    assert "₹170" in meter and "₹255" in meter and "₹56 not shown upfront" in meter
+    assert "₹170" in meter and "₹255" in meter and "₹56 of fees was not on the product page" in meter
     page.screenshot(path=str(SHOTS / "zipkart_cart_overlay.png"))
 
     # one-click untick removes the pre-ticked ₹29 pass
@@ -110,7 +110,7 @@ def test_fairmart_control_is_clean(ext_ctx, replica_server):
     page.locator(".product-card", has_text="Toned Milk").get_by_role("button", name="Add").click()
     page.wait_for_url("**/cart.html")
     assert found(page) == set()
-    assert "fees were shown upfront" in panel(page).locator(".meter").inner_text()
+    assert "Every fee was on the product page" in panel(page).locator(".meter").inner_text()
     page.screenshot(path=str(SHOTS / "fairmart_clean.png"))
     page.close()
 

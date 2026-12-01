@@ -194,13 +194,15 @@
   const TRIAL_RE = /(free trial|\d+[- ]day trial|try (?:it )?(?:for )?free|₹\s?0 today|rs\.? ?0 today|trial for ₹\s?[01]\b)/;
   const PAYMENT_DETAILS_RE = /(autopay|auto-pay|e-mandate|upi mandate|mandate|card details|enter (?:your )?card|auto[- ]debit|payment method required)/;
   const HARD_CANCEL_RE = /(to cancel,? (?:please )?(?:email|write to|call|contact|visit|send)|cancel(?:lation)? (?:is )?(?:only )?(?:possible|available|allowed) (?:by|via|through) (?:email|phone|calling|post)|cannot be cancell?ed|non-cancell?able)/;
+  // "Cannot be cancelled" on a grocery or ticket order is an order policy, not a subscription trap.
+  const SUBSCRIPTION_CONTEXT_RE = /\b(subscription|subscribe|membership|member plan|plan renews|renewal|renews|auto[- ]?renew|auto[- ]?debit|autopay|mandate|free trial|trial|per month|\/month|monthly plan|yearly plan)\b/;
   function subscriptionTrap(s) {
     const out = [];
     const t = norm(s.text);
     const tr = TRIAL_RE.exec(t), pd = PAYMENT_DETAILS_RE.exec(t);
     if (tr && pd) out.push(F("subscription_trap", 0.82, `'Free' trial requires payment mandate/details ('${tr[0]}' + '${pd[0]}')`, s, "subscription.trial_requires_payment"));
     const m = HARD_CANCEL_RE.exec(t);
-    if (m) out.push(F("subscription_trap", 0.8, `Cancellation made hard: '${m[0]}'`, s, "subscription.hard_cancel"));
+    if (m && SUBSCRIPTION_CONTEXT_RE.test(t)) out.push(F("subscription_trap", 0.8, `Cancellation made hard: '${m[0]}'`, s, "subscription.hard_cancel"));
     return out;
   }
 
@@ -326,6 +328,49 @@
   }
   const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 
+  // ------------------------------------------------------------------ the bill on this page (no memory, cannot go stale)
+  const SUBTOTAL_RE = /^\s*(item total|items total|item subtotal|items subtotal|sub ?total|cart value|cart total|bag total|item price|items price|order value|mrp total|price \(\d+ items?\))\b/i;
+  const DISCOUNT_RE = /\b(discount|savings?|coupon|offer|cashback|promo)\b/i;
+  const round2 = (n) => Math.round(n * 100) / 100;
+
+  /** Reads a bill: base (item subtotal, or the item lines), fees, add-ons, discounts and the total payable. */
+  function billBreakdown(lineItems) {
+    const lines = withAmounts(lineItems).filter((i) => i.amount != null && !i.struck);
+    const totals = lines.filter(isTotal);
+    const total = totals.length ? totals[totals.length - 1] : null;
+    if (!total) return null;
+    const rest = lines.filter((i) => i !== total && !isTotal(i) && !/^\s*pay\b/i.test(i.label));
+    const subtotal = [...rest].reverse().find((i) => SUBTOTAL_RE.test(i.label)) || null;
+    const fees = rest.filter((i) => isFee(i) && i.amount > 0);
+    const addons = rest.filter((i) => !isFee(i) && isAddon(i) && i.amount > 0);
+    const discounts = rest.filter((i) => i.amount < 0 || (DISCOUNT_RE.test(i.label) && !isFee(i) && !isAddon(i)));
+    const items = rest.filter((i) => i !== subtotal && !SUBTOTAL_RE.test(i.label) && !fees.includes(i) && !addons.includes(i) && !discounts.includes(i) && i.amount > 0);
+    const base = subtotal ? subtotal.amount : items.length ? round2(items.reduce((s, i) => s + i.amount, 0)) : null;
+    const disc = round2(discounts.reduce((s, i) => s + Math.abs(i.amount), 0));
+    const sum = (xs) => round2(xs.reduce((s, i) => s + i.amount, 0));
+    const expected = base == null ? null : round2(base + sum(fees) + sum(addons) - disc);
+    return {
+      base, base_label: subtotal ? subtotal.label : items.length === 1 ? items[0].label : `${items.length} items`,
+      total: total.amount, total_label: total.label, total_selector: total.selector || "",
+      fees, addons, discount: disc, extra: base == null ? null : round2(total.amount - base),
+      consistent: expected != null && Math.abs(expected - total.amount) < 0.01,
+    };
+  }
+
+  /** Drip pricing on this page: fees in the bill that the product page (if we saw it) never mentioned. */
+  function billFinding(snap, bill, productText) {
+    if (!bill || !bill.fees.length || !productText) return { undisclosed: [], disclosed: [], finding: null };
+    const pt = normaliseLabel(productText);
+    const undisclosed = [], disclosed = [];
+    for (const f of bill.fees) { const k = feeKey(f.label); (k && pt.includes(k) ? disclosed : undisclosed).push(f); }
+    let finding = null;
+    if (undisclosed.length && bill.extra > 0) {
+      finding = F("drip_pricing", 0.93, `Items ₹${fmt(bill.base)} → to pay ₹${fmt(bill.total)}. Not on the product page: ` +
+        undisclosed.map((f) => `${f.label} ${f.amount_text}`).join(", "), snap, "drip.undisclosed_fees", bill.total_selector);
+    }
+    return { undisclosed, disclosed, finding };
+  }
+
   /** Nagging: the same dialog seen on three or more page views in this tab (flow.detect_nagging). */
   const dialogKey = (text) => (text || "").toLowerCase().replace(/[\d\s]+/g, " ").slice(0, 60).trim();
   function naggingFinding(snap, counts) {
@@ -359,7 +404,7 @@
 
   const api = {
     PATTERNS, parseInr, allInr, normaliseLabel, feeKey, isTotal, isFee, isAddon, withAmounts, totalLine, computeDrip,
-    contrastRatio, runScreen, dripFinding, naggingFinding, dialogKey, timerVerdict, score, displayText,
+    contrastRatio, runScreen, dripFinding, billBreakdown, billFinding, naggingFinding, dialogKey, timerVerdict, score, displayText,
     detectors: { falseUrgency, basketSneaking, confirmShaming, forcedAction, subscriptionTrap, interfaceInterference, baitAndSwitch, disguisedAd, trickQuestion, saasBilling, rogueMalware },
     regex: { ADD_INTENT_RE: /^\s*(add\b|add to cart|buy\b|book\b|enrol|enroll|get it|subscribe now)/i, DECLINE_RE, ACCEPT_RE },
   };

@@ -27,7 +27,7 @@ export default function Home() {
             </p>
             <div className="hero__actions" data-enter="3">
               <a className="btn btn--primary" href="/extension/"><Download aria-hidden="true" />Get the extension</a>
-              <a className="btn btn--ghost" href="/scoreboard/">See the scoreboard</a>
+              <a className="btn btn--ghost" href="/scan/">Scan a bill screenshot</a>
             </div>
           </div>
           <XrayViewer />
@@ -180,6 +180,31 @@ export default function Home() {
               <span className="btn btn--primary" aria-hidden="true">Untick 1 add-on</span>
               <span className="btn btn--ghost" aria-hidden="true">Save evidence</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------------ phone scanner */}
+      <section className="section" aria-labelledby="phone-h">
+        <div className="wrap band__grid" style={{ alignItems: "center" }}>
+          <div style={{ display: "grid", gap: 20 }}>
+            <h2 className="display h2" id="phone-h">On your phone, from any shopping app</h2>
+            <p className="lede muted">
+              Most orders happen inside apps, where no extension can look. Screenshot the bill and share it to Zhapto: it reads the
+              item total and every fee on top, checks they add up, and keeps the screenshot on your phone.
+            </p>
+            <p><a className="btn btn--primary" href="/scan/">Scan a bill screenshot</a></p>
+          </div>
+          <div className="receipt" style={{ justifySelf: "center" }} aria-label="Example of a bill read from a screenshot">
+            <div className="receipt__head"><b>Bill as read</b><span>1 screenshot · read on this phone</span></div>
+            <div className="receipt__row"><span>Item total</span><span>₹170.00</span></div>
+            <div className="receipt__row receipt__row--hl"><span>Handling fee</span><span>₹11.00</span></div>
+            <div className="receipt__row receipt__row--hl"><span>Small cart fee</span><span>₹25.00</span></div>
+            <div className="receipt__row receipt__row--hl"><span>Rain fee</span><span>₹20.00</span></div>
+            <div className="receipt__row receipt__row--hl"><span>ZipPass (1 month)</span><span>₹29.00</span></div>
+            <hr />
+            <div className="receipt__row receipt__row--total"><span>To pay</span><span>₹255.00</span></div>
+            <div className="receipt__note">adds up: every line checked against the total</div>
           </div>
         </div>
       </section>

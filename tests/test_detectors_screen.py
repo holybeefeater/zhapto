@@ -124,7 +124,7 @@ def test_forced_negative(snap):
     ("Start your 7-day free trial. Set up UPI AutoPay mandate now.", "subscription.trial_requires_payment"),
     ("Try it free — enter card details to begin", "subscription.trial_requires_payment"),
     ("To cancel, email support@x.example 7 days before renewal", "subscription.hard_cancel"),
-    ("Cancellation is only possible by calling our helpline", "subscription.hard_cancel"),
+    ("Membership renews monthly. Cancellation is only possible by calling our helpline", "subscription.hard_cancel"),
 ])
 def test_subscription_trap_positive(text, rule):
     f = _only(detect_subscription_trap(S(text)), P.SUBSCRIPTION_TRAP)
@@ -132,7 +132,9 @@ def test_subscription_trap_positive(text, rule):
 
 
 @pytest.mark.parametrize("text", ["Cancel anytime in one tap from your account", "Free delivery with card payments",
-                                  "Monthly plan ₹199, pay with UPI"])
+                                  "Monthly plan ₹199, pay with UPI",
+                                  "Orders cannot be cancelled once packed. Handling fee ₹9.",  # order policy, not a subscription
+                                  "Tickets once booked cannot be cancelled"])
 def test_subscription_trap_negative(text):
     assert detect_subscription_trap(S(text)) == []
 

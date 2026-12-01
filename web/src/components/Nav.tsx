@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Wordmark } from "./Logo";
 
 const LINKS = [
+  { href: "/scan/", label: "Scan a bill" },
   { href: "/scoreboard/", label: "Scoreboard" },
   { href: "/#patterns", label: "Patterns" },
   { href: "/extension/", label: "Extension" },

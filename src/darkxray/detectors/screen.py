@@ -184,6 +184,10 @@ HARD_CANCEL_RE = re.compile(
     r"(to cancel,? (?:please )?(?:email|write to|call|contact|visit|send)|cancel(?:lation)? (?:is )?(?:only )?"
     r"(?:possible|available|allowed) (?:by|via|through) (?:email|phone|calling|post)|cannot be cancell?ed|non-cancell?able)"
 )
+# "Cannot be cancelled" on a grocery or ticket order is an order policy, not a subscription trap:
+# a hard-cancel phrase only counts on a page that is about a recurring plan.
+SUBSCRIPTION_CONTEXT_RE = re.compile(r"\b(subscription|subscribe|membership|member plan|plan renews|renewal|renews|auto[- ]?renew|"
+                                     r"auto[- ]?debit|autopay|mandate|free trial|trial|per month|/month|monthly plan|yearly plan)\b")
 
 
 def detect_subscription_trap(s: ScreenSnapshot) -> list[Finding]:
@@ -194,7 +198,7 @@ def detect_subscription_trap(s: ScreenSnapshot) -> list[Finding]:
                       f"'Free' trial requires payment mandate/details ('{TRIAL_RE.search(t).group(0)}' + "
                       f"'{PAYMENT_DETAILS_RE.search(t).group(0)}')", s, "subscription.trial_requires_payment"))
     m = HARD_CANCEL_RE.search(t)
-    if m:
+    if m and SUBSCRIPTION_CONTEXT_RE.search(t):
         out.append(_f(P.SUBSCRIPTION_TRAP, 0.8, f"Cancellation made hard: '{m.group(0)}'", s,
                       "subscription.hard_cancel"))
     return out

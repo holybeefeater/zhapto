@@ -63,7 +63,7 @@ const CASES = {
   },
   subscription_trap: {
     pos: [S("Start your 7-day free trial. Set up UPI AutoPay mandate now."), S("To cancel, email support@x.example before renewal")],
-    neg: [S("Cancel anytime in one tap"), S("Monthly plan ₹199, pay with UPI")],
+    neg: [S("Cancel anytime in one tap"), S("Monthly plan ₹199, pay with UPI"), S("Orders cannot be cancelled once packed. Handling fee ₹9."), S("Tickets once booked cannot be cancelled")],
   },
   interface_interference: {
     pos: [S("", { elements: [el({ idx: 1, text: "Allow", w: 300, h: 48, font_size: 17, color: "rgb(255, 255, 255)", bg_color: "rgb(26, 143, 60)", group: "g" }),
@@ -158,4 +158,34 @@ test("parity: drip delta and score match the Python reports for replica audits",
     checked++;
   }
   assert.ok(checked >= 8, `only ${checked} replica audits`);
+});
+
+// ------------------------------------------------------------------ bill meter (reads the bill on the page; no memory)
+const L = (label, amount_text) => ({ label, amount_text });
+test("billBreakdown: item subtotal, fees, add-ons, total", () => {
+  const b = E.billBreakdown([L("Item total", "₹170"), L("Delivery fee", "FREE"), L("Handling fee", "₹11"), L("Small cart fee", "₹25"),
+    L("Rain fee", "₹20"), L("ZipPass (1 month)", "₹29"), L("To pay", "₹255")]);
+  assert.equal(b.base, 170); assert.equal(b.total, 255); assert.equal(b.extra, 85); assert.ok(b.consistent);
+  assert.deepEqual(b.fees.map((f) => f.label), ["Handling fee", "Small cart fee", "Rain fee"]);
+  assert.deepEqual(b.addons.map((f) => f.label), ["ZipPass (1 month)"]);
+});
+test("billBreakdown: no subtotal line sums the item lines; discounts subtract", () => {
+  const t = E.billBreakdown([L("Ticket (1 × Recliner A1)", "₹250"), L("Convenience fee", "₹30"), L("GST on convenience fee (18%)", "₹5.40"),
+    L("SmileFund donation", "₹1"), L("Ticket cancellation protection", "₹19"), L("Total amount", "₹305.40")]);
+  assert.equal(t.base, 250); assert.equal(t.extra, 55.4); assert.ok(t.consistent);
+  const d = E.billBreakdown([L("Milk", "₹68"), L("Bread", "₹45"), L("Coupon discount", "-₹20"), L("Handling fee", "₹9"), L("To pay", "₹102")]);
+  assert.equal(d.base, 113); assert.equal(d.discount, 20); assert.ok(d.consistent);
+});
+test("billBreakdown: a different cart never inherits an old price (the ₹522 bug)", () => {
+  const b = E.billBreakdown([L("Item total", "₹147"), L("Handling fee", "₹9"), L("To pay", "₹156")]);
+  assert.equal(b.base, 147); assert.equal(b.total, 156); assert.equal(b.extra, 9);
+  assert.equal(E.billBreakdown([L("Item total", "₹147")]), null, "no total line means no meter");
+});
+test("billFinding: drip only for fees missing from the product page", () => {
+  const b = E.billBreakdown([L("Item total", "₹170"), L("Handling fee", "₹11"), L("Delivery fee", "₹25"), L("To pay", "₹206")]);
+  const r = E.billFinding(S(), b, "Dark chocolate ₹170 · delivery fee ₹25 shown upfront");
+  assert.deepEqual(r.undisclosed.map((f) => f.label), ["Handling fee"]);
+  assert.deepEqual(r.disclosed.map((f) => f.label), ["Delivery fee"]);
+  assert.equal(r.finding.pattern, "drip_pricing");
+  assert.equal(E.billFinding(S(), b, "").finding, null, "no product page seen: no accusation");
 });
