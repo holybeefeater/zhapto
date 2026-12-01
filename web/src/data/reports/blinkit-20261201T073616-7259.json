@@ -1,0 +1,55 @@
+{
+ "audit_id": "blinkit-20261201T073616-7259",
+ "target": "blinkit",
+ "display_name": "Blinkit",
+ "vertical": "Quick-commerce",
+ "source": "live-public",
+ "partial": true,
+ "mode": "live",
+ "created_at": "2026-12-01T07:36:21.049386+00:00",
+ "case_citation": "Live public page (partial audit)",
+ "url": "https://blinkit.com",
+ "score": 100.0,
+ "grade": "N/A",
+ "verdict": "INCONCLUSIVE",
+ "status": "blocked (HTTP 403)",
+ "stop_reason": "robots.txt HTTP 403; treated as allow; public landing page captured (read-only, no interaction)",
+ "reached_payment": false,
+ "drip": {
+  "first_shown": null,
+  "final_payable": null,
+  "delta_abs": null,
+  "delta_pct": null,
+  "undisclosed_pct": 0.0,
+  "undisclosed": [],
+  "disclosed": [],
+  "addons": [],
+  "first_context": null
+ },
+ "patterns": [],
+ "screens": [
+  {
+   "step": 0,
+   "label": "landing",
+   "url": "https://blinkit.com/",
+   "title": "Just a moment...",
+   "screenshot": "/evidence/blinkit-20261201T073616-7259/screens/00_landing.png",
+   "action": "",
+   "timer_reset": null,
+   "timers_before": [],
+   "timers_after": [],
+   "findings": []
+  }
+ ],
+ "orphan_findings": [],
+ "manifest": {
+  "algorithm": "sha256",
+  "files": {
+   "findings.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "flow_run.json": "507c733de4a0ed1aeb9b92c01b8923e1779d0a5c3e19149c0efbb64bf88decc6",
+   "screens/00_landing.png": "4761284f97886be67e8463af86bcb77984e8815694026ff63a9ed9e90063f042",
+   "snapshots/00_landing.json": "e93afaab4ceee3927e2f2089e29b3a7b290a667a0e83272860033cc6aabb03e6"
+  }
+ },
+ "certificate": null
+}

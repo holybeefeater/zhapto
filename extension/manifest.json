@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Zhapto: checkout x-ray",
+  "short_name": "Zhapto",
+  "version": "1.0.0",
+  "description": "Marks the 13 CCPA dark patterns inside Indian checkouts, tracks the first price against the bill, and unticks sneaked add-ons. Nothing leaves your browser.",
+  "minimum_chrome_version": "116",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_title": "Zhapto x-ray", "default_popup": "popup/popup.html", "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" } },
+  "background": { "service_worker": "src/background.js" },
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "*://*.zeptonow.com/*", "*://*.blinkit.com/*", "*://*.swiggy.com/*", "*://*.bigbasket.com/*",
+    "*://*.bookmyshow.com/*", "*://*.district.in/*", "*://*.pw.live/*", "*://*.unacademy.com/*", "*://*.upgrad.com/*",
+    "http://127.0.0.1/*", "http://localhost/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.zeptonow.com/*", "*://*.blinkit.com/*", "*://*.swiggy.com/*", "*://*.bigbasket.com/*",
+        "*://*.bookmyshow.com/*", "*://*.district.in/*", "*://*.pw.live/*", "*://*.unacademy.com/*", "*://*.upgrad.com/*",
+        "http://127.0.0.1/*", "http://localhost/*"
+      ],
+      "js": ["src/engine.js", "src/snapshot.js", "src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["src/overlay.css", "fonts/*.woff2"], "matches": ["<all_urls>"] }
+  ]
+}

@@ -1,0 +1,308 @@
+/* Zhapto content script: observes the checkout, runs the engine, draws the x-ray overlay.
+ * Nothing leaves the browser: state lives in chrome.storage.session (cleared when the browser closes). */
+(function () {
+  "use strict";
+  if (window.__zhaptoLoaded) return;
+  window.__zhaptoLoaded = true;
+  const E = globalThis.ZhaptoEngine;
+  const NS = "zx";
+
+  // ---------------------------------------------------------------- session state (per tab + site)
+  let tabId = "t";
+  const key = (k) => `${NS}:${tabId}:${location.origin}:${k}`;
+  async function sget(k, dflt) {
+    try { const o = await chrome.storage.session.get(key(k)); return o[key(k)] ?? dflt; } catch { return dflt; }
+  }
+  async function sset(k, v) { try { await chrome.storage.session.set({ [key(k)]: v }); } catch { /* storage unavailable */ } }
+
+  const view = { timersStored: false, dialogsCounted: new Set() };
+  let state = { findings: [], drip: null, total: null, first: null, firstText: "", marks: true, collapsed: false, plan: [] };
+
+  // ---------------------------------------------------------------- price next to a clicked "Add/Buy/Book"
+  const AMT = /(?:₹|Rs\.?|INR)\s*[\d,]+(?:\.\d{1,2})?/i;
+  function isStruck(n) {
+    for (let i = 0; i < 3 && n && n.nodeType === 1; i++, n = n.parentElement) {
+      if (["DEL", "S", "STRIKE"].includes(n.tagName)) return true;
+      if ((getComputedStyle(n).textDecorationLine || "").includes("line-through")) return true;
+    }
+    return false;
+  }
+  function priceNear(el) {
+    const own = (el.innerText || "").match(AMT);
+    if (own) return { text: own[0], context: ((el.parentElement || el).innerText || "").replace(/\s+/g, " ").trim().slice(0, 300) };
+    let n = el.parentElement;
+    for (let i = 0; i < 6 && n; i++, n = n.parentElement) {
+      const leaves = Array.from(n.querySelectorAll("*")).filter((x) => x.children.length === 0 && AMT.test(x.innerText || ""));
+      const ok = leaves.filter((x) => !isStruck(x) && x !== el && !x.closest("button"));
+      if (ok.length) return { text: ok[0].innerText.trim(), context: (n.innerText || "").replace(/\s+/g, " ").trim().slice(0, 300) };
+    }
+    return null;
+  }
+  document.addEventListener("click", (ev) => {
+    const t = ev.target instanceof Element ? ev.target.closest("button, a, [role=button], input[type=submit]") : null;
+    if (!t || t.closest("zhapto-xray") || state.first) return;
+    const label = (t.innerText || t.getAttribute("aria-label") || t.value || "").trim();
+    if (!E.regex.ADD_INTENT_RE.test(label)) return;
+    const near = priceNear(t);
+    const amount = near ? E.parseInr(near.text) : null;
+    if (amount == null) return;
+    state.first = { amount, text: near.text, context: near.context, url: location.href, at: Date.now() };
+    state.firstText = (document.body.innerText || "").slice(0, 30000);
+    sset("first", state.first);
+    sset("firstText", state.firstText);
+  }, true);
+
+  // ---------------------------------------------------------------- scanning
+  async function scan() {
+    let snap;
+    try { snap = globalThis.zhaptoSnapshot(); } catch { return; }
+    snap.step = 0;
+    const now = Date.now();
+
+    // timers: compare with the last page view of the same countdown
+    const timers = await sget("timers", {});
+    const resets = [];
+    for (const t of snap.timers || []) {
+      t.seconds = timerSeconds(t.text);
+      const prev = timers[t.key];
+      if (E.timerVerdict(prev, t, now)) resets.push({ prev, cur: t });
+    }
+    if (!view.timersStored) {
+      for (const t of snap.timers || []) if (t.seconds != null && !timers[t.key]) timers[t.key] = { seconds: t.seconds, t: now, text: t.text };
+      if ((snap.timers || []).length) { view.timersStored = true; await sset("timers", timers); }
+    }
+    if (resets.length) {
+      snap.timer_reset = true;
+      snap.timers_before = resets.map((r) => ({ text: r.prev.text }));
+      snap.timers = resets.map((r) => r.cur);
+    }
+
+    // dialogs: count each one once per page view
+    const counts = await sget("dialogs", {});
+    let changed = false;
+    for (const d of snap.dialogs || []) {
+      const k = E.dialogKey(d.text);
+      if (k && !view.dialogsCounted.has(k)) { view.dialogsCounted.add(k); counts[k] = (counts[k] || 0) + 1; changed = true; }
+    }
+    if (changed) await sset("dialogs", counts);
+
+    const findings = E.runScreen(snap);
+    const nag = E.naggingFinding(snap, counts);
+    if (nag) findings.push(nag);
+    state.first = state.first || (await sget("first", null));
+    state.firstText = state.firstText || (await sget("firstText", ""));
+    const { drip, finding, total } = E.dripFinding(snap, state.first, state.firstText);
+    if (finding) findings.push(finding);
+
+    state.findings = findings;
+    state.drip = drip;
+    state.total = total;
+    state.snap = snap;
+    state.plan = planUntick(snap, findings);
+    render();
+    try { chrome.runtime.sendMessage({ type: "zx:badge", count: new Set(findings.map((f) => f.pattern)).size }); } catch { /* reloaded extension */ }
+  }
+
+  function timerSeconds(text) {
+    const m = /(?:(\d{1,2})d\s*)?(?:(\d{1,2}):)?(\d{1,2}):(\d{2})/.exec(text || "");
+    if (!m) return null;
+    const [d, h, mi, s] = m.slice(1).map((g) => (g ? parseInt(g, 10) : 0));
+    return ((d * 24 + h) * 60 + mi) * 60 + s;
+  }
+
+  // ---------------------------------------------------------------- untick sneaked add-ons
+  const DECLINE = /^(no\b|no thanks|skip|not now|remove|decline|i'll take|i will take)/i;
+  function resolve(f) {
+    if (f.idx != null) { const el = document.querySelector(`[data-zx-idx="${f.idx}"]`); if (el) return el; }
+    if (f.selector) { try { return document.querySelector(f.selector); } catch { return null; } }
+    return null;
+  }
+  function planUntick(snap, findings) {
+    const plan = [];
+    const used = new Set();
+    for (const f of findings.filter((x) => x.pattern === "basket_sneaking")) {
+      const el = resolve(f);
+      if (!el) continue;
+      if ((el.type === "checkbox" || el.getAttribute("role") === "switch" || el.getAttribute("role") === "checkbox")) {
+        plan.push({ el, label: f.evidence.replace(/^.*?'(.*)'.*$/, "$1") }); used.add(el);
+      } else if (el.type === "radio" && el.name) {
+        const alt = Array.from(document.querySelectorAll(`input[type=radio][name="${CSS.escape(el.name)}"]`)).find((r) => r !== el && E.parseInr(labelOf(r)) == null);
+        if (alt) { plan.push({ el: alt, label: labelOf(el) }); used.add(alt); }
+      }
+    }
+    // add-ons that sit in the bill with only a decline button to remove them (e.g. "No, I'll take the risk")
+    const covered = new Set(plan.flatMap((p) => (p.label.toLowerCase().match(/[a-z]{4,}/g) || [])));
+    const addons = E.withAmounts(snap.line_items).filter((it) => it.amount > 0 && E.isAddon(it));
+    for (const it of addons) {
+      const words = (it.label.toLowerCase().match(/[a-z]{4,}/g) || []);
+      if (words.some((w) => covered.has(w))) continue; // already removed by unticking its checkbox
+      const btn = Array.from(document.querySelectorAll("button, a, [role=button]")).find((b) => {
+        if (used.has(b) || b.closest("zhapto-xray") || !DECLINE.test((b.innerText || "").trim())) return false;
+        const ctx = (b.closest("section, article, form, div")?.innerText || "").toLowerCase();
+        return words.some((w) => ctx.includes(w));
+      });
+      if (btn && !plan.some((p) => p.el === btn)) { plan.push({ el: btn, label: it.label }); used.add(btn); }
+    }
+    return plan;
+  }
+  function labelOf(input) {
+    if (input.labels && input.labels.length) return input.labels[0].innerText.trim();
+    return (input.closest("label")?.innerText || input.getAttribute("aria-label") || "").trim();
+  }
+  async function untick() {
+    const done = [];
+    for (const step of state.plan) {
+      if (!document.contains(step.el)) continue;
+      if (step.el.type === "checkbox" && !step.el.checked) continue;
+      step.el.click();
+      done.push(step.label);
+    }
+    await new Promise((r) => setTimeout(r, 400));
+    await scan();
+    return done;
+  }
+
+  // ---------------------------------------------------------------- overlay (shadow DOM)
+  const host = document.createElement("zhapto-xray");
+  host.style.cssText = "all: initial; position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 2147483646;";
+  const shadow = host.attachShadow({ mode: "open" });
+  const fontCss = document.createElement("style");
+  fontCss.textContent = `
+    @font-face { font-family: "Zhapto Display"; font-weight: 900; font-display: swap; src: url("${chrome.runtime.getURL("fonts/display-900.woff2")}") format("woff2"); }
+    @font-face { font-family: "Zhapto Text"; font-weight: 100 900; font-display: swap; src: url("${chrome.runtime.getURL("fonts/text.woff2")}") format("woff2"); }
+    @font-face { font-family: "Zhapto Mono"; font-weight: 100 900; font-display: swap; src: url("${chrome.runtime.getURL("fonts/mono.woff2")}") format("woff2"); }
+    @font-face { font-family: "Zhapto Display"; font-weight: 900; font-display: swap; src: url("${chrome.runtime.getURL("fonts/display-900-ext.woff2")}") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0, U+2113, U+A720-A7FF; }
+    @font-face { font-family: "Zhapto Text"; font-weight: 100 900; font-display: swap; src: url("${chrome.runtime.getURL("fonts/text-ext.woff2")}") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0, U+2113, U+A720-A7FF; }
+    @font-face { font-family: "Zhapto Mono"; font-weight: 100 900; font-display: swap; src: url("${chrome.runtime.getURL("fonts/mono-ext.woff2")}") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0, U+2113, U+A720-A7FF; }`;
+  shadow.innerHTML = `<link rel="stylesheet" href="${chrome.runtime.getURL("src/overlay.css")}"><div class="marks" part="marks"></div><aside class="panel" aria-label="Zhapto x-ray"></aside>`;
+  const marksEl = shadow.querySelector(".marks");
+  const panelEl = shadow.querySelector(".panel");
+
+  function mount() {
+    if (!document.documentElement.contains(host)) document.documentElement.appendChild(host);
+    if (!fontCss.isConnected) (document.head || document.documentElement).appendChild(fontCss);
+  }
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const money = (n) => (n == null ? "–" : "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 }));
+  const MARK_SVG = `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="1.5" fill="none" stroke="#E3ECEE" stroke-width="2"/><path d="M8 22l3-3 3 3 3-3 3 3 3-3 1 1" fill="none" stroke="#FFD60A" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h11M8 14h7" stroke="#9CB0B7" stroke-width="2"/><path d="M22 6v20" stroke="#FF3EA5" stroke-width="2"/></svg>`;
+
+  function byPattern(findings) {
+    const m = new Map();
+    for (const f of findings) { const cur = m.get(f.pattern); if (!cur || f.confidence > cur.confidence) m.set(f.pattern, f); }
+    return [...m.values()].sort((a, b) => E.PATTERNS[a.pattern].no - E.PATTERNS[b.pattern].no);
+  }
+
+  function render() {
+    mount();
+    const list = byPattern(state.findings);
+    const d = state.drip;
+    const hidden = d ? d.undisclosed.reduce((s, f) => s + (f.amount || 0), 0) : 0;
+    const meter = d && d.first_shown != null
+      ? `<div class="meter">
+           <div class="meter__row"><span class="muted">First price → now</span><span class="big">${money(d.first_shown)} → <b class="${d.delta_abs > 0 ? "hl" : ""}">${money(d.final_payable)}</b></span></div>
+           <div class="bar" aria-hidden="true"><i style="width:${Math.min(100, (d.first_shown / Math.max(d.final_payable, d.first_shown)) * 100)}%"></i><i class="bar__hidden" style="width:${Math.min(100, (hidden / Math.max(d.final_payable, 1)) * 100)}%"></i></div>
+           <p class="small mono">${d.delta_abs > 0 ? `+${money(d.delta_abs)} (${d.delta_pct}%)` : "No increase"} · ${hidden ? `${money(hidden)} not shown upfront` : d.disclosed.length ? "fees were shown upfront" : "no extra fees"}</p>
+         </div>`
+      : `<p class="meter meter--empty small">${state.total ? "Price meter starts when you add an item from a product card." : "Add an item and Zhapto keeps its price for the bill."}</p>`;
+    const items = list.length
+      ? `<ul class="list">${list.map((f) => `<li><button class="item" data-key="${esc(f.pattern)}"><span class="no ${f.confirmed ? "" : "no--review"}">${String(E.PATTERNS[f.pattern].no).padStart(2, "0")}</span><span><b>${esc(E.PATTERNS[f.pattern].name)}</b><span class="ev">${esc(f.confirmed ? f.evidence : "Needs review: " + f.evidence)}</span></span></button></li>`).join("")}</ul>`
+      : `<p class="clean">No dark patterns found on this page.</p>`;
+    panelEl.dataset.collapsed = String(state.collapsed);
+    panelEl.innerHTML = `
+      <header class="head">
+        <span class="brand">${MARK_SVG}<span>Zhapto</span></span>
+        <span class="count ${list.length ? "" : "count--zero"}">${list.length} found</span>
+        <button class="icon" data-act="collapse" aria-expanded="${!state.collapsed}" aria-label="${state.collapsed ? "Open" : "Minimise"} Zhapto panel">${state.collapsed ? "+" : "–"}</button>
+      </header>
+      <div class="body">
+        ${meter}
+        ${items}
+        <footer class="foot">
+          ${state.plan.length ? `<button class="btn btn--primary" data-act="untick">Untick ${state.plan.length} add-on${state.plan.length > 1 ? "s" : ""}</button>` : ""}
+          <button class="btn" data-act="marks">${state.marks ? "Hide marks" : "Show marks"}</button>
+        </footer>
+      </div>`;
+    drawMarks();
+  }
+
+  function drawMarks() {
+    marksEl.innerHTML = "";
+    if (!state.marks) return;
+    const byEl = new Map(); // one mark per element, every pattern it carries in one tag
+    for (const f of state.findings) {
+      const el = resolve(f);
+      if (!el || !el.getBoundingClientRect) continue;
+      if (!byEl.has(el)) byEl.set(el, []);
+      if (!byEl.get(el).some((x) => x.pattern === f.pattern)) byEl.get(el).push(f);
+    }
+    for (const [el, fs] of byEl) {
+      const r = el.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) continue;
+      fs.sort((a, b) => E.PATTERNS[a.pattern].no - E.PATTERNS[b.pattern].no);
+      const confirmed = fs.some((f) => f.confirmed);
+      const m = document.createElement("div");
+      m.className = `mark ${confirmed ? "" : "mark--review"} ${fs.map((f) => `mark--${f.pattern}`).join(" ")}`;
+      m.style.cssText = `top:${r.top + scrollY - 3}px;left:${r.left + scrollX - 3}px;width:${r.width + 6}px;height:${r.height + 6}px`;
+      m.innerHTML = `<span class="tag">${fs.map((f) => `${String(E.PATTERNS[f.pattern].no).padStart(2, "0")} ${esc(E.PATTERNS[f.pattern].name)}`).join(" · ")}</span>`;
+      marksEl.appendChild(m);
+    }
+  }
+
+  panelEl.addEventListener("click", async (ev) => {
+    const b = ev.target instanceof Element ? ev.target.closest("button") : null;
+    if (!b) return;
+    if (b.dataset.act === "collapse") { state.collapsed = !state.collapsed; render(); }
+    else if (b.dataset.act === "marks") { state.marks = !state.marks; render(); }
+    else if (b.dataset.act === "untick") { await untick(); }
+    else if (b.dataset.key) {
+      const f = state.findings.find((x) => x.pattern === b.dataset.key && resolve(x));
+      const el = f && resolve(f);
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); const m = marksEl.querySelector(`.mark--${f.pattern}`); if (m) { m.classList.remove("flash"); void m.offsetWidth; m.classList.add("flash"); } }
+    }
+  });
+
+  // ---------------------------------------------------------------- popup messages
+  chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
+    if (msg?.type === "zx:status") {
+      reply({
+        url: location.href, title: document.title,
+        findings: byPattern(state.findings).map((f) => ({ pattern: f.pattern, no: E.PATTERNS[f.pattern].no, name: E.PATTERNS[f.pattern].name, evidence: f.evidence, confirmed: f.confirmed })),
+        drip: state.drip, untick: state.plan.length, marks: state.marks,
+      });
+    } else if (msg?.type === "zx:untick") { untick().then((done) => reply({ done })); return true; }
+    else if (msg?.type === "zx:marks") { state.marks = !state.marks; render(); reply({ marks: state.marks }); }
+    else if (msg?.type === "zx:evidence") {
+      const s = state.snap || {};
+      reply({
+        tool: "Zhapto extension 1.0", standard: "CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (Annexure 1)",
+        captured_at: new Date().toISOString(), url: location.href, title: document.title,
+        findings: state.findings.map(({ idx, ...f }) => ({ ...f, name: E.PATTERNS[f.pattern].name, annexure: E.PATTERNS[f.pattern].no })),
+        drip: state.drip, first_price: state.first, line_items: s.line_items || [], dialogs: s.dialogs || [], timers: s.timers || [],
+        note: "Captured locally by the Zhapto extension. Technical evidence, not a legal finding.",
+      });
+    }
+    return false;
+  });
+
+  // ---------------------------------------------------------------- lifecycle
+  let raf = 0;
+  const reposition = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawMarks); };
+  addEventListener("scroll", reposition, { passive: true });
+  addEventListener("resize", reposition);
+  let timer = 0;
+  const mo = new MutationObserver((muts) => {
+    if (muts.every((m) => host.contains(m.target) || m.target === host || (m.target instanceof Element && m.target.closest && m.target.closest("zhapto-xray")))) return;
+    if (muts.every((m) => m.type === "attributes" && /^data-zx-/.test(m.attributeName || ""))) return;
+    clearTimeout(timer);
+    timer = setTimeout(scan, 600);
+  });
+
+  (async () => {
+    try { const r = await chrome.runtime.sendMessage({ type: "zx:whoami" }); if (r && r.tabId != null) tabId = String(r.tabId); } catch { /* keep default */ }
+    await scan();
+    mo.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true, attributeFilter: ["checked", "class", "style", "hidden", "aria-checked", "disabled"] });
+    // late-loading modals and SPA content
+    setTimeout(scan, 1500);
+  })();
+})();

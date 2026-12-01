@@ -1,0 +1,17 @@
+{
+ "step": 0,
+ "label": "landing",
+ "url": "https://www.swiggy.com/instamart",
+ "title": "",
+ "text": "",
+ "elements": [],
+ "line_items": [],
+ "timers": [],
+ "dialogs": [],
+ "timer_reset": null,
+ "timers_before": [],
+ "screenshot": "screens/00_landing.png",
+ "snapshot_path": "snapshots/00_landing.json",
+ "action_taken": "",
+ "dismissed_dialogs": []
+}

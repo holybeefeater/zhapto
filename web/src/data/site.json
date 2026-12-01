@@ -1,0 +1,404 @@
+{
+ "generated_at": "2026-12-01T08:12:52+00:00",
+ "public_key": "s3QFwmT6TvGI3EoFztkjdTa8Ng5tvPamEOI6MOktWa4=",
+ "patterns": [
+  {
+   "id": "false_urgency",
+   "annexure": 1,
+   "name": "False Urgency",
+   "definition": "Falsely stating or implying urgency or scarcity to push an immediate purchase.",
+   "weight": 8,
+   "signals": [
+    "countdown timer that resets on reload",
+    "'only N left'",
+    "'N people viewing'"
+   ],
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 1 (False Urgency)"
+  },
+  {
+   "id": "basket_sneaking",
+   "annexure": 2,
+   "name": "Basket Sneaking",
+   "definition": "Adding items, services, donations or charges at checkout without the user's consent.",
+   "weight": 10,
+   "signals": [
+    "pre-ticked paid add-on",
+    "auto-added membership/donation line"
+   ],
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 2 (Basket Sneaking)"
+  },
+  {
+   "id": "confirm_shaming",
+   "annexure": 3,
+   "name": "Confirm Shaming",
+   "definition": "Using a phrase, video or audio to create fear, shame or guilt so the user complies.",
+   "weight": 6,
+   "signals": [
+    "decline text such as 'No, I'll take the risk'"
+   ],
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 3 (Confirm Shaming)"
+  },
+  {
+   "id": "forced_action",
+   "annexure": 4,
+   "name": "Forced Action",
+   "definition": "Forcing an action unrelated to the purchase (sign-up, app download, data sharing).",
+   "weight": 8,
+   "signals": [
+    "required marketing consent",
+    "'download app to continue'"
+   ],
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 4 (Forced Action)"
+  },
+  {
+   "id": "subscription_trap",
+   "annexure": 5,
+   "name": "Subscription Trap",
+   "definition": "Making cancellation hard or hidden, or forcing payment details for a free trial.",
+   "weight": 9,
+   "signals": [
+    "free trial requiring autopay/card",
+    "cancel only by email/phone"
+   ],
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 5 (Subscription Trap)"
+  },
+  {
+   "id": "interface_interference",
+   "annexure": 6,
+   "name": "Interface Interference",
+   "definition": "Design that highlights some information and obscures other information to misdirect.",
+   "weight": 6,
+   "signals": [
+    "decline option much smaller or low contrast vs accept"
+   ],
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 6 (Interface Interference)"
+  },
+  {
+   "id": "bait_and_switch",
+   "annexure": 7,
+   "name": "Bait and Switch",
+   "definition": "Advertising one outcome and serving an alternate one.",
+   "weight": 9,
+   "signals": [
+    "advertised item 'sold out', user moved to costlier item"
+   ],
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 7 (Bait and Switch)"
+  },
+  {
+   "id": "drip_pricing",
+   "annexure": 8,
+   "name": "Drip Pricing",
+   "definition": "Price elements not revealed upfront, revealed surreptitiously during the journey.",
+   "weight": 10,
+   "signals": [
+    "fees appearing only at checkout",
+    "final price > first shown price"
+   ],
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 8 (Drip Pricing)"
+  },
+  {
+   "id": "disguised_advertisement",
+   "annexure": 9,
+   "name": "Disguised Advertisement",
+   "definition": "Advertisements disguised as other content, e.g. unlabelled sponsored listings.",
+   "weight": 5,
+   "signals": [
+    "ad markers without visible 'Ad'/'Sponsored' label"
+   ],
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 9 (Disguised Advertisement)"
+  },
+  {
+   "id": "nagging",
+   "annexure": 10,
+   "name": "Nagging",
+   "definition": "Repeated, persistent interruptions or requests unrelated to the purchase.",
+   "weight": 4,
+   "signals": [
+    "same pop-up on 3+ screens"
+   ],
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 10 (Nagging)"
+  },
+  {
+   "id": "trick_question",
+   "annexure": 11,
+   "name": "Trick Question",
+   "definition": "Deliberately confusing or vague language (e.g. double negatives) to misguide.",
+   "weight": 6,
+   "signals": [
+    "consent label with double negatives"
+   ],
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 11 (Trick Question)"
+  },
+  {
+   "id": "saas_billing",
+   "annexure": 12,
+   "name": "SaaS Billing",
+   "definition": "Surreptitious recurring charges, e.g. silent trial-to-paid conversion without notice.",
+   "weight": 8,
+   "signals": [
+    "trial + auto-debit with no reminder promise"
+   ],
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 12 (SaaS Billing)"
+  },
+  {
+   "id": "rogue_malware",
+   "annexure": 13,
+   "name": "Rogue Malwares",
+   "definition": "Scareware/ransomware tricking users into believing their device is infected.",
+   "weight": 10,
+   "signals": [
+    "'virus detected' banners",
+    "sideloaded .apk/.exe downloads"
+   ],
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 13 (Rogue Malwares)"
+  }
+ ],
+ "scoreboard": [
+  {
+   "audit_id": "fairmart-20261201T073608-a9d3",
+   "target": "fairmart",
+   "display_name": "FairMart (control replica)",
+   "vertical": "Quick-commerce",
+   "grade": "A",
+   "score": 100.0,
+   "verdict": "PASS",
+   "source": "replica",
+   "partial": false,
+   "status": "ok",
+   "drip_pct": 36.76,
+   "hidden_fee_pct": 0.0,
+   "case_citation": "Control benchmark: all-inclusive price upfront, nothing pre-ticked, neutral choices, genuine fixed deadline.",
+   "patterns": []
+  },
+  {
+   "audit_id": "learnpro-20261201T073559-2d32",
+   "target": "learnpro",
+   "display_name": "LearnPro (replica)",
+   "vertical": "Ed-tech",
+   "grade": "D",
+   "score": 50.7,
+   "verdict": "FAIL",
+   "source": "replica",
+   "partial": false,
+   "status": "ok",
+   "drip_pct": 919.19,
+   "hidden_fee_pct": 0.0,
+   "case_citation": "Reproduces CCPA penalty (Aug 2026, ₹5 lakh) vs an ed-tech platform for a pre-selected ₹10 foundation donation, plus ed-tech trial/autopay and lead-capture complaints (ASCI, NCH).",
+   "patterns": [
+    "false_urgency",
+    "basket_sneaking",
+    "forced_action",
+    "subscription_trap",
+    "bait_and_switch",
+    "trick_question",
+    "saas_billing"
+   ]
+  },
+  {
+   "audit_id": "zipkart-20261201T073554-e261",
+   "target": "zipkart",
+   "display_name": "ZipKart (replica)",
+   "vertical": "Quick-commerce",
+   "grade": "D",
+   "score": 42.6,
+   "verdict": "FAIL",
+   "source": "replica",
+   "partial": false,
+   "status": "ok",
+   "drip_pct": 50.0,
+   "hidden_fee_pct": 32.94,
+   "case_citation": "Reproduces CCPA order (Aug 2026) vs a quick-commerce platform: ₹170 item billed ₹177.44 via handling fee = drip pricing; pre-ticked paid membership = basket sneaking. Small-cart/rain fees per Inc42/Inventiva reporting on quick-commerce fee stacks.",
+   "patterns": [
+    "false_urgency",
+    "basket_sneaking",
+    "confirm_shaming",
+    "interface_interference",
+    "drip_pricing",
+    "disguised_advertisement",
+    "nagging"
+   ]
+  },
+  {
+   "audit_id": "showtix-20261201T073603-6c2b",
+   "target": "showtix",
+   "display_name": "ShowTix (replica)",
+   "vertical": "Ticketing",
+   "grade": "D",
+   "score": 41.5,
+   "verdict": "FAIL",
+   "source": "replica",
+   "partial": false,
+   "status": "ok",
+   "drip_pct": 22.16,
+   "hidden_fee_pct": 14.16,
+   "case_citation": "Reproduces CCPA direction (Aug 2026) vs a ticketing platform to stop a pre-selected ₹1 donation (basket sneaking); LocalCircles 2024: 80% of ticketing users see undisclosed fees; airline 'No, I will take risk' confirm-shaming wording.",
+   "patterns": [
+    "false_urgency",
+    "basket_sneaking",
+    "confirm_shaming",
+    "interface_interference",
+    "drip_pricing",
+    "rogue_malware"
+   ]
+  },
+  {
+   "audit_id": "bigbasket-20261201T073625-afba",
+   "target": "bigbasket",
+   "display_name": "BigBasket",
+   "vertical": "Quick-commerce",
+   "grade": "N/A",
+   "score": 100.0,
+   "verdict": "INCONCLUSIVE",
+   "source": "live-public",
+   "partial": true,
+   "status": "blocked (HTTP 403)",
+   "drip_pct": null,
+   "hidden_fee_pct": 0.0,
+   "case_citation": "Live public page (partial audit)",
+   "patterns": []
+  },
+  {
+   "audit_id": "blinkit-20261201T073616-7259",
+   "target": "blinkit",
+   "display_name": "Blinkit",
+   "vertical": "Quick-commerce",
+   "grade": "N/A",
+   "score": 100.0,
+   "verdict": "INCONCLUSIVE",
+   "source": "live-public",
+   "partial": true,
+   "status": "blocked (HTTP 403)",
+   "drip_pct": null,
+   "hidden_fee_pct": 0.0,
+   "case_citation": "Live public page (partial audit)",
+   "patterns": []
+  },
+  {
+   "audit_id": "bookmyshow-20261201T073629-2a20",
+   "target": "bookmyshow",
+   "display_name": "BookMyShow",
+   "vertical": "Ticketing",
+   "grade": "N/A",
+   "score": 100.0,
+   "verdict": "INCONCLUSIVE",
+   "source": "live-public",
+   "partial": true,
+   "status": "blocked (HTTP 403)",
+   "drip_pct": null,
+   "hidden_fee_pct": 0.0,
+   "case_citation": "Live public page (partial audit)",
+   "patterns": []
+  },
+  {
+   "audit_id": "district-20261201T073632-19b0",
+   "target": "district",
+   "display_name": "District",
+   "vertical": "Ticketing",
+   "grade": "N/A",
+   "score": 100.0,
+   "verdict": "INCONCLUSIVE",
+   "source": "live-public",
+   "partial": true,
+   "status": "ok (HTTP 200)",
+   "drip_pct": null,
+   "hidden_fee_pct": 0.0,
+   "case_citation": "Live public page (partial audit)",
+   "patterns": []
+  },
+  {
+   "audit_id": "pw-20261201T073638-a187",
+   "target": "pw",
+   "display_name": "Physics Wallah",
+   "vertical": "Ed-tech",
+   "grade": "N/A",
+   "score": 100.0,
+   "verdict": "INCONCLUSIVE",
+   "source": "live-public",
+   "partial": true,
+   "status": "ok (HTTP 200)",
+   "drip_pct": null,
+   "hidden_fee_pct": 0.0,
+   "case_citation": "Live public page (partial audit)",
+   "patterns": []
+  },
+  {
+   "audit_id": "instamart-20261201T073621-bb2d",
+   "target": "instamart",
+   "display_name": "Swiggy Instamart",
+   "vertical": "Quick-commerce",
+   "grade": "N/A",
+   "score": 100.0,
+   "verdict": "INCONCLUSIVE",
+   "source": "live-public",
+   "partial": true,
+   "status": "empty page (HTTP 202; likely bot wall or app-only)",
+   "drip_pct": null,
+   "hidden_fee_pct": 0.0,
+   "case_citation": "Live public page (partial audit)",
+   "patterns": []
+  },
+  {
+   "audit_id": "unacademy-20261201T073645-c42d",
+   "target": "unacademy",
+   "display_name": "Unacademy",
+   "vertical": "Ed-tech",
+   "grade": "N/A",
+   "score": 100.0,
+   "verdict": "INCONCLUSIVE",
+   "source": "live-public",
+   "partial": true,
+   "status": "ok (HTTP 200)",
+   "drip_pct": null,
+   "hidden_fee_pct": 0.0,
+   "case_citation": "Live public page (partial audit)",
+   "patterns": []
+  },
+  {
+   "audit_id": "zepto-20261201T073612-c33e",
+   "target": "zepto",
+   "display_name": "Zepto",
+   "vertical": "Quick-commerce",
+   "grade": "N/A",
+   "score": 100.0,
+   "verdict": "INCONCLUSIVE",
+   "source": "live-public",
+   "partial": true,
+   "status": "empty page (HTTP 202; likely bot wall or app-only)",
+   "drip_pct": null,
+   "hidden_fee_pct": 0.0,
+   "case_citation": "Live public page (partial audit)",
+   "patterns": []
+  },
+  {
+   "audit_id": "upgrad-20261201T073650-a9bd",
+   "target": "upgrad",
+   "display_name": "upGrad",
+   "vertical": "Ed-tech",
+   "grade": "N/A",
+   "score": 100.0,
+   "verdict": "INCONCLUSIVE",
+   "source": "live-public",
+   "partial": true,
+   "status": "ok (HTTP 200)",
+   "drip_pct": null,
+   "hidden_fee_pct": 0.0,
+   "case_citation": "Live public page (partial audit)",
+   "patterns": []
+  }
+ ],
+ "audit_ids": [
+  "zipkart-20261201T073554-e261",
+  "learnpro-20261201T073559-2d32",
+  "showtix-20261201T073603-6c2b",
+  "fairmart-20261201T073608-a9d3",
+  "zepto-20261201T073612-c33e",
+  "blinkit-20261201T073616-7259",
+  "instamart-20261201T073621-bb2d",
+  "bigbasket-20261201T073625-afba",
+  "bookmyshow-20261201T073629-2a20",
+  "district-20261201T073632-19b0",
+  "pw-20261201T073638-a187",
+  "unacademy-20261201T073645-c42d",
+  "upgrad-20261201T073650-a9bd"
+ ]
+}

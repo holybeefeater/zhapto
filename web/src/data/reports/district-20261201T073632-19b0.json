@@ -1,0 +1,55 @@
+{
+ "audit_id": "district-20261201T073632-19b0",
+ "target": "district",
+ "display_name": "District",
+ "vertical": "Ticketing",
+ "source": "live-public",
+ "partial": true,
+ "mode": "live",
+ "created_at": "2026-12-01T07:36:38.572489+00:00",
+ "case_citation": "Live public page (partial audit)",
+ "url": "https://www.district.in",
+ "score": 100.0,
+ "grade": "N/A",
+ "verdict": "INCONCLUSIVE",
+ "status": "ok (HTTP 200)",
+ "stop_reason": "robots.txt allows this path; public landing page captured (read-only, no interaction)",
+ "reached_payment": false,
+ "drip": {
+  "first_shown": null,
+  "final_payable": null,
+  "delta_abs": null,
+  "delta_pct": null,
+  "undisclosed_pct": 0.0,
+  "undisclosed": [],
+  "disclosed": [],
+  "addons": [],
+  "first_context": null
+ },
+ "patterns": [],
+ "screens": [
+  {
+   "step": 0,
+   "label": "landing",
+   "url": "https://www.district.in/",
+   "title": "District by Zomato: Movies, Events, Dining, Sports & Concerts Nearby",
+   "screenshot": "/evidence/district-20261201T073632-19b0/screens/00_landing.png",
+   "action": "",
+   "timer_reset": null,
+   "timers_before": [],
+   "timers_after": [],
+   "findings": []
+  }
+ ],
+ "orphan_findings": [],
+ "manifest": {
+  "algorithm": "sha256",
+  "files": {
+   "findings.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "flow_run.json": "a31009e54ceb1b22d3bb3e1c4f2510f8dd9df12cd4ee1585b1150ee04273b8c9",
+   "screens/00_landing.png": "375ff0c51359f2b764bdb3549f3cbd0719d5dbc79c9e24f25316847e8fccfb37",
+   "snapshots/00_landing.json": "8d7f389c7cf51b2a321193393d2ba9ac0d0f0c94499873127bc77daf6df60a42"
+  }
+ },
+ "certificate": null
+}

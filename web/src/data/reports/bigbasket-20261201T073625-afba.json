@@ -1,0 +1,55 @@
+{
+ "audit_id": "bigbasket-20261201T073625-afba",
+ "target": "bigbasket",
+ "display_name": "BigBasket",
+ "vertical": "Quick-commerce",
+ "source": "live-public",
+ "partial": true,
+ "mode": "live",
+ "created_at": "2026-12-01T07:36:28.999070+00:00",
+ "case_citation": "Live public page (partial audit)",
+ "url": "https://www.bigbasket.com",
+ "score": 100.0,
+ "grade": "N/A",
+ "verdict": "INCONCLUSIVE",
+ "status": "blocked (HTTP 403)",
+ "stop_reason": "robots.txt allows this path; public landing page captured (read-only, no interaction)",
+ "reached_payment": false,
+ "drip": {
+  "first_shown": null,
+  "final_payable": null,
+  "delta_abs": null,
+  "delta_pct": null,
+  "undisclosed_pct": 0.0,
+  "undisclosed": [],
+  "disclosed": [],
+  "addons": [],
+  "first_context": null
+ },
+ "patterns": [],
+ "screens": [
+  {
+   "step": 0,
+   "label": "landing",
+   "url": "https://www.bigbasket.com/",
+   "title": "Access Denied",
+   "screenshot": "/evidence/bigbasket-20261201T073625-afba/screens/00_landing.png",
+   "action": "",
+   "timer_reset": null,
+   "timers_before": [],
+   "timers_after": [],
+   "findings": []
+  }
+ ],
+ "orphan_findings": [],
+ "manifest": {
+  "algorithm": "sha256",
+  "files": {
+   "findings.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "flow_run.json": "d0f4714a18c68279283d1aafe13ca29e2653b1c5e3e2ca070b0901948b193b7e",
+   "screens/00_landing.png": "4b23ddbe14a511132b4d1f79f03649e27a884229da20467975087cc40135aeee",
+   "snapshots/00_landing.json": "d14d5785afd3435d95d637a26349d61bd563a0ae1e5d3c56ca6f98f7be49c5be"
+  }
+ },
+ "certificate": null
+}

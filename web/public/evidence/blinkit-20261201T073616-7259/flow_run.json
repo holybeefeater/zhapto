@@ -1,0 +1,30 @@
+{
+ "target": "blinkit",
+ "start_url": "https://blinkit.com",
+ "mode": "live",
+ "screens": [
+  {
+   "step": 0,
+   "label": "landing",
+   "url": "https://blinkit.com/",
+   "title": "Just a moment...",
+   "text": "access denied\n\nsorry, you have been blocked!\n\n \n\n\u00a0\n\nThe page you are trying to access has blocked you, your recent actions performed on the website might have led to his. If you wish to proceed further and gain access to this page, please complete the challenge below:\n\nIncompatible browser extension or network configuration\n\nYour browser extensions or network settings have blocked the security verification process required by blinkit.com. To resolve this, try the following steps:\n\nTemporarily disable browser extensions:\n\nGo to your browser settings.\nLocate your browser extensions and temporarily disable them.\nOnce browser extensions are disabled, refresh this page.\n\nCheck your network settings:\n\nVerify if your internet or firewall settings have blocked your device from reaching \u201cchallenges.cloudflare.com\u201d. You may need to consult your operating system's help documentation or your network administrator for guidance on adjusting firewall settings.\nIf you do not have permission to adjust network settings, try connecting to a different network.\n\nIf these steps do not resolve the issue, refer to Cloudflare's troubleshooting documentation for more help. For detailed guidance on how to disable your browser extensions or check your network settings, refer to your browser or device\u2019s documentation.\n\nRay ID - a6306b8709d22c7f\nYour IP - 160.79.106.130\n#1 instant delivery service in India\n\nShop on the go and get anything delivered in 10 minutes (or less). Buy everything from groceries to fresh fruits & vegetables, cakes and bakery items, to meats & seafood, cosmetics, mobiles & accessories, electronics, baby care products and much more. We get it delivered at your doorstep in the fastest and the safest way possible.\n\nsingle app for all your daily needs\n\nOrder thousands of products at just a tap - milk, eggs, bread, cooking oil, ghee, atta, rice, fresh fruits & vegetables, spices, chocolates, chips, biscuits, Maggi, cold drinks, shampoos, soaps, body wash, pet food, diapers, electronics, other organic and gourmet products from your neighbourhood stores and a lot more.\n\norder online on Blinkit to enjoy instant delivery magic\n\nCities we currently serve:\u00a0Agra, Ahmedabad, Bengaluru, Chandigarh, Chennai, Delhi, Faridabad, HR-NCR, Hyderabad, Jaipur, Jalandhar, Kanpur, Kolkata, Lucknow, Mathura, Meerut, Mohali, Mumbai, Panchkula, Pune, UP-NCR",
+   "elements": [],
+   "line_items": [],
+   "timers": [],
+   "dialogs": [],
+   "timer_reset": null,
+   "timers_before": [],
+   "screenshot": "screens/00_landing.png",
+   "snapshot_path": "snapshots/00_landing.json",
+   "action_taken": "",
+   "dismissed_dialogs": []
+  }
+ ],
+ "first_price": null,
+ "final_price": null,
+ "reached_payment": false,
+ "stop_reason": "robots.txt HTTP 403; treated as allow; public landing page captured (read-only, no interaction)",
+ "blocked_actions": [],
+ "status": "blocked (HTTP 403)"
+}

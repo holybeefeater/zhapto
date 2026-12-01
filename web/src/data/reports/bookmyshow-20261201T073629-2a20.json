@@ -1,0 +1,55 @@
+{
+ "audit_id": "bookmyshow-20261201T073629-2a20",
+ "target": "bookmyshow",
+ "display_name": "BookMyShow",
+ "vertical": "Ticketing",
+ "source": "live-public",
+ "partial": true,
+ "mode": "live",
+ "created_at": "2026-12-01T07:36:32.921998+00:00",
+ "case_citation": "Live public page (partial audit)",
+ "url": "https://in.bookmyshow.com",
+ "score": 100.0,
+ "grade": "N/A",
+ "verdict": "INCONCLUSIVE",
+ "status": "blocked (HTTP 403)",
+ "stop_reason": "robots.txt allows this path; public landing page captured (read-only, no interaction)",
+ "reached_payment": false,
+ "drip": {
+  "first_shown": null,
+  "final_payable": null,
+  "delta_abs": null,
+  "delta_pct": null,
+  "undisclosed_pct": 0.0,
+  "undisclosed": [],
+  "disclosed": [],
+  "addons": [],
+  "first_context": null
+ },
+ "patterns": [],
+ "screens": [
+  {
+   "step": 0,
+   "label": "landing",
+   "url": "https://in.bookmyshow.com/",
+   "title": "Attention Required! | Cloudflare",
+   "screenshot": "/evidence/bookmyshow-20261201T073629-2a20/screens/00_landing.png",
+   "action": "",
+   "timer_reset": null,
+   "timers_before": [],
+   "timers_after": [],
+   "findings": []
+  }
+ ],
+ "orphan_findings": [],
+ "manifest": {
+  "algorithm": "sha256",
+  "files": {
+   "findings.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "flow_run.json": "604bf8730e1740ec76e3f7594c76c0ea44258b813c744822bb6c047e0de42320",
+   "screens/00_landing.png": "207270facf354c4b9a07b366957ab0e8e7ce6b01e512c8232ed6b9ca6065b5e9",
+   "snapshots/00_landing.json": "406625cc7730b77e76966a445831ac92ce3dda4441bfa336c1e4d1d62829ab14"
+  }
+ },
+ "certificate": null
+}

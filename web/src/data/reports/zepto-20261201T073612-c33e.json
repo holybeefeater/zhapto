@@ -1,0 +1,55 @@
+{
+ "audit_id": "zepto-20261201T073612-c33e",
+ "target": "zepto",
+ "display_name": "Zepto",
+ "vertical": "Quick-commerce",
+ "source": "live-public",
+ "partial": true,
+ "mode": "live",
+ "created_at": "2026-12-01T07:36:16.771465+00:00",
+ "case_citation": "Live public page (partial audit)",
+ "url": "https://www.zeptonow.com",
+ "score": 100.0,
+ "grade": "N/A",
+ "verdict": "INCONCLUSIVE",
+ "status": "empty page (HTTP 202; likely bot wall or app-only)",
+ "stop_reason": "robots.txt allows this path; public landing page captured (read-only, no interaction)",
+ "reached_payment": false,
+ "drip": {
+  "first_shown": null,
+  "final_payable": null,
+  "delta_abs": null,
+  "delta_pct": null,
+  "undisclosed_pct": 0.0,
+  "undisclosed": [],
+  "disclosed": [],
+  "addons": [],
+  "first_context": null
+ },
+ "patterns": [],
+ "screens": [
+  {
+   "step": 0,
+   "label": "landing",
+   "url": "https://www.zeptonow.com/",
+   "title": "",
+   "screenshot": "/evidence/zepto-20261201T073612-c33e/screens/00_landing.png",
+   "action": "",
+   "timer_reset": null,
+   "timers_before": [],
+   "timers_after": [],
+   "findings": []
+  }
+ ],
+ "orphan_findings": [],
+ "manifest": {
+  "algorithm": "sha256",
+  "files": {
+   "findings.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "flow_run.json": "eaf3f07c574e9740e9c2fd8bed9ad9fe966e9217beb8e0400de4924e5748f837",
+   "screens/00_landing.png": "69472685a9e08ab26f295517d015540430c214c61390a1a9ef54374f377c3987",
+   "snapshots/00_landing.json": "80f38c6a9aa4049ee93385ec2eef3d423a33f2add7fa9f24a18b73523d7c1fac"
+  }
+ },
+ "certificate": null
+}

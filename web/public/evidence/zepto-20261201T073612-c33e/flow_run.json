@@ -1,0 +1,30 @@
+{
+ "target": "zepto",
+ "start_url": "https://www.zeptonow.com",
+ "mode": "live",
+ "screens": [
+  {
+   "step": 0,
+   "label": "landing",
+   "url": "https://www.zeptonow.com/",
+   "title": "",
+   "text": "",
+   "elements": [],
+   "line_items": [],
+   "timers": [],
+   "dialogs": [],
+   "timer_reset": null,
+   "timers_before": [],
+   "screenshot": "screens/00_landing.png",
+   "snapshot_path": "snapshots/00_landing.json",
+   "action_taken": "",
+   "dismissed_dialogs": []
+  }
+ ],
+ "first_price": null,
+ "final_price": null,
+ "reached_payment": false,
+ "stop_reason": "robots.txt allows this path; public landing page captured (read-only, no interaction)",
+ "blocked_actions": [],
+ "status": "empty page (HTTP 202; likely bot wall or app-only)"
+}
