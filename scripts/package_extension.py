@@ -16,8 +16,20 @@ SRC = ROOT / "extension"
 LOCAL = ("http://127.0.0.1/*", "http://localhost/*")
 
 
+# Chrome Web Store limits checked at upload; fail here instead of in the dashboard.
+LIMITS = {"name": 75, "short_name": 12, "description": 132}
+
+
+def check_limits(manifest: dict) -> None:
+    errors = [f"{k} is {len(manifest.get(k, ''))} characters (store limit {n})"
+              for k, n in LIMITS.items() if len(manifest.get(k, "")) > n]
+    if errors:
+        raise SystemExit("manifest.json: " + "; ".join(errors))
+
+
 def build(store: bool) -> Path:
     manifest = json.loads((SRC / "manifest.json").read_text())
+    check_limits(manifest)
     if store:
         manifest["host_permissions"] = [h for h in manifest["host_permissions"] if h not in LOCAL]
         for cs in manifest["content_scripts"]:

@@ -7,7 +7,7 @@ Upload `store/zhapto-1.0.0.zip` (built with `python scripts/package_extension.py
 | Field | Value |
 |---|---|
 | **Name** | Zhapto: checkout x-ray (from manifest) |
-| **Summary** (132 chars max) | Marks the 13 CCPA dark patterns inside Indian checkouts, tracks the first price against the bill, and unticks sneaked add-ons. |
+| **Summary** (132 chars max) | Taken from the manifest description (125 chars): Marks the 13 CCPA dark patterns in Indian checkouts, tracks hidden fees against the first price, and unticks sneaked add-ons. |
 | **Category** | Shopping |
 | **Language** | English (India) |
 | **Homepage URL** | https://zhapto.vercel.app/ |
