@@ -6,7 +6,7 @@
 
 ## Colour
 
-Gallery white, ink and one acid, plus one alarm.
+Gallery white and ink, plus one alarm red. No lime, no second accent.
 
 | Token | Hex | Role |
 |---|---|---|
@@ -17,7 +17,7 @@ Gallery white, ink and one acid, plus one alarm.
 | `--bone` | `#0B0B0C` | Text (ink) |
 | `--bone-dim` | `#55554F` | Secondary text (7.4:1 on ground) |
 | `--paper` | `#FFFFFF` | Slips and receipts |
-| `--marker` | `#D4FF3A` | **Acid**: only what was decoded (hidden money), always behind ink text |
+| `--marker` | `#FF3B1F` | Same red as `--riso`: hidden money as a highlight, always behind ink text |
 | `--riso` | `#FF3B1F` | **Alarm**: confirmed violations only |
 
 Inverted sections (ink ground, white text) keep the rhythm. The light ground is chosen because moiré needs maximum contrast, and the scanner is used on a phone screenshot in any light.

@@ -3,7 +3,7 @@
 * { box-sizing: border-box; }
 .marks, .panel {
   --void: #f1f1ee; --paper: #ffffff; --ink: #0b0b0c; --line: #0b0b0c; --bone-dim: #55554f;
-  --marker: #d4ff3a; --riso: #ff3b1f;
+  --marker: #ff3b1f; --riso: #ff3b1f;
   --stripe: repeating-linear-gradient(90deg, #0b0b0c 0 2px, transparent 2px 4px);
   --display: "Zhapto Display", "Arial Black", sans-serif; --text: "Zhapto Text", "Helvetica Neue", Arial, sans-serif; --mono: "Zhapto Mono", ui-monospace, monospace;
 }
@@ -12,13 +12,13 @@
 .marks { position: absolute; top: 0; left: 0; width: 0; height: 0; pointer-events: none; }
 .mark { position: absolute; outline: 3px solid var(--riso); outline-offset: 1px; }
 .mark--review { outline-style: dashed; outline-color: var(--ink); background: none; }
-.mark--drip_pricing { outline-color: var(--ink); background: rgb(212 255 58 / .45); mix-blend-mode: multiply; }
+.mark--drip_pricing { outline-color: var(--riso); outline-style: double; outline-width: 5px; }
 .tag {
   position: absolute; left: -2px; bottom: calc(100% + 2px); white-space: nowrap; font: 600 10px/1 var(--mono); letter-spacing: .02em;
   text-transform: uppercase; padding: 5px 7px 4px; background: var(--riso); color: #fff;
 }
 .mark--review .tag { background: var(--ink); color: #fff; }
-.mark--drip_pricing .tag { background: var(--marker); color: var(--ink); }
+.mark--drip_pricing .tag { background: var(--riso); color: #fff; }
 .mark.flash { animation: flash 1s cubic-bezier(.16, 1, .3, 1) 2; }
 @keyframes flash { 50% { outline-offset: 7px; } }
 @media (prefers-reduced-motion: reduce) { .mark.flash { animation: none; } }
@@ -30,12 +30,12 @@
   box-shadow: 8px 8px 0 -2px var(--paper), 8px 8px 0 0 var(--ink); font: 400 13.5px/1.45 var(--text);
   -webkit-font-smoothing: antialiased; text-align: left;
 }
-.panel ::selection { background: var(--marker); color: var(--ink); }
+.panel ::selection { background: var(--ink); color: #fff; }
 .head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--ink); color: #fff; }
 .brand { display: inline-flex; align-items: center; gap: 8px; font: 900 18px/1 var(--display); font-stretch: 150%; text-transform: uppercase; letter-spacing: -.01em; margin-right: auto; }
 .brand svg { width: 20px; height: 20px; }
 .count { font: 600 11px/1 var(--mono); background: var(--riso); color: #fff; padding: 5px 7px; }
-.count--zero { background: var(--marker); color: var(--ink); }
+.count--zero { background: #fff; color: var(--ink); }
 .icon { width: 32px; height: 32px; border: 2px solid #fff; background: none; color: #fff; font: 600 16px/1 var(--text); cursor: pointer; }
 .icon:hover { background: #fff; color: var(--ink); }
 .body { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--ink) var(--paper); }

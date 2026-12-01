@@ -4,6 +4,7 @@ import { LineField } from "@/components/LineField";
 import { PrintOnView } from "@/components/PrintOnView";
 import { Grade, Stamp } from "@/components/Marks";
 import { Mark } from "@/components/Logo";
+import { ART, ChocolateArt } from "@/components/ProductArt";
 import { patterns, reportByTarget, rupees, rupees2, scoreboard } from "@/lib/data";
 
 export default function Home() {
@@ -47,8 +48,8 @@ export default function Home() {
           <ol className="story">
             <li>
               <span className="story__tag">01 · The bait</span>
-              <span className="story__price">₹170</span>
-              <p>The product card: one clean number, the one you decide on.</p>
+              <span className="story__bait"><ChocolateArt size={72} /><span className="story__price">₹170</span></span>
+              <p>The product card: a 100 g bar of dark chocolate and one clean number, the one you decide on.</p>
             </li>
             <li>
               <span className="story__tag">02 · The noise</span>
@@ -89,7 +90,7 @@ export default function Home() {
                 </div>
                 {drips.map((r) => (
                   <a className="compare__row" role="row" key={r.target} href={`/reports/${r.audit_id}/`}>
-                    <span className="compare__name" role="cell">{r.display_name.replace(/ \(.*\)/, "")}</span>
+                    <span className="compare__name" role="cell">{(() => { const A = ART[r.target]; return A ? <A size={34} /> : null; })()}{r.display_name.replace(/ \(.*\)/, "")}</span>
                     <span className="compare__val" role="cell">{rupees(r.drip.first_shown)}</span>
                     <span className="compare__val" role="cell">{rupees(r.drip.final_payable)}</span>
                     <span className={`compare__delta ${r.drip.undisclosed.length ? "violation" : "muted"}`} role="cell">

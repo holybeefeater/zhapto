@@ -184,7 +184,7 @@ export function Scanner() {
             <ul className="steps">
               {result.findings.map((f, i) => (
                 <li key={i} style={{ gridTemplateColumns: "44px 1fr" }}>
-                  <span className="ledger__no" style={{ fontSize: "1.8rem", color: f.confirmed ? "var(--riso)" : "var(--marker)" }}>{String(E.PATTERNS[f.pattern].no).padStart(2, "0")}</span>
+                  <span className="ledger__no" style={{ fontSize: "1.8rem", color: f.confirmed ? "var(--riso)" : "var(--bone-dim)" }}>{String(E.PATTERNS[f.pattern].no).padStart(2, "0")}</span>
                   <div><b>{E.PATTERNS[f.pattern].name}{f.confirmed ? "" : " · check this"}</b><span>{f.evidence}</span></div>
                 </li>
               ))}

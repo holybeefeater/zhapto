@@ -31,13 +31,13 @@ html,body {{ margin:0; width:1200px; height:630px; background:#F1F1EE; color:#0B
         color:transparent; background:repeating-linear-gradient(90deg,#F1F1EE 0 3px,#0B0B0C 3px 6px); -webkit-background-clip:text; background-clip:text; }}
 .code div {{ position:absolute; left:34px; right:34px; display:flex; justify-content:space-between; }}
 .dec {{ position:absolute; top:0; bottom:0; right:150px; width:150px; background:repeating-linear-gradient(90deg,transparent 0 3px,#0B0B0C 3px 6px);
-       background-position:-{decx}px 0; border-inline:4px solid #D4FF3A; }}
+       background-position:-{decx}px 0; border-inline:4px solid #FF3B1F; }}
 .wrap {{ position:absolute; left:64px; top:56px; bottom:56px; width:640px; display:flex; flex-direction:column; justify-content:space-between; }}
 .brand {{ display:flex; align-items:center; gap:14px; font:900 34px/1 D; font-stretch:150%; }}
 .brand svg {{ width:40px; height:40px; }}
 h1 {{ margin:0; font:900 76px/.86 D; font-stretch:150%; text-transform:uppercase; letter-spacing:-.02em;
       background:repeating-linear-gradient(180deg,#0B0B0C 0 3px,transparent 3px 6px); -webkit-background-clip:text; background-clip:text; color:transparent; }}
-p {{ margin:0; font:500 24px/1.35 T; color:#0B0B0C; }} p b {{ font-family:M; background:#D4FF3A; padding:0 4px; }}
+p {{ margin:0; font:500 24px/1.35 T; color:#0B0B0C; }} p b {{ font-family:M; background:#FF3B1F; padding:0 4px; }}
 </style></head><body><div class="field"></div><div class="code">
 <div style="top:150px"><span>Handling</span><span>₹11</span></div><div style="top:230px"><span>Small cart</span><span>₹25</span></div>
 <div style="top:310px"><span>Rain fee</span><span>₹20</span></div><div style="top:390px"><span>Pass</span><span>₹29</span></div></div>

@@ -25,7 +25,7 @@ html,body {{ margin:0; width:{w}px; height:{h}px; background:#F1F1EE; color:#0B0
 .code {{ position:absolute; top:0; right:0; bottom:0; width:{fw}px; font:900 {cs}px/1 D; font-stretch:125%; text-transform:uppercase; color:transparent;
         background:repeating-linear-gradient(90deg,#F1F1EE 0 3px,#0B0B0C 3px 6px); -webkit-background-clip:text; background-clip:text; }}
 .code div {{ white-space:nowrap; position:absolute; left:{cp}px; right:{cp}px; display:flex; justify-content:space-between; }}
-.dec {{ position:absolute; top:0; bottom:0; left:{dl}px; width:{dw}px; border-inline:4px solid #D4FF3A;
+.dec {{ position:absolute; top:0; bottom:0; left:{dl}px; width:{dw}px; border-inline:4px solid #FF3B1F;
        background:repeating-linear-gradient(90deg,transparent 0 3px,#0B0B0C 3px 6px); background-position:-{dx}px 0; }}
 .wrap {{ position:absolute; left:{pad}px; top:0; bottom:0; width:{ww}px; display:flex; flex-direction:column; justify-content:center; gap:{gap}px; }}
 .brand {{ display:flex; align-items:center; gap:{bg}px; font:900 {bs}px/1 D; font-stretch:150%; text-transform:uppercase; }}

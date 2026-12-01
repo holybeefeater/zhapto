@@ -69,7 +69,7 @@ export default async function ReportPage({ params }: { params: Promise<{ id: str
           <ul className="steps">
             {r.patterns.map((p) => (
               <li key={p.id} style={{ gridTemplateColumns: "44px 1fr" }}>
-                <span className="ledger__no" style={{ fontSize: "1.8rem", color: p.confirmed ? "var(--riso)" : "var(--marker)" }}>{String(p.annexure_no).padStart(2, "0")}</span>
+                <span className="ledger__no" style={{ fontSize: "1.8rem", color: p.confirmed ? "var(--riso)" : "var(--bone-dim)" }}>{String(p.annexure_no).padStart(2, "0")}</span>
                 <div><b>{p.name}</b><span>{p.confirmed ? "Confirmed" : "Needs review"} · confidence {p.conf.toFixed(2)} · {p.citation}</span></div>
               </li>
             ))}

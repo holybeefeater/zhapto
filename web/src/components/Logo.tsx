@@ -10,7 +10,7 @@ export function Mark({ title }: { title?: string }) {
       </defs>
       <rect width="32" height="32" fill="#0B0B0C" />
       <rect width="32" height="32" fill="url(#zx-lines)" clipPath="url(#zx-z)" />
-      <rect x="26" y="0" width="6" height="32" fill="#D4FF3A" />
+      <rect x="26" y="0" width="6" height="32" fill="#FF3B1F" />
     </svg>
   );
 }

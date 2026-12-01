@@ -182,7 +182,7 @@
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = (n) => (n == null ? "–" : "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 }));
-  const MARK_SVG = `<svg viewBox="0 0 32 32" aria-hidden="true"><defs><pattern id="zx-l" width="32" height="3" patternUnits="userSpaceOnUse"><rect width="32" height="1.9" fill="#FFFFFF"/></pattern><clipPath id="zx-z"><path d="M6 6h20v5L13.6 21H26v5H6v-5L18.4 11H6z"/></clipPath></defs><rect width="32" height="32" fill="#0B0B0C"/><rect width="32" height="32" fill="url(#zx-l)" clip-path="url(#zx-z)"/><rect x="26" width="6" height="32" fill="#D4FF3A"/></svg>`;
+  const MARK_SVG = `<svg viewBox="0 0 32 32" aria-hidden="true"><defs><pattern id="zx-l" width="32" height="3" patternUnits="userSpaceOnUse"><rect width="32" height="1.9" fill="#FFFFFF"/></pattern><clipPath id="zx-z"><path d="M6 6h20v5L13.6 21H26v5H6v-5L18.4 11H6z"/></clipPath></defs><rect width="32" height="32" fill="#0B0B0C"/><rect width="32" height="32" fill="url(#zx-l)" clip-path="url(#zx-z)"/><rect x="26" width="6" height="32" fill="#FF3B1F"/></svg>`;
 
   function byPattern(findings) {
     const m = new Map();
