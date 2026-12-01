@@ -44,7 +44,7 @@ Findings are technical evidence, not a legal determination. Open source: https:/
 | Field | Value |
 |---|---|
 | **Single purpose** | Detect dark patterns and hidden fees on shopping checkout pages and show them to the user on that page. |
-| **`storage`** | Keeps the first price the user saw, countdown values and pop-up counts in session storage for the current tab, so the extension can show how the bill grew and detect restarting timers across page views. Cleared when the browser closes. |
+| **`storage`** | Keeps, in session storage for the current tab only: the first price the user saw and that page's text (to tell which later fees were shown upfront), countdown values and pop-up counts (to detect restarting timers and repeated pop-ups across page views). Never transmitted; cleared when the browser closes. |
 | **`activeTab`** | Captures a screenshot of the current tab only when the user presses "Save evidence" in the popup. |
 | **`scripting`** | When the user presses "Scan this site" and grants that one site, registers and injects the same scanner script on it. |
 | **Host permissions** (9 Indian shopping and ed-tech domains) | The content script reads checkout pages on these sites to detect pre-ticked add-ons, hidden fees and other CCPA-listed dark patterns. No data is sent anywhere. |
