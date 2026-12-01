@@ -13,7 +13,7 @@ export default function Companies() {
   return (
     <>
       <section className="wrap page-head">
-        <h1 className="display h1">Dark-pattern audits for Rule 4(15) certificates</h1>
+        <h1 className="display h1 striped">Dark-pattern audits for Rule 4(15) certificates</h1>
         <p className="lede muted">
           From 1 January 2027 every e-commerce platform in India must self-audit for dark patterns each year and display a
           certificate that its platform is free of them.<a href="#sources" aria-label="Source 2"><sup>2</sup></a> We run that audit

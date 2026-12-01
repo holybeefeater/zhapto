@@ -165,10 +165,10 @@
   const shadow = host.attachShadow({ mode: "open" });
   const fontCss = document.createElement("style");
   fontCss.textContent = `
-    @font-face { font-family: "Zhapto Display"; font-weight: 900; font-display: swap; src: url("${chrome.runtime.getURL("fonts/display-900.woff2")}") format("woff2"); }
+    @font-face { font-family: "Zhapto Display"; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url("${chrome.runtime.getURL("fonts/display-900.woff2")}") format("woff2"); }
     @font-face { font-family: "Zhapto Text"; font-weight: 100 900; font-display: swap; src: url("${chrome.runtime.getURL("fonts/text.woff2")}") format("woff2"); }
     @font-face { font-family: "Zhapto Mono"; font-weight: 100 900; font-display: swap; src: url("${chrome.runtime.getURL("fonts/mono.woff2")}") format("woff2"); }
-    @font-face { font-family: "Zhapto Display"; font-weight: 900; font-display: swap; src: url("${chrome.runtime.getURL("fonts/display-900-ext.woff2")}") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0, U+2113, U+A720-A7FF; }
+    @font-face { font-family: "Zhapto Display"; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url("${chrome.runtime.getURL("fonts/display-900-ext.woff2")}") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0, U+2113, U+A720-A7FF; }
     @font-face { font-family: "Zhapto Text"; font-weight: 100 900; font-display: swap; src: url("${chrome.runtime.getURL("fonts/text-ext.woff2")}") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0, U+2113, U+A720-A7FF; }
     @font-face { font-family: "Zhapto Mono"; font-weight: 100 900; font-display: swap; src: url("${chrome.runtime.getURL("fonts/mono-ext.woff2")}") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0, U+2113, U+A720-A7FF; }`;
   shadow.innerHTML = `<link rel="stylesheet" href="${chrome.runtime.getURL("src/overlay.css")}"><div class="marks" part="marks"></div><aside class="panel" aria-label="Zhapto x-ray"></aside>`;
@@ -182,7 +182,7 @@
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = (n) => (n == null ? "–" : "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 }));
-  const MARK_SVG = `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="1.5" fill="none" stroke="#E3ECEE" stroke-width="2"/><path d="M8 22l3-3 3 3 3-3 3 3 3-3 1 1" fill="none" stroke="#FFD60A" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h11M8 14h7" stroke="#9CB0B7" stroke-width="2"/><path d="M22 6v20" stroke="#FF3EA5" stroke-width="2"/></svg>`;
+  const MARK_SVG = `<svg viewBox="0 0 32 32" aria-hidden="true"><defs><pattern id="zx-l" width="32" height="3" patternUnits="userSpaceOnUse"><rect width="32" height="1.9" fill="#FFFFFF"/></pattern><clipPath id="zx-z"><path d="M6 6h20v5L13.6 21H26v5H6v-5L18.4 11H6z"/></clipPath></defs><rect width="32" height="32" fill="#0B0B0C"/><rect width="32" height="32" fill="url(#zx-l)" clip-path="url(#zx-z)"/><rect x="26" width="6" height="32" fill="#D4FF3A"/></svg>`;
 
   function byPattern(findings) {
     const m = new Map();

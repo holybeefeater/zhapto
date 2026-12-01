@@ -20,7 +20,7 @@ export default function Extension() {
   return (
     <>
       <section className="wrap page-head">
-        <h1 className="display h1">Zhapto extension for Chrome and Brave</h1>
+        <h1 className="display h1 striped">Zhapto extension for Chrome and Brave</h1>
         <p className="lede muted">
           It marks the 13 CCPA dark patterns on the checkout you are using, keeps the first price next to the bill, and unticks
           sneaked add-ons when you press the button. Version 1.0, {SIZE}, no account.

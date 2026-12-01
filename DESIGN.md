@@ -1,72 +1,57 @@
-# Zhapto design system: "Reading room"
+# Zhapto design system: "Interference"
 
-**World.** A radiologist's reading room at night. One lightbox glows, and checkout screens are clipped to it like films. A scanner beam passes over them and shows their bones: the fee that was not on the first screen, the box that ticked itself, the button written to shame you. Next to the films lie **thermal receipts**, the evidence, marked in highlighter. Research: `design/RESEARCH.md`.
+**World.** Op-art, the way Bridget Riley painted it: black lines on a white wall that vibrate, bend and lie to your eyes. Checkout pricing works the same way. The ₹170 on the product card is real, and the ₹85 added later is hidden in plain sight, inside the noise. Zhapto is the decoder. Every surface turns on one honest optical illusion: **a moiré reveal**. Hidden charges are printed in stripes half a period out of phase with the field, so they almost vanish. A striped decoder bar slides over them, the phases cancel, and the fees appear.
 
-**Scene (why dark).** Indian shoppers check a quick-commerce bill at 11 pm on a phone, and an analyst reads evidence at a desk. Both happen in low light, where the lightbox is the only bright thing in the room.
+**Attitude.** It's anti-system through form: the interface refuses to be smooth, friendly or "delightful". It treats prices as something to be decoded, not trusted. No slogans about the rich, no violence, no mocking real people. The resistance is in seeing through it.
 
-## Colour: full palette, four named roles
+## Colour
+
+Gallery white, ink and one acid, plus one alarm.
 
 | Token | Hex | Role |
 |---|---|---|
-| `--void` | `#07090C` | Reading-room black (page ground) |
-| `--film` | `#0F161C` | Radiograph film base (surfaces, viewer) |
-| `--film-2` | `#16212A` | Raised film, table rows on hover |
-| `--line` | `#22313C` | Hairlines on film |
-| `--bone` | `#E3ECEE` | Lightbox-lit bone (primary text) |
-| `--bone-dim` | `#9CB0B7` | Secondary text (7.6:1 on void) |
-| `--paper` | `#F3EFE6` | Thermal receipt paper (receipts and slips only) |
-| `--ink` | `#1C1A1F` | Thermal print |
-| `--ink-fade` | `#6A6470` | Faded thermal print (5.0:1 on paper) |
-| `--marker` | `#FFD60A` | Highlighter: exposed money, the main action |
-| `--riso` | `#FF3EA5` | Fluorescent riso pink: violations, the FAIL stamp |
-| `--beam` | `#BFF4FF` | Scanner beam only (1–2 px, never fills) |
-| `--pass` | `#5BE49B` | PASS verdict only |
+| `--void` | `#F1F1EE` | Ground (gallery wall) |
+| `--film` | `#E5E5E0` | Panels |
+| `--film-2` | `#D9D9D3` | Hover |
+| `--line` | `#0B0B0C` | Every rule is full ink, 1–2 px |
+| `--bone` | `#0B0B0C` | Text (ink) |
+| `--bone-dim` | `#55554F` | Secondary text (7.4:1 on ground) |
+| `--paper` | `#FFFFFF` | Slips and receipts |
+| `--marker` | `#D4FF3A` | **Acid**: only what was decoded (hidden money), always behind ink text |
+| `--riso` | `#FF3B1F` | **Alarm**: confirmed violations only |
 
-**Rules**
-
-* Yellow marks money and the main action; pink marks a violation. Never swap them.
-* No violet, no gradient text, no neon glow on edges.
-* The beam is a line, not a glow field.
+Inverted sections (ink ground, white text) keep the rhythm. The light ground is chosen because moiré needs maximum contrast, and the scanner is used on a phone screenshot in any light.
 
 ## Type
 
 | Role | Face | Use |
 |---|---|---|
-| Display | **Big Shoulders Display** 800–900, caps, tracking −0.01em | h1/h2, grades |
-| Stamp | **Big Shoulders Stencil Display** 900 | Verdict stamps (PASS / FAIL / NOT GRADED) |
-| Text / UI | **Schibsted Grotesk** 400/500/700 (a grotesk built for a news publisher) | Body, nav, buttons |
-| Data / receipt | **Martian Mono** 400/600, tabular numerals | Prices, receipts, evidence, selectors only: never as a "tech" costume |
+| Display | **Anybody Variable**, `wdth 150`, `wght 900`, uppercase, **filled with horizontal stripes** (`background-clip: text`) | h1/h2, numbers. The stripes vibrate against the line fields. |
+| Text | **Familjen Grotesk Variable** | Body, UI, buttons |
+| Data | **Martian Mono Variable**, tabular numerals | Prices, bills, evidence |
 
-**Scale:** 14 / 16 / 18 / 22 / 30 / 44 / 64 / 96 px, with display capped at 6rem. Body measure is 60–70ch.
+## The illusions (each one does a job)
 
-## Shape, depth, texture
+1. **Decoder (signature).** Field stripes `ink 0–2px / white 2–4px`; hidden text in the opposite phase; the decoder bars are `clear 0–2 / ink 2–4`. Under the decoder the field turns solid ink and the hidden text reads as light stripes. Every layer shares the plate's origin, so the phases never drift. Keyboard: a slider; a "Show everything" toggle; screen readers get the plain text.
+2. **Line field.** A canvas of vertical lines that bulge away from the pointer like a lens, used as a full-bleed band with one statistic. It rests under reduced motion.
+3. **Café wall.** Rows of offset black and white tiles between sections. The rows are parallel but look tilted, a quiet reminder that the eye is easy to fool.
+4. **Striped type.** Display letters are made of lines and settle to solid ink on hover or focus (the ledger of 13 patterns).
 
-* **Radius:** 2 px on film and 0 on receipts (paper is cut).
-* **Depth:** Films sit on the lightbox with a soft shadow (`0 18px 40px -12px rgb(0 0 0 / .7)`). There are no hard offset shadows.
-* **Texture:** Silver-halide grain is an SVG noise at 5% on `--void`. The receipt's perforated top and bottom edges come from a CSS mask.
+## Shape and motion
 
-## Motion
+* **Corners:** 0 radius everywhere; rules are full ink.
+* **Shadows:** none, because op-art is flat; depth comes from inversion.
+* **Buttons:** a primary button is an ink slab whose inner stripes slide on hover. A secondary button is a 2 px ink outline that inverts on hover. Labels are a verb plus an object.
+* **Ease:** `cubic-bezier(.16,1,.3,1)`. The decoder sweeps once on load. Nothing else animates on scroll.
 
-* **Signature moment: the scanner.** In the hero viewer the beam sweeps once on load, then follows the pointer or a drag. A keyboard slider and an "X-ray on/off" toggle drive the same reveal.
-* **Second moment: the receipt prints** in the drip-delta section the first time it is on screen. The slot reveal uses `clip-path`, 1.4 s.
-* **Ease:** `cubic-bezier(.16,1,.3,1)`.
-* **Hover:** buttons step 1 px and press on click; linked rows tint `--film-2`; underlines draw.
-* **No scroll fade-ins** on sections.
-* **Reduced motion:** the beam rests at 62% and the receipt shows fully printed.
+## Logo
 
-## Browser surfaces
+A black tile holding a **Z drawn in horizontal lines**: the brand is itself an interference pattern. The wordmark is ZHAPTO in Anybody 150-width, line-filled.
 
-`::selection` is marker on void; the caret is marker; the focus ring is a 2 px `--marker` outline at 3 px offset. Scrollbars are themed `--line` on `--void`, and numerals are tabular in data.
+## Calm mode (companies, certificates, reports)
 
-## Components
+Same tokens and type. No line field, no café wall, and display stripes only on the h1, so the evidence stays the hero.
 
-* **Nav:** wordmark plus 4 links plus the main action. On a phone it becomes a full-screen menu.
-* **Buttons:** primary is marker fill with ink text; secondary is a bone outline. Labels are a verb plus an object. The main action reads **"Get the extension"** everywhere.
-* **Stamp:** stencil type with a 2 px border, rotated −4°, coloured riso, pass or bone-dim.
-* **Receipt:** 360 px paper column, Martian Mono, dashed dividers, label-left/amount-right rows. Exposed lines carry a marker highlight with an annotation.
-* **Viewer (lightbox):** a film frame holding live HTML of a checkout, with an X-ray layer revealed by `clip-path: inset()`.
-* **Ledger:** the 13 patterns as numbered rows. The Annexure number carries information, which is why the numbers are allowed.
+## Bans
 
-## Bans (impeccable craft floor + tasteskill)
-
-Eyebrow labels above headings, same-size icon cards as page structure, gradient text, decorative glass, one-sided border bars, hard offset shadows, emoji as icons, captions under images, "Learn more" buttons, invented proof, and violet.
+Eyebrow labels, rounded cards, soft shadows, gradient text, glass, emoji icons, generic yellow pill buttons, "Learn more", invented proof, and violet.

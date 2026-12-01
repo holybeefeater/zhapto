@@ -1,39 +1,39 @@
-@font-face { font-family: "Zhapto Display"; font-weight: 900; src: url("../fonts/display-900.woff2") format("woff2"); }
+@font-face { font-family: "Zhapto Display"; font-weight: 100 900; font-stretch: 50% 150%; src: url("../fonts/display-900.woff2") format("woff2"); }
 @font-face { font-family: "Zhapto Text"; font-weight: 100 900; src: url("../fonts/text.woff2") format("woff2"); }
 @font-face { font-family: "Zhapto Mono"; font-weight: 100 900; src: url("../fonts/mono.woff2") format("woff2"); }
-@font-face { font-family: "Zhapto Display"; font-weight: 900; src: url("../fonts/display-900-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0, U+2113, U+A720-A7FF; }
+@font-face { font-family: "Zhapto Display"; font-weight: 100 900; font-stretch: 50% 150%; src: url("../fonts/display-900-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0, U+2113, U+A720-A7FF; }
 @font-face { font-family: "Zhapto Text"; font-weight: 100 900; src: url("../fonts/text-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0, U+2113, U+A720-A7FF; }
 @font-face { font-family: "Zhapto Mono"; font-weight: 100 900; src: url("../fonts/mono-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0, U+2113, U+A720-A7FF; }
-:root { --void: #07090c; --film: #0f161c; --film-2: #16212a; --line: #22313c; --bone: #e3ecee; --bone-dim: #9cb0b7; --marker: #ffd60a; --riso: #ff3ea5; color-scheme: dark; }
+:root { --void: #f1f1ee; --paper: #ffffff; --ink: #0b0b0c; --bone-dim: #55554f; --marker: #d4ff3a; --riso: #ff3b1f; --stripe: repeating-linear-gradient(90deg, #0b0b0c 0 2px, transparent 2px 4px); color-scheme: light; }
 * { box-sizing: border-box; }
-body { margin: 0; width: 360px; background: var(--film); color: var(--bone); font: 400 13.5px/1.45 "Zhapto Text", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-::selection { background: var(--marker); color: var(--void); }
-.head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
-.brand { display: inline-flex; align-items: center; gap: 8px; font: 900 20px/1 "Zhapto Display", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .02em; margin-right: auto; }
-.count { font: 600 11px/1 "Zhapto Mono", monospace; background: var(--riso); color: #12060c; padding: 5px 7px; }
+body { margin: 0; width: 360px; background: var(--paper); color: var(--ink); font: 400 13.5px/1.45 "Zhapto Text", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; border: 2px solid var(--ink); }
+::selection { background: var(--marker); color: var(--ink); }
+.head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--ink); color: #fff; position: relative; }
+.head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; background: var(--stripe); }
+.brand { display: inline-flex; align-items: center; gap: 9px; font: 900 19px/1 "Zhapto Display", "Arial Black", sans-serif; font-stretch: 150%; text-transform: uppercase; letter-spacing: -.01em; margin-right: auto; }
+.count { font: 700 11px/1 "Zhapto Mono", monospace; background: var(--riso); color: #fff; padding: 5px 7px; }
 .pad { padding: 14px; margin: 0; }
 .muted { color: var(--bone-dim); }
-.site { padding: 12px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
-.site b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.site { padding: 20px 14px 12px; border-bottom: 2px solid var(--ink); display: grid; gap: 2px; }
+.site b { font: 800 14px/1.2 "Zhapto Display", Arial, sans-serif; font-stretch: 120%; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .site span { font: 400 11px/1.4 "Zhapto Mono", monospace; color: var(--bone-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.meter { padding: 12px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
-.meter .big { font: 600 20px/1.1 "Zhapto Mono", monospace; font-variant-numeric: tabular-nums; }
-.meter .hl { color: var(--marker); }
-ul { list-style: none; margin: 0; padding: 4px 14px; max-height: 220px; overflow: auto; }
-li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 8px 0; }
-li + li { border-top: 1px solid var(--line); }
-.no { font: 600 12px/1.5 "Zhapto Mono", monospace; color: var(--riso); }
-.no--review { color: var(--marker); }
-li b { display: block; }
+.meter { padding: 12px 14px; border-bottom: 2px solid var(--ink); background: var(--void); display: grid; gap: 4px; }
+.meter .big { font: 700 21px/1.1 "Zhapto Mono", monospace; font-variant-numeric: tabular-nums; }
+.meter .hl { background: var(--marker); padding: 0 3px; }
+ul { list-style: none; margin: 0; padding: 4px 14px; max-height: 220px; overflow: auto; scrollbar-color: var(--ink) var(--paper); }
+li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 9px 0; }
+li + li { border-top: 1px solid var(--ink); }
+.no { font: 700 12px/1.5 "Zhapto Mono", monospace; color: var(--riso); }
+.no--review { color: var(--bone-dim); }
+li b { display: block; font: 800 13px/1.25 "Zhapto Display", Arial, sans-serif; font-stretch: 120%; text-transform: uppercase; }
 li span.ev { color: var(--bone-dim); font-size: 12px; display: block; }
-.actions { display: grid; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); }
-.btn { min-height: 40px; padding: 0 14px; border: 1.5px solid var(--bone); background: transparent; color: var(--bone); font: 700 13.5px/1 "Zhapto Text", Arial, sans-serif; cursor: pointer; border-radius: 2px; transition: transform .18s cubic-bezier(.16, 1, .3, 1); }
-.btn:hover { transform: translateY(-1px); background: var(--film-2); }
-.btn:active { transform: translateY(1px); }
-.btn--primary { background: var(--marker); border-color: var(--marker); color: var(--void); }
-.btn--primary:hover { background: #ffe14d; }
-.btn:disabled { opacity: .5; cursor: default; transform: none; }
-:focus-visible { outline: 2px solid var(--marker); outline-offset: 2px; }
+.actions { display: grid; gap: 8px; padding: 12px 14px; border-top: 2px solid var(--ink); }
+.btn { min-height: 40px; padding: 0 14px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font: 700 13.5px/1 "Zhapto Text", Arial, sans-serif; cursor: pointer; transition: transform .18s cubic-bezier(.16, 1, .3, 1), box-shadow .18s cubic-bezier(.16, 1, .3, 1); }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 2px 2px 0 var(--ink); }
+.btn:active { transform: none; box-shadow: none; }
+.btn--primary { background: var(--ink); color: #fff; }
+.btn:disabled { opacity: .5; cursor: default; transform: none; box-shadow: none; }
+:focus-visible { outline: 3px solid var(--riso); outline-offset: 2px; }
 .status { padding: 0 14px 12px; margin: 0; font-size: 12px; color: var(--bone-dim); }
-.foot { padding: 10px 14px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--bone-dim); }
-.foot a { color: var(--bone); }
+.foot { padding: 10px 14px; border-top: 2px solid var(--ink); font-size: 11.5px; color: var(--bone-dim); }
+.foot a { color: var(--ink); }

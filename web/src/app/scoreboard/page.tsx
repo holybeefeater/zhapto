@@ -11,7 +11,7 @@ export default function Scoreboard() {
   return (
     <>
       <section className="wrap page-head">
-        <h1 className="display h1">Dark-pattern scoreboard for Indian apps</h1>
+        <h1 className="display h1 striped">Dark-pattern scoreboard for Indian apps</h1>
         <p className="lede muted">
           Grades come from full checkout audits with signed evidence. Real apps read on their public pages only are listed
           but not graded: a landing page is not a checkout.

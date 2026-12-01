@@ -12,10 +12,10 @@
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/anybody": "^5.3.0",
+    "@fontsource-variable/familjen-grotesk": "^5.3.0",
     "@fontsource-variable/martian-mono": "5.3.0",
     "@fontsource-variable/schibsted-grotesk": "5.3.0",
-    "@fontsource/big-shoulders-display": "5.3.0",
-    "@fontsource/big-shoulders-stencil-display": "5.3.0",
     "@noble/ed25519": "3.2.0",
     "@tesseract.js-data/eng": "^1.0.0",
     "lucide-react": "1.85.0",

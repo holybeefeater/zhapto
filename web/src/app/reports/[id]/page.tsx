@@ -25,7 +25,7 @@ export default async function ReportPage({ params }: { params: Promise<{ id: str
       <section className="wrap page-head">
         <div className="report-head">
           <div style={{ display: "grid", gap: 16 }}>
-            <h1 className="display h1">{r.display_name} audit</h1>
+            <h1 className="display h1 striped">{r.display_name} audit</h1>
             <p className="lede muted">
               {r.partial
                 ? `Public landing page read on ${created} IST. Status: ${r.status}. A landing page is not a checkout, so this app is not graded.`

@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/big-shoulders-display/800";
-import "@fontsource/big-shoulders-display/900";
-import "@fontsource/big-shoulders-stencil-display/900";
-import "@fontsource-variable/schibsted-grotesk";
+import "@fontsource-variable/anybody/wdth";
+import "@fontsource-variable/familjen-grotesk";
 import "@fontsource-variable/martian-mono";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
@@ -20,10 +18,10 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   icons: { icon: "/icon.svg", apple: "/icons/apple-touch-icon.png" },
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "Zhapto", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "Zhapto", statusBarStyle: "black" },
 };
 
-export const viewport: Viewport = { themeColor: "#07090c", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#0b0b0c", colorScheme: "light" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

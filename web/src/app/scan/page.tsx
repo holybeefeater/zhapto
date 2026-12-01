@@ -10,7 +10,7 @@ export default function ScanPage() {
   return (
     <>
       <section className="wrap page-head scan-head">
-        <h1 className="display h1">Scan a checkout screenshot</h1>
+        <h1 className="display h1 striped">Scan a checkout screenshot</h1>
         <p className="lede muted">
           Screenshot the cart or payment screen in any shopping app. Zhapto reads the bill on your phone: the item total, every
           fee and add-on on top, and the CCPA dark patterns in the text. The screenshot never leaves your device.

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return (
     <section className="wrap page-head" style={{ maxWidth: 820 }}>
-      <h1 className="display h1">Privacy policy</h1>
+      <h1 className="display h1 striped">Privacy policy</h1>
       <p className="lede muted">Effective 1 December 2026. Applies to the Zhapto browser extension and zhapto.vercel.app.</p>
 
       <div style={{ display: "grid", gap: 28, marginTop: 24 }}>

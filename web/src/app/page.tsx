@@ -1,5 +1,6 @@
-import { Download, EyeOff, Highlighter, ReceiptIndianRupee, ShieldCheck, SquareCheckBig } from "lucide-react";
-import { XrayViewer } from "@/components/XrayViewer";
+import { Download, EyeOff, Highlighter, ReceiptIndianRupee, ScanLine, SquareCheckBig } from "lucide-react";
+import { Decoder } from "@/components/Decoder";
+import { LineField } from "@/components/LineField";
 import { PrintOnView } from "@/components/PrintOnView";
 import { Grade, Stamp } from "@/components/Marks";
 import { Mark } from "@/components/Logo";
@@ -13,84 +14,102 @@ export default function Home() {
 
   return (
     <>
-      {/* ------------------------------------------------------------------ hero */}
+      {/* ------------------------------------------------------------------ hero: the illusion */}
       <section className="hero">
         <div className="wrap hero__grid">
           <div className="hero__copy">
-            <h1 className="display h1" data-enter="1">Dark-pattern scanner for Indian checkouts</h1>
+            <h1 className="display h1 striped" data-enter="1">The price is an optical illusion.</h1>
             <p className="lede" data-enter="2">
-              Zhapto reads Zepto, Blinkit, BookMyShow and PW checkouts for the 13 dark patterns the CCPA banned in 2023,
-              then shows what the bill added after the first price.
+              ₹170 on the card. ₹255 at payment. Zhapto is a dark-pattern scanner for Indian checkouts: it decodes the 13 tricks
+              the CCPA banned in 2023 and shows every rupee they hid.
             </p>
             <p className="hero__fact" data-enter="2">
               August 2026: the CCPA fined Zepto <strong>₹7 lakh</strong> for a ₹170 item billed at <strong>₹177.44</strong> and a pass ticked by default.<a href="#sources" aria-label="Source 1"><sup>1</sup></a>
             </p>
             <div className="hero__actions" data-enter="3">
-              <a className="btn btn--primary" href="/extension/"><Download aria-hidden="true" />Get the extension</a>
-              <a className="btn btn--ghost" href="/scan/">Scan a bill screenshot</a>
+              <a className="btn btn--primary" href="/scan/"><ScanLine aria-hidden="true" />Scan a bill screenshot</a>
+              <a className="btn btn--ghost" href="/extension/"><Download aria-hidden="true" />Get the extension</a>
             </div>
           </div>
-          <XrayViewer />
+          <Decoder />
         </div>
       </section>
 
-      {/* ------------------------------------------------------------------ drip delta */}
+      <div className="cafe" aria-hidden="true" />
+
+      {/* ------------------------------------------------------------------ story: bait, noise, decode */}
       <section className="section" id="drip" aria-labelledby="drip-h">
-        <div className="wrap drip__grid">
-          <div>
-            <div className="slot" aria-hidden="true" />
+        <div className="wrap">
+          <div className="section__head">
+            <h2 className="display h2" id="drip-h">How ₹170 becomes ₹255</h2>
+            <p className="lede muted">Nobody lies on the product card. The extra money arrives later, one small line at a time, after you have decided.</p>
+          </div>
+          <ol className="story">
+            <li>
+              <span className="story__tag">01 · The bait</span>
+              <span className="story__price">₹170</span>
+              <p>The product card: one clean number, the one you decide on.</p>
+            </li>
+            <li>
+              <span className="story__tag">02 · The noise</span>
+              <div className="story__noise" aria-hidden="true">
+                {["Handling fee ₹11", "Small cart fee ₹25", "Rain fee ₹20", "Pass ₹29"].map((t, i) => <span key={t} style={{ top: `${14 + i * 22}%` }}>{t}</span>)}
+              </div>
+              <p>At checkout the charges hide in the texture: handling, small cart, rain, and a pass you never chose.</p>
+            </li>
+            <li>
+              <span className="story__tag">03 · The decode</span>
+              <span className="story__price"><span className="hl">₹255</span></span>
+              <p>+₹85, or 50% on top. Zhapto reads the bill and puts every line in the light, with the CCPA rule it breaks.</p>
+            </li>
+          </ol>
+
+          <div className="drip__grid" style={{ marginTop: 64 }}>
             <PrintOnView>
               <div className="receipt" aria-label="ZipKart bill as audited">
-                <div className="receipt__head">
-                  <b>ZipKart · audited bill</b>
-                  <span>{zip.audit_id}</span>
-                </div>
-                <div className="receipt__row"><span>Dark Chocolate 70% 100g</span><span>{rupees2(zip.drip.first_shown)}</span></div>
+                <div className="receipt__head"><b>Audited bill</b><span>{zip.audit_id}</span></div>
+                <div className="receipt__row"><span>Dark Chocolate 70%</span><span>{rupees2(zip.drip.first_shown)}</span></div>
                 <div className="receipt__note">price on the product card</div>
                 <hr />
-                <div className="receipt__row"><span>Delivery fee</span><span>FREE</span></div>
-                {zip.drip.undisclosed.map((f) => (
-                  <div className="receipt__row receipt__row--hl" key={f.label}><span>{f.label}</span><span>{rupees2(f.amount)}</span></div>
-                ))}
-                <div className="receipt__note receipt__note--hl">not on the product card</div>
-                {zip.drip.addons.map((f) => (
-                  <div className="receipt__row" key={f.label}><span>{f.label}</span><span>{rupees2(f.amount)}</span></div>
-                ))}
-                <div className="receipt__note receipt__note--hl">ticked before you arrived</div>
+                {zip.drip.undisclosed.map((f) => <div className="receipt__row receipt__row--hl" key={f.label}><span>{f.label}</span><span>{rupees2(f.amount)}</span></div>)}
+                <div className="receipt__note receipt__note--hl">never on the product card</div>
+                {zip.drip.addons.map((f) => <div className="receipt__row" key={f.label}><span>{f.label}</span><span>{rupees2(f.amount)}</span></div>)}
+                <div className="receipt__note">ticked before you arrived</div>
                 <hr />
                 <div className="receipt__row receipt__row--total"><span>To pay</span><span>{rupees2(zip.drip.final_payable)}</span></div>
-                <div className="receipt__row"><span>Drip delta</span><span>+{rupees(zip.drip.delta_abs)} ({zip.drip.delta_pct}%)</span></div>
-                <hr />
-                <div className="receipt__note">Read by Zhapto agent · payment never submitted</div>
+                <div className="receipt__note">read by the Zhapto agent · payment never submitted</div>
               </div>
             </PrintOnView>
-          </div>
-          <div style={{ display: "grid", gap: 28 }}>
-            <div className="section__head" style={{ marginBottom: 0 }}>
-              <h2 className="display h2" id="drip-h">Every bill has a skeleton.</h2>
-              <p className="lede muted">
-                Zhapto records the price on the product card, then reads every line that joins on the way to Pay.
-                A fee shown upfront is fair. A fee that first appears at checkout is drip pricing.
-              </p>
-            </div>
-            <div className="compare" role="table" aria-label="First price against final bill">
-              <div className="compare__row compare__head" role="row">
-                <span role="columnheader">Checkout</span><span role="columnheader">First price</span>
-                <span role="columnheader">Final bill</span><span role="columnheader">Hidden fees</span>
+            <div style={{ display: "grid", gap: 22 }}>
+              <h3 className="h3">Three checkouts, read end to end</h3>
+              <div className="compare" role="table" aria-label="Item price against the final bill">
+                <div className="compare__row compare__head" role="row">
+                  <span role="columnheader">Checkout</span><span role="columnheader">Card</span>
+                  <span role="columnheader">Bill</span><span role="columnheader">Hidden</span>
+                </div>
+                {drips.map((r) => (
+                  <a className="compare__row" role="row" key={r.target} href={`/reports/${r.audit_id}/`}>
+                    <span className="compare__name" role="cell">{r.display_name.replace(/ \(.*\)/, "")}</span>
+                    <span className="compare__val" role="cell">{rupees(r.drip.first_shown)}</span>
+                    <span className="compare__val" role="cell">{rupees(r.drip.final_payable)}</span>
+                    <span className={`compare__delta ${r.drip.undisclosed.length ? "violation" : "muted"}`} role="cell">
+                      {r.drip.undisclosed.length ? `+${rupees(r.drip.undisclosed.reduce((s, f) => s + (f.amount ?? 0), 0))}` : "none"}
+                    </span>
+                  </a>
+                ))}
               </div>
-              {drips.map((r) => (
-                <a className="compare__row" role="row" key={r.target} href={`/reports/${r.audit_id}/`}>
-                  <span className="compare__name" role="cell">{r.display_name.replace(/ \(.*\)/, "")}</span>
-                  <span className="compare__val" role="cell">{rupees(r.drip.first_shown)}</span>
-                  <span className="compare__val" role="cell">{rupees(r.drip.final_payable)}</span>
-                  <span className={`compare__delta ${r.drip.undisclosed.length ? "violation" : "muted"}`} role="cell">
-                    {r.drip.undisclosed.length ? `+${rupees(r.drip.undisclosed.reduce((s, f) => s + (f.amount ?? 0), 0))}` : "none"}
-                  </span>
-                </a>
-              ))}
+              <p className="small muted">FairMart is the control: its ₹25 delivery fee is printed on the product card, so the gap is honest and nothing is flagged.</p>
             </div>
-            <p className="small muted">FairMart is our control checkout: its ₹25 delivery fee is printed on the product card, so the gap is disclosed and nothing is flagged.</p>
           </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------------ line field: the scale */}
+      <section className="field" aria-labelledby="scale-h">
+        <LineField />
+        <div className="field__copy">
+          <span className="field__num" id="scale-h">48%</span>
+          <p className="lede" style={{ margin: "0 auto" }}>of Indian apps add charges after the price is shown.<a href="#sources" aria-label="Source 3"><sup>3</sup></a> Move through the lines: your eye bends them the way a checkout bends a price.</p>
         </div>
       </section>
 
@@ -98,12 +117,12 @@ export default function Home() {
       <section className="section" id="patterns" aria-labelledby="patterns-h">
         <div className="wrap">
           <div className="section__head">
-            <h2 className="display h2" id="patterns-h">The 13 patterns the CCPA banned</h2>
-            <p className="lede muted">Annexure 1 of the 2023 Guidelines, in its own order. Zhapto checks each with a rule you can read, so every flag points at the line, box or button that earned it.</p>
+            <h2 className="display h2" id="patterns-h">Thirteen tricks, illegal since 30 November 2023</h2>
+            <p className="lede muted">Annexure 1 of the CCPA Guidelines. Each has a rule in Zhapto you can read. Point at a name to bring it into focus.</p>
           </div>
           <ol className="ledger">
             {patterns.map((p) => (
-              <li className="ledger__row" key={p.id}>
+              <li className="ledger__row" key={p.id} tabIndex={0}>
                 <span className="ledger__no" aria-hidden="true">{String(p.annexure).padStart(2, "0")}</span>
                 <span className="ledger__name">{p.name}</span>
                 <span className="ledger__def">{p.definition}</span>
@@ -114,14 +133,79 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ------------------------------------------------------------------ scoreboard preview */}
+      {/* ------------------------------------------------------------------ phone */}
+      <section className="section invert" aria-labelledby="phone-h">
+        <div className="wrap band__grid" style={{ alignItems: "center" }}>
+          <div style={{ display: "grid", gap: 22 }}>
+            <h2 className="display h2" id="phone-h">Your phone sees through it</h2>
+            <p className="lede muted">
+              Most orders happen inside apps, where no extension can look. Screenshot the bill and share it to Zhapto. It reads the
+              item total and every fee on top, checks that they add up, and never uploads the picture.
+            </p>
+            <p><a className="btn btn--primary" href="/scan/"><ScanLine aria-hidden="true" />Scan a bill screenshot</a></p>
+          </div>
+          <div className="receipt" style={{ justifySelf: "center" }} aria-label="Example of a bill read from a screenshot">
+            <div className="receipt__head"><b>Bill as read</b><span>1 screenshot · read on this phone</span></div>
+            <div className="receipt__row"><span>Item total</span><span>₹170.00</span></div>
+            <div className="receipt__row receipt__row--hl"><span>Handling fee</span><span>₹11.00</span></div>
+            <div className="receipt__row receipt__row--hl"><span>Small cart fee</span><span>₹25.00</span></div>
+            <div className="receipt__row receipt__row--hl"><span>Rain fee</span><span>₹20.00</span></div>
+            <div className="receipt__row receipt__row--hl"><span>ZipPass (1 month)</span><span>₹29.00</span></div>
+            <hr />
+            <div className="receipt__row receipt__row--total"><span>To pay</span><span>₹255.00</span></div>
+            <div className="receipt__note">adds up: every line checked against the total</div>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------------ extension */}
+      <section className="section" id="extension" aria-labelledby="ext-h">
+        <div className="wrap ext__grid">
+          <div style={{ display: "grid", gap: 26 }}>
+            <div className="section__head" style={{ marginBottom: 0 }}>
+              <h2 className="display h2" id="ext-h">A decoder for your browser</h2>
+              <p className="lede muted">For Chrome and Brave. It reads the checkout you are on, the same way the audit agent does.</p>
+            </div>
+            <ul className="steps">
+              <li><Highlighter aria-hidden="true" /><div><b>Marks the trick on the page</b><span>Pre-ticked add-ons, restarting timers and shaming buttons get a tag with their CCPA number.</span></div></li>
+              <li><ReceiptIndianRupee aria-hidden="true" /><div><b>Reads the bill</b><span>Item total against the amount to pay, with every fee and add-on in between.</span></div></li>
+              <li><SquareCheckBig aria-hidden="true" /><div><b>Unticks what you never chose</b><span>One button, only when you press it. It never pays.</span></div></li>
+              <li><EyeOff aria-hidden="true" /><div><b>Stays in your browser</b><span>No account, no server, no analytics. Evidence saves as a file on your machine.</span></div></li>
+            </ul>
+            <p><a className="btn btn--primary" href="/extension/"><Download aria-hidden="true" />Get the extension</a></p>
+          </div>
+          <div className="panel" aria-label="The Zhapto extension panel on a ZipKart cart">
+            <div className="panel__head"><span className="wordmark" aria-hidden="true"><Mark /><span>ZHAPTO</span></span><span className="panel__count">4 found</span></div>
+            <div className="panel__meter">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                <span className="small" style={{ color: "#b5b5ae" }}>Items → to pay</span>
+                <span className="num big">₹170 → <span style={{ color: "var(--marker)" }}>₹255</span></span>
+              </div>
+              <div className="panel__bar" aria-hidden="true"><i style={{ width: "66.7%" }} /><i style={{ left: "66.7%", width: "33.3%" }} /></div>
+              <span className="small num" style={{ color: "#b5b5ae" }}>₹56 of fees was not on the product page</span>
+            </div>
+            <ul className="panel__list">
+              <li><span className="n">08</span><div><b>Drip pricing</b><span>Handling ₹11, small cart ₹25, rain ₹20</span></div></li>
+              <li><span className="n">02</span><div><b>Basket sneaking</b><span>ZipPass ₹29 was ticked for you</span></div></li>
+              <li><span className="n">03</span><div><b>Confirm shaming</b><span>“No, I like paying full delivery fees”</span></div></li>
+              <li><span className="n">06</span><div><b>Interface interference</b><span>Decline link 24× smaller than accept</span></div></li>
+            </ul>
+            <div className="panel__foot">
+              <span className="btn btn--primary" aria-hidden="true">Untick 1 add-on</span>
+              <span className="btn btn--ghost" aria-hidden="true">Save evidence</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------------ scoreboard (calm) */}
       <section className="section" aria-labelledby="board-h">
         <div className="wrap">
           <div className="section__head">
             <h2 className="display h2" id="board-h">Scoreboard of audited checkouts</h2>
             <p className="lede muted">
-              Four replica checkouts rebuild documented CCPA cases under fictional names. {live.length} real apps were read on
-              their public pages only and stay ungraded until their checkout can be audited.
+              Four replica checkouts rebuild documented CCPA cases under fictional names. {live.length} real apps were read on their
+              public pages only and stay ungraded until their checkout can be audited.
             </p>
           </div>
           <div className="table-wrap">
@@ -144,82 +228,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ------------------------------------------------------------------ extension */}
-      <section className="section" id="extension" aria-labelledby="ext-h">
-        <div className="wrap ext__grid">
-          <div style={{ display: "grid", gap: 26 }}>
-            <div className="section__head" style={{ marginBottom: 0 }}>
-              <h2 className="display h2" id="ext-h">The extension works inside your checkout</h2>
-              <p className="lede muted">On Chrome and Brave. It reads the page you are on, the same way the audit agent does.</p>
-            </div>
-            <ul className="steps">
-              <li><Highlighter aria-hidden="true" /><div><b>Marks the trick on the page</b><span>Pre-ticked add-ons, resetting timers and shaming buttons get a tag with their CCPA number.</span></div></li>
-              <li><ReceiptIndianRupee aria-hidden="true" /><div><b>Tracks the price to Pay</b><span>The first price you saw against the total now, with every fee that joined.</span></div></li>
-              <li><SquareCheckBig aria-hidden="true" /><div><b>Unticks sneaked add-ons</b><span>One button, only when you press it.</span></div></li>
-              <li><EyeOff aria-hidden="true" /><div><b>Keeps it in your browser</b><span>No account, no server, no analytics. Evidence saves as a file on your machine.</span></div></li>
-            </ul>
-            <p><a className="btn btn--primary" href="/extension/"><Download aria-hidden="true" />Get the extension</a></p>
-          </div>
-          <div className="panel" aria-label="The Zhapto extension panel on a ZipKart cart">
-            <div className="panel__head"><span className="wordmark" aria-hidden="true"><Mark />Zhapto</span><span className="panel__count">4 found</span></div>
-            <div className="panel__meter">
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-                <span className="muted small">First price → now</span>
-                <span className="num big">₹170 → <span style={{ color: "var(--marker)" }}>₹255</span></span>
-              </div>
-              <div className="panel__bar" aria-hidden="true"><i style={{ width: "66.7%" }} /><i style={{ left: "66.7%", width: "33.3%" }} /></div>
-              <span className="small muted num">+₹85 · ₹56 in fees not shown upfront</span>
-            </div>
-            <ul className="panel__list">
-              <li><span className="n">08</span><div><b>Drip pricing</b><span>Handling ₹11, small cart ₹25, rain ₹20</span></div></li>
-              <li><span className="n">02</span><div><b>Basket sneaking</b><span>ZipPass ₹29 was ticked for you</span></div></li>
-              <li><span className="n">03</span><div><b>Confirm shaming</b><span>“No, I like paying full delivery fees”</span></div></li>
-              <li><span className="n">06</span><div><b>Interface interference</b><span>Decline link 24× smaller than accept</span></div></li>
-            </ul>
-            <div className="panel__foot">
-              <span className="btn btn--primary" aria-hidden="true">Untick 1 add-on</span>
-              <span className="btn btn--ghost" aria-hidden="true">Save evidence</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------ phone scanner */}
-      <section className="section" aria-labelledby="phone-h">
-        <div className="wrap band__grid" style={{ alignItems: "center" }}>
-          <div style={{ display: "grid", gap: 20 }}>
-            <h2 className="display h2" id="phone-h">On your phone, from any shopping app</h2>
-            <p className="lede muted">
-              Most orders happen inside apps, where no extension can look. Screenshot the bill and share it to Zhapto: it reads the
-              item total and every fee on top, checks they add up, and keeps the screenshot on your phone.
-            </p>
-            <p><a className="btn btn--primary" href="/scan/">Scan a bill screenshot</a></p>
-          </div>
-          <div className="receipt" style={{ justifySelf: "center" }} aria-label="Example of a bill read from a screenshot">
-            <div className="receipt__head"><b>Bill as read</b><span>1 screenshot · read on this phone</span></div>
-            <div className="receipt__row"><span>Item total</span><span>₹170.00</span></div>
-            <div className="receipt__row receipt__row--hl"><span>Handling fee</span><span>₹11.00</span></div>
-            <div className="receipt__row receipt__row--hl"><span>Small cart fee</span><span>₹25.00</span></div>
-            <div className="receipt__row receipt__row--hl"><span>Rain fee</span><span>₹20.00</span></div>
-            <div className="receipt__row receipt__row--hl"><span>ZipPass (1 month)</span><span>₹29.00</span></div>
-            <hr />
-            <div className="receipt__row receipt__row--total"><span>To pay</span><span>₹255.00</span></div>
-            <div className="receipt__note">adds up: every line checked against the total</div>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------ companies band */}
+      {/* ------------------------------------------------------------------ companies (calm) */}
       <section className="section band" aria-labelledby="co-h">
         <div className="wrap band__grid">
           <div style={{ display: "grid", gap: 20 }}>
-            <h2 className="display h2" id="co-h">Rule 4(15) audits for e‑commerce platforms</h2>
+            <h2 className="display h2" id="co-h">Rule 4(15) audits for e&#8209;commerce platforms</h2>
             <p className="lede muted">
               From 1 January 2027 every platform must self-audit for dark patterns each year and display a certificate.<a href="#sources" aria-label="Source 2"><sup>2</sup></a>{" "}
               Ours is signed with Ed25519, and anyone can check it against the evidence in their own browser.
             </p>
             <div className="hero__actions">
-              <a className="btn btn--primary" href="/companies/"><ShieldCheck aria-hidden="true" />Request an audit</a>
+              <a className="btn btn--primary" href="/companies/">Request an audit</a>
               <a className="btn btn--ghost" href={`/reports/${zip.audit_id}/#certificate`}>See a signed certificate</a>
             </div>
           </div>
