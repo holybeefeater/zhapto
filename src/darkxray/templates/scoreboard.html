@@ -1,0 +1,19 @@
+{% extends "_base.html" %}
+{% block title %}Dark-Pattern Scoreboard{% endblock %}
+{% block body %}
+<h1>Dark-Pattern Scoreboard</h1>
+<p class="muted">Independent checks against the 13 patterns in the CCPA Dark Patterns Guidelines, 2023. Replica rows are fictional brands that reproduce documented enforcement cases. Live rows cover public landing pages only and are labelled partial.</p>
+<div class="panel scroll"><table>
+<tr><th>Rank</th><th>App</th><th>Vertical</th><th>Grade</th><th>Score</th><th>Verdict</th><th>Drip delta<br><span class="small">first → final</span></th><th>Patterns</th><th>Source</th></tr>
+{% for row in rows %}
+<tr><td>{{ loop.index }}</td>
+<td><strong>{{ row.display_name }}</strong>{% if row.partial %}<br><span class="small muted">partial · {{ row.status }}</span>{% endif %}<br><span class="small muted">{{ row.case_citation[:140] }}</span></td>
+<td>{{ row.vertical }}</td><td><span class="grade g-{{ row.grade|replace('/','') }}">{{ row.grade }}</span></td><td>{% if row.partial %}–{% else %}{{ row.score }}{% endif %}</td>
+<td class="verdict-{{ row.verdict }}">{{ row.verdict }}</td>
+<td>{% if row.drip_pct is not none %}+{{ '%g' % row.drip_pct }}%<br><span class="small muted">{% if row.hidden_fee_pct %}{{ '%g' % row.hidden_fee_pct }}% in hidden fees{% else %}no hidden fees{% endif %}</span>{% else %}–{% endif %}</td>
+<td>{% for p in row.patterns %}<span class="chip">{{ p }}</span>{% else %}<span class="small muted">none</span>{% endfor %}</td>
+<td class="small">{{ row.source }}</td></tr>
+{% endfor %}
+</table></div>
+<p class="small muted">Generated {{ generated }} · Methodology: SPEC.md §3 · Rule findings ≥0.70 count as confirmed.</p>
+{% endblock %}

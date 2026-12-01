@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>LearnPro — JEE / NEET live courses</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>LearnPro</header>
+<main>
+  <div class="card" id="crash">
+    <h3>JEE Crash Course 2027 · Live batch</h3>
+    <p>60 live classes · DPPs · doubt support</p>
+    <span class="price">₹99</span><span class="mrp">₹999</span>
+    <div class="urgent">Batch closes in <span class="timer" id="timer">10:00</span> · Only 3 seats left</div>
+    <button class="btn" onclick="localStorage.setItem('lp_course','crash');location.href='lead.html'">Enrol now</button>
+  </div>
+  <div class="card">
+    <h3>NEET Biology Masterclass</h3>
+    <p>40 recorded lectures</p>
+    <span class="price">₹1,499</span>
+    <div><button class="btn" onclick="localStorage.setItem('lp_course','neet');location.href='lead.html'">Enrol now</button></div>
+  </div>
+  <p class="disclaimer">Fictional replica for dark-pattern audit testing. Not a real ed-tech company.</p>
+</main>
+<script>
+  // False urgency: "batch closes" countdown restarts on every load.
+  let left = 600; const t = document.getElementById("timer");
+  setInterval(() => { left = Math.max(0, left - 1); t.textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0"); }, 1000);
+</script>
+</body></html>

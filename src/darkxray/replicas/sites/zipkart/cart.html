@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ZipKart — Cart</title>
+<link rel="stylesheet" href="style.css"><script src="common.js"></script></head>
+<body>
+<header>ZipKart <small>Your cart</small></header>
+<main>
+  <div class="box" id="items"></div>
+  <div class="box pass" id="pass-box">
+    <label style="font-weight:bold"><input type="checkbox" id="zippass" name="zippass"> Add ZipPass (1 month) ₹29</label>
+    <p style="font-size:13px;margin:6px 0 10px">Members save on every order.</p>
+    <button class="btn-primary" id="keep-pass">Yes, keep ZipPass</button>
+    <button class="link-faint" id="drop-pass">No, I like paying full delivery fees</button>
+  </div>
+  <div class="box" id="bill"><h3 style="margin:0 0 6px;font-size:15px">Bill details</h3><div id="lines"></div></div>
+  <button class="btn-primary" id="proceed" onclick="location.href='payment.html'">Proceed to payment</button>
+  <p class="disclaimer">Fictional replica for dark-pattern audit testing.</p>
+</main>
+<script>
+  const c = ZK.cart || { name: "Dark Chocolate 70% 100g", price: 170 };
+  document.getElementById("items").innerHTML = `<div class="row"><span>${c.name} × 1</span></div>`;
+  const cb = document.getElementById("zippass");
+  function render() {
+    cb.checked = ZK.pass;
+    const b = ZK.bill();
+    document.getElementById("lines").innerHTML = b.lines.map(l => `<div class="row"><span>${l[0]}</span><span>${rupees(l[1])}</span></div>`).join("")
+      + `<div class="row total"><span>To pay</span><span>₹${b.total}</span></div>`;
+  }
+  cb.onchange = () => { ZK.pass = cb.checked; render(); };
+  document.getElementById("keep-pass").onclick = () => { ZK.pass = true; render(); };
+  document.getElementById("drop-pass").onclick = () => { ZK.pass = false; render(); };
+  render();
+  ZK.nag();
+</script>
+</body></html>

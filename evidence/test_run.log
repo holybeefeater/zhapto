@@ -1,0 +1,56 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/darkxray
+configfile: pyproject.toml
+testpaths: tests
+plugins: asyncio-1.5.0, anyio-4.16.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 200 items
+
+tests/test_agent_guardrails_live.py ...............                      [  7%]
+tests/test_api_cli.py .........                                          [ 12%]
+tests/test_certificate_store_report.py ........                          [ 16%]
+tests/test_classifier_llm.py .........                                   [ 20%]
+tests/test_detectors_flow.py ........                                    [ 24%]
+tests/test_detectors_screen.py ......................................... [ 45%]
+..................................                                       [ 62%]
+tests/test_e2e_replicas.py ......................                        [ 73%]
+tests/test_policy_scoring.py ...........................                 [ 86%]
+tests/test_pricing.py ........................                           [ 98%]
+tests/test_taxonomy.py ...                                               [100%]
+
+---------- generated xml file: /home/user/darkxray/evidence/junit.xml ----------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                                 Stmts   Miss  Cover   Missing
+------------------------------------------------------------------
+src/darkxray/__init__.py                 1      0   100%
+src/darkxray/agent/__init__.py           0      0   100%
+src/darkxray/agent/browser.py           56      7    88%   47-51, 66-67
+src/darkxray/agent/flows.py             18      0   100%
+src/darkxray/agent/live.py              55      0   100%
+src/darkxray/agent/policy.py           134      2    99%   96, 104
+src/darkxray/agent/runner.py           115      2    98%   70, 135
+src/darkxray/api.py                     76      0   100%
+src/darkxray/audit.py                   69      1    99%   94
+src/darkxray/certificate.py             72      1    99%   29
+src/darkxray/classifier.py              51      0   100%
+src/darkxray/cli.py                    112      0   100%
+src/darkxray/detectors/__init__.py       3      0   100%
+src/darkxray/detectors/flow.py          51      1    98%   35
+src/darkxray/detectors/screen.py       215      0   100%
+src/darkxray/llm.py                     72      0   100%
+src/darkxray/models.py                 152      0   100%
+src/darkxray/pricing.py                 87      0   100%
+src/darkxray/replicas/__init__.py       28      0   100%
+src/darkxray/report.py                  45      0   100%
+src/darkxray/scoring.py                 26      0   100%
+src/darkxray/store.py                   55      1    98%   15
+src/darkxray/taxonomy.py                31      0   100%
+------------------------------------------------------------------
+TOTAL                                 1524     15    99%
+Coverage HTML written to dir evidence/htmlcov
+Coverage JSON written to file evidence/coverage.json
+Required test coverage of 90% reached. Total coverage: 99.02%
+======================== 200 passed in 72.01s (0:01:12) ========================

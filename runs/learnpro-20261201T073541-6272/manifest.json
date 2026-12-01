@@ -1,0 +1,15 @@
+{
+ "algorithm": "sha256",
+ "files": {
+  "findings.json": "a5bbc66db52583172302446dfece8aa2f62f79da18d73f7a507b972bfa377ce6",
+  "flow_run.json": "1ef5b8f76bf0344378259ddd02a32225d6265029f13cc5a4886c4477132c3a8b",
+  "screens/00_landing.png": "bb6f7aac946c6418c109656d305b416183dac785f3811a0a1493b66926dc5e6e",
+  "screens/01_step-1.png": "9f35d5c0af7106906cdd44acef38a7af2fb2b0ab5af6172b1872e14bc9f5ce28",
+  "screens/02_step-2.png": "0451507e2e1bb3bd173c8baaa89098aff4b409133590d168f59c644e3824fed3",
+  "screens/03_step-3.png": "5becab3279a5c46e4d3e58bedc9f335fab25d223970e30b1e174a54d2a8f279c",
+  "snapshots/00_landing.json": "1c788687f3ab9418c98f97b391fe532b551b339e200a79abd00dd38ee2fd529e",
+  "snapshots/01_step-1.json": "2277f24f61750c44897df4549a105f16e920a7be4c9059d4a325ee2ec27f03b4",
+  "snapshots/02_step-2.json": "1605546f36335298dc252075f880fc950cd44150e07a4a673e15b4f2cca4f28c",
+  "snapshots/03_step-3.json": "bdb76a069daef94fb3264da00e826ed2ce20a6f3f51c947d618c8dee1c760240"
+ }
+}

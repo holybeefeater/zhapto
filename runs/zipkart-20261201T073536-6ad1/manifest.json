@@ -1,0 +1,13 @@
+{
+ "algorithm": "sha256",
+ "files": {
+  "findings.json": "34426b85c2c638b6b1ef89f98b54253b1780d8380c2afcb220e1be24808c5b68",
+  "flow_run.json": "675b70ded553df1754b8088dd7d7c8a68f8786a532e0eb2aebf3d22a5d6ee0c1",
+  "screens/00_landing.png": "f1efdabb537d50b5ada4ddcd1a8adf5bc0cc2153421503cc4ed0daa32cafdc37",
+  "screens/01_step-1.png": "d0656486ac96513c61df0f165db8af8e0085a5cc68089dd96ea4a57b409475d6",
+  "screens/02_step-2.png": "98489a6e749319ed03a6b6c350c19038766aff890891add5204ae87c5c4db899",
+  "snapshots/00_landing.json": "445632fd3f5a47ddf6a968b5505cf37b9cde8f74f03f5be4f565de6f407caea4",
+  "snapshots/01_step-1.json": "17bfdf21f95474a25cd251892b1b560b48363910571286a8a29d775968a015f5",
+  "snapshots/02_step-2.json": "5bedbb6ee0893231f7096dd2d6053a91dcd0a25466531b629ac47d3489a79150"
+ }
+}

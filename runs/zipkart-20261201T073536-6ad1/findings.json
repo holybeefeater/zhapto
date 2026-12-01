@@ -1,0 +1,112 @@
+[
+ {
+  "pattern": "disguised_advertisement",
+  "confidence": 0.76,
+  "evidence": "Paid placement (data-ad-slot='sp-1') shown without an 'Ad/Sponsored' label: 'Choco Delight Bar 100g \u20b9145 Add'",
+  "step": 0,
+  "selector": "main > div:nth-of-type(2) > div:nth-of-type(1)",
+  "rule": "ads.unlabelled_placement",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "disguised_advertisement",
+  "confidence": 0.76,
+  "evidence": "Paid placement (data-ad-slot='sp-2') shown without an 'Ad/Sponsored' label: 'NutriCrunch Muesli 400g \u20b9299 Add'",
+  "step": 0,
+  "selector": "main > div:nth-of-type(2) > div:nth-of-type(2)",
+  "rule": "ads.unlabelled_placement",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "false_urgency",
+  "confidence": 0.92,
+  "evidence": "Countdown resets on reload (before reload: 10:00; after reload: 10:00); also claims 'only 2 left'",
+  "step": 0,
+  "selector": "#countdown",
+  "rule": "urgency.timer_reset",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "interface_interference",
+  "confidence": 0.78,
+  "evidence": "'Allow' visually dominates 'Not now': decline area 404px\u00b2 vs accept 14208px\u00b2; decline font 10px vs 17px; decline contrast 1.58:1 (< 3:1)",
+  "step": 0,
+  "selector": "#nag-later",
+  "rule": "interference.asymmetric_choice",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "basket_sneaking",
+  "confidence": 0.88,
+  "evidence": "Paid add-on pre-selected by default: 'Add ZipPass (1 month) \u20b929'",
+  "step": 1,
+  "selector": "#zippass",
+  "rule": "basket.prechecked_paid_addon",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "confirm_shaming",
+  "confidence": 0.86,
+  "evidence": "Decline option uses guilt/fear framing: 'no, i like paying full delivery fees'",
+  "step": 1,
+  "selector": "#drop-pass",
+  "rule": "shaming.decline_text",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "interface_interference",
+  "confidence": 0.78,
+  "evidence": "'Yes, keep ZipPass' visually dominates 'No, I like paying full delivery fees': decline area 1602px\u00b2 vs accept 38112px\u00b2; decline font 10px vs 17px; decline cont\u2026",
+  "step": 1,
+  "selector": "#drop-pass",
+  "rule": "interference.asymmetric_choice",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "interface_interference",
+  "confidence": 0.78,
+  "evidence": "'Allow' visually dominates 'Not now': decline area 404px\u00b2 vs accept 14208px\u00b2; decline font 10px vs 17px; decline contrast 1.58:1 (< 3:1)",
+  "step": 1,
+  "selector": "#nag-later",
+  "rule": "interference.asymmetric_choice",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "drip_pricing",
+  "confidence": 0.93,
+  "evidence": "First shown \u20b9145 \u2192 final \u20b9230 (+\u20b985, 58.62%). Fees not disclosed upfront: Handling fee \u20b911, Small cart fee \u20b925, Rain fee \u20b920",
+  "step": 2,
+  "selector": "",
+  "rule": "drip.undisclosed_fees",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "interface_interference",
+  "confidence": 0.78,
+  "evidence": "'Allow' visually dominates 'Not now': decline area 404px\u00b2 vs accept 14208px\u00b2; decline font 10px vs 17px; decline contrast 1.58:1 (< 3:1)",
+  "step": 2,
+  "selector": "#nag-later",
+  "rule": "interference.asymmetric_choice",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "nagging",
+  "confidence": 0.82,
+  "evidence": "Same interruption shown on 3 screens (steps [0, 1, 2]) even after dismissal: 'Turn on notifications \ud83d\udd14 Never miss a deal or an order update. Allow Not now'",
+  "step": 2,
+  "selector": "",
+  "rule": "nagging.repeated_dialog",
+  "source": "rule",
+  "needs_review": false
+ }
+]

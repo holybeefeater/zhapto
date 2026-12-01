@@ -1,0 +1,54 @@
+{
+ "audit_id": "bigbasket-20261201T073625-afba",
+ "target": "bigbasket",
+ "display_name": "BigBasket",
+ "vertical": "Quick-commerce",
+ "source": "live-public",
+ "case_citation": "Live public page (partial audit)",
+ "mode": "live",
+ "created_at": "2026-12-01T07:36:28.999070Z",
+ "run": {
+  "target": "bigbasket",
+  "start_url": "https://www.bigbasket.com",
+  "mode": "live",
+  "screens": [
+   {
+    "step": 0,
+    "label": "landing",
+    "url": "https://www.bigbasket.com/",
+    "title": "Access Denied",
+    "text": "Access Denied\nYou don't have permission to access \"http://www.bigbasket.com/\" on this server.\n\nReference #18.8d5d1ab8.1796110585.a4816846\n\nhttps://errors.edgesuite.net/18.8d5d1ab8.1796110585.a4816846",
+    "elements": [],
+    "line_items": [],
+    "timers": [],
+    "dialogs": [],
+    "timer_reset": null,
+    "timers_before": [],
+    "screenshot": "screens/00_landing.png",
+    "snapshot_path": "snapshots/00_landing.json",
+    "action_taken": "",
+    "dismissed_dialogs": []
+   }
+  ],
+  "first_price": null,
+  "final_price": null,
+  "reached_payment": false,
+  "stop_reason": "robots.txt allows this path; public landing page captured (read-only, no interaction)",
+  "blocked_actions": [],
+  "status": "blocked (HTTP 403)"
+ },
+ "findings": [],
+ "drip": {
+  "first_shown": null,
+  "final_payable": null,
+  "delta_abs": null,
+  "delta_pct": null,
+  "undisclosed_fees": [],
+  "disclosed_fees": [],
+  "addons": []
+ },
+ "score": 100.0,
+ "grade": "N/A",
+ "verdict": "INCONCLUSIVE",
+ "partial": true
+}

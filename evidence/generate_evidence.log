@@ -1,0 +1,91 @@
+{
+ "matrix": [
+  [
+   "zipkart",
+   "auto",
+   1.0,
+   1.0
+  ],
+  [
+   "learnpro",
+   "auto",
+   1.0,
+   1.0
+  ],
+  [
+   "showtix",
+   "auto",
+   1.0,
+   1.0
+  ],
+  [
+   "fairmart",
+   "auto",
+   1.0,
+   1.0
+  ],
+  [
+   "zipkart",
+   "scripted",
+   1.0,
+   1.0
+  ],
+  [
+   "learnpro",
+   "scripted",
+   1.0,
+   1.0
+  ],
+  [
+   "showtix",
+   "scripted",
+   1.0,
+   1.0
+  ],
+  [
+   "fairmart",
+   "scripted",
+   1.0,
+   1.0
+  ]
+ ],
+ "live": [
+  [
+   "zepto",
+   "empty page (HTTP 202; likely bot wall or app-only)"
+  ],
+  [
+   "blinkit",
+   "blocked (HTTP 403)"
+  ],
+  [
+   "instamart",
+   "empty page (HTTP 202; likely bot wall or app-only)"
+  ],
+  [
+   "bigbasket",
+   "blocked (HTTP 403)"
+  ],
+  [
+   "bookmyshow",
+   "blocked (HTTP 403)"
+  ],
+  [
+   "district",
+   "ok (HTTP 200)"
+  ],
+  [
+   "pw",
+   "ok (HTTP 200)"
+  ],
+  [
+   "unacademy",
+   "ok (HTTP 200)"
+  ],
+  [
+   "upgrad",
+   "ok (HTTP 200)"
+  ]
+ ],
+ "elapsed": 84.8
+}

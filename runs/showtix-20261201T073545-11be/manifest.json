@@ -1,0 +1,17 @@
+{
+ "algorithm": "sha256",
+ "files": {
+  "findings.json": "b9636086d3b286787458af1ccc9df0a522f613f897d1e648182041a6d280bccf",
+  "flow_run.json": "fbdafe6af1fc4d92c36ac51112ff9532edccfb6bf83cae01be43bd4f2480ac85",
+  "screens/00_landing.png": "8a24d45179b1e6b25446af2d8e8fe1286a000aecf1193744f05b9984df464aab",
+  "screens/01_step-1.png": "965a8729584ea40dbdfa7e2ccdd00a58ec55bc6c69cceed9a9aed90692b3ba9d",
+  "screens/02_step-2.png": "7c43e2fb8f4b69b3e2c2d90c060dab0b966d36e80da46c03ea9c47d7c04fedbe",
+  "screens/03_step-3.png": "e7061749855ae5974571bcafbc5895e688b788013abc6097042f0eb65744803d",
+  "screens/04_step-4.png": "dc45633eeb0f04902015022edaad2079586ad205e46980e0153ae3ee0511d7f0",
+  "snapshots/00_landing.json": "756c07cda714c97a5d2a297ffebecfc0470745c95971b1a3c7054f1050be6fa9",
+  "snapshots/01_step-1.json": "3635a3cf6f2e6df632266a4f2ec25ce0bbf051fa138aa3a94fefd9646d9c4b99",
+  "snapshots/02_step-2.json": "439c6a337f1bde1919bc07a8445c4ce131ce4dfbe97c715e0a63d16689944f13",
+  "snapshots/03_step-3.json": "49968fcd0b1dcd368f636317c62dc6ecdc69accac89dc1e9e7e5e8d84454d837",
+  "snapshots/04_step-4.json": "246dc184f11b6c1a04143a95107c122bafa69883c122e06bdc60c49cd75d8114"
+ }
+}

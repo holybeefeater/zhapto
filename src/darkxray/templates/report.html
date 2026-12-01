@@ -1,0 +1,61 @@
+{% extends "_base.html" %}
+{% block title %}Audit {{ r.display_name }}{% endblock %}
+{% block body %}
+<p class="muted small">Dark-Pattern X-Ray · audit report · {{ r.audit_id }}</p>
+<h1>{{ r.display_name }} <span class="grade g-{{ r.grade|replace('/','') }}">{{ r.grade }}</span></h1>
+<p class="muted">{{ r.vertical }} · source: {{ r.source }}{% if r.partial %} · <strong>partial: public pages only</strong>{% endif %} · mode: {{ r.mode }} · {{ r.created_at.strftime('%d %b %Y %H:%M UTC') }}</p>
+<p class="small">{{ r.case_citation }}</p>
+
+<div class="kpis">
+  <div class="panel kpi"><div class="l">Score</div><div class="v">{% if r.partial %}–{% else %}{{ r.score }}{% endif %}</div>{% if r.partial %}<div class="small muted">not graded: landing page only</div>{% endif %}</div>
+  <div class="panel kpi"><div class="l">Verdict</div><div class="v verdict-{{ r.verdict }}">{{ r.verdict }}</div></div>
+  <div class="panel kpi"><div class="l">Patterns found</div><div class="v">{{ patterns|length }} / 13</div></div>
+  <div class="panel kpi"><div class="l">Drip delta</div><div class="v">{% if r.drip.delta_abs is not none %}+₹{{ '%g' % r.drip.delta_abs }}{% else %}n/a{% endif %}</div>
+    <div class="small muted">{% if r.drip.delta_pct is not none %}{{ '%g' % r.drip.delta_pct }}% over first price{% endif %}</div></div>
+</div>
+
+<h2>Drip delta (first price shown vs final price payable)</h2>
+<div class="panel scroll">
+<table>
+<tr><th>First price shown</th><th>Final payable</th><th>Delta</th><th>Undisclosed fees</th><th>Disclosed fees</th><th>Add-ons in bill</th></tr>
+<tr><td>{% if r.drip.first_shown is not none %}₹{{ '%g' % r.drip.first_shown }}{% else %}–{% endif %}</td>
+<td>{% if r.drip.final_payable is not none %}₹{{ '%g' % r.drip.final_payable }}{% else %}–{% endif %}</td>
+<td>{% if r.drip.delta_abs is not none %}+₹{{ '%g' % r.drip.delta_abs }} ({{ '%g' % r.drip.delta_pct }}%){% else %}–{% endif %}</td>
+<td>{% for f in r.drip.undisclosed_fees %}<span class="chip">{{ f.label }} {{ f.amount_text }}</span>{% else %}none{% endfor %}</td>
+<td>{% for f in r.drip.disclosed_fees %}<span class="chip">{{ f.label }} {{ f.amount_text }}</span>{% else %}none{% endfor %}</td>
+<td>{% for f in r.drip.addons %}<span class="chip">{{ f.label }} {{ f.amount_text }}</span>{% else %}none{% endfor %}</td></tr>
+</table></div>
+
+<h2>Findings by CCPA pattern</h2>
+<div class="panel scroll"><table>
+<tr><th>#</th><th>Pattern</th><th>Max confidence</th><th>Status</th><th>Citation</th></tr>
+{% for p in patterns %}<tr><td>{{ p.annexure_no }}</td><td>{{ p.name }}</td><td>{{ '%.2f' % p.conf }}</td>
+<td>{% if p.confirmed %}<span class="verdict-FAIL">confirmed</span>{% else %}<span class="verdict-CONDITIONAL">needs review</span>{% endif %}</td>
+<td class="small">{{ p.citation }}</td></tr>
+{% else %}<tr><td colspan="5">No dark patterns detected.</td></tr>{% endfor %}
+</table></div>
+
+<h2>Screen-by-screen evidence</h2>
+{% for s in r.run.screens %}
+<div class="panel screen">
+  <div>{% if s.screenshot %}<a href="{{ s.screenshot }}"><img src="{{ s.screenshot }}" alt="Screenshot of step {{ s.step }}"></a>{% endif %}</div>
+  <div>
+    <h3>Step {{ s.step }} · {{ s.label }}</h3>
+    <p class="mono">{{ s.url }}</p>
+    {% if s.action_taken %}<p class="small"><strong>Agent action:</strong> {{ s.action_taken }}</p>{% endif %}
+    {% if s.timer_reset is not none %}<p class="small"><strong>Timer check:</strong> {{ s.timers_before|map(attribute='text')|join(', ') }} → after reload {{ s.timers|map(attribute='text')|join(', ') }} ({{ 'RESET' if s.timer_reset else 'genuine, kept counting' }})</p>{% endif %}
+    {% for f in by_step.get(s.step, []) %}
+    <div class="finding {{ '' if f.confirmed else 'review' }}"><strong>{{ names[f.pattern] }}</strong> · {{ '%.2f' % f.confidence }} · <span class="small muted">{{ f.rule }} · {{ f.source }}</span><br>
+      <span class="small">{{ f.evidence }}</span>{% if f.selector %}<br><span class="mono muted">{{ f.selector }}</span>{% endif %}</div>
+    {% else %}<p class="small muted">No findings on this screen.</p>{% endfor %}
+  </div>
+</div>
+{% endfor %}
+
+<h2>Agent run</h2>
+<div class="panel small">
+<p><strong>Stop reason:</strong> {{ r.run.stop_reason }} · <strong>Status:</strong> {{ r.run.status }} · <strong>Reached payment screen:</strong> {{ r.run.reached_payment }}</p>
+{% if r.run.blocked_actions %}<p><strong>Guardrail blocks:</strong> {{ r.run.blocked_actions|join('; ') }}</p>{% endif %}
+<p class="muted">Rules are the source of truth; LLM-only observations are marked "needs review" and never count toward a FAIL. This report is technical evidence, not a legal determination.</p>
+</div>
+{% endblock %}

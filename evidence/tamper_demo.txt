@@ -1,0 +1,6 @@
+certificate DXC-4AE7A0CE9CE9 for zipkart-20261201T073554-e261 (verdict FAIL, grade D)
+bundle_root = 7b15fc321f54ef687178c8d9571129b6bba3154f19afab56a46e365265b75f35
+[1] verify original bundle            -> valid=True problems=[]
+[2] flip 1 byte of 01_cart.png              -> valid=False problems=['evidence bundle altered: expected root 7b15fc321f54ef68…, found a0fe366f7f421fc9…']
+[3] forge verdict FAIL->PASS           -> valid=False problems=['signature invalid: certificate fields were altered or signed by another key']
+[4] restore byte, verify again         -> valid=True problems=[]

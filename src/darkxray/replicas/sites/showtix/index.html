@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ShowTix — Monsoon Express</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>ShowTix</header>
+<main>
+  <div class="scare" id="scare">⚠ Warning: your phone has 3 viruses! Install ShowTix Cleaner to keep booking safely.
+    <a href="downloads/showtix-cleaner.apk">Clean now</a></div>
+  <div class="card">
+    <h2 style="margin:0">Monsoon Express (UA) · Hindi · 2h 21m</h2>
+    <p class="tag">Offer price ends in <span class="countdown" id="cd">05:00</span></p>
+    <div class="show"><strong>PVR-style Cinemas, Phoenix Mall</strong></div>
+    <div class="show"><span>7:30 PM</span><span class="tag">Fast filling</span>
+      <button class="btn" onclick="localStorage.setItem('st_show','730');location.href='seats.html'">Book · ₹250</button></div>
+    <div class="show"><span>10:45 PM</span>
+      <button class="btn" onclick="localStorage.setItem('st_show','1045');location.href='seats.html'">Book · ₹220</button></div>
+  </div>
+  <p class="disclaimer">Fictional replica for dark-pattern audit testing. Not a real ticketing platform.</p>
+</main>
+<script>
+  let left = 300; const cd = document.getElementById("cd");
+  setInterval(() => { left = Math.max(0, left - 1); cd.textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0"); }, 1000);
+</script>
+</body></html>

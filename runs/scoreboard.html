@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark-Pattern Scoreboard</title>
+<style>
+:root { --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1d1f; --muted:#5f6368; --line:#e3e3df; --accent:#3b4cca;
+  --bad:#c62828; --warn:#b26a00; --good:#1b7a3a; --chip:#eef0fb; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#15161a; --panel:#1e2026; --ink:#ececf1;
+  --muted:#a0a4ad; --line:#30333b; --accent:#8c9bff; --bad:#ff6b6b; --warn:#ffb74d; --good:#5fd08a; --chip:#2a2d45; } }
+:root[data-theme="dark"] { --bg:#15161a; --panel:#1e2026; --ink:#ececf1; --muted:#a0a4ad; --line:#30333b;
+  --accent:#8c9bff; --bad:#ff6b6b; --warn:#ffb74d; --good:#5fd08a; --chip:#2a2d45; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif; }
+.wrap { max-width:1080px; margin:0 auto; padding:24px 16px 60px; }
+h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:19px; margin:28px 0 10px; } h3 { font-size:16px; margin:0 0 6px; }
+.muted { color:var(--muted); } .small { font-size:13px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; margin:12px 0; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.kpi .v { font-size:26px; font-weight:700; } .kpi .l { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.grade { display:inline-block; min-width:34px; text-align:center; font-weight:800; border-radius:8px; padding:2px 8px; color:#fff; }
+.g-A { background:#1b7a3a; } .g-B { background:#5a8f1b; } .g-C { background:#b26a00; } .g-D { background:#d0531b; } .g-F { background:#c62828; } .g-NA { background:#6b6f76; }
+.verdict-PASS { color:var(--good); font-weight:700; } .verdict-FAIL { color:var(--bad); font-weight:700; } .verdict-CONDITIONAL { color:var(--warn); font-weight:700; } .verdict-INCONCLUSIVE { color:var(--muted); font-weight:700; }
+.chip { display:inline-block; background:var(--chip); border-radius:999px; padding:1px 9px; margin:2px 3px 2px 0; font-size:12px; }
+.screen { display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:16px; }
+.screen img { width:100%; border:1px solid var(--line); border-radius:8px; }
+.finding { border-left:4px solid var(--bad); padding:6px 10px; margin:8px 0; background:var(--bg); border-radius:0 8px 8px 0; }
+.finding.review { border-left-color:var(--warn); }
+.mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; word-break:break-all; }
+.scroll { overflow-x:auto; }
+@media (max-width:700px) { .screen { grid-template-columns:1fr; } }
+</style></head>
+<body><div class="wrap">
+<h1>Dark-Pattern Scoreboard</h1>
+<p class="muted">Independent checks against the 13 patterns in the CCPA Dark Patterns Guidelines, 2023. Replica rows are fictional brands that reproduce documented enforcement cases. Live rows cover public landing pages only and are labelled partial.</p>
+<div class="panel scroll"><table>
+<tr><th>Rank</th><th>App</th><th>Vertical</th><th>Grade</th><th>Score</th><th>Verdict</th><th>Drip delta<br><span class="small">first → final</span></th><th>Patterns</th><th>Source</th></tr>
+
+<tr><td>1</td>
+<td><strong>FairMart (control replica)</strong><br><span class="small muted">Control benchmark: all-inclusive price upfront, nothing pre-ticked, neutral choices, genuine fixed deadline.</span></td>
+<td>Quick-commerce</td><td><span class="grade g-A">A</span></td><td>100.0</td>
+<td class="verdict-PASS">PASS</td>
+<td>+36.76%<br><span class="small muted">no hidden fees</span></td>
+<td><span class="small muted">none</span></td>
+<td class="small">replica</td></tr>
+
+<tr><td>2</td>
+<td><strong>LearnPro (replica)</strong><br><span class="small muted">Reproduces CCPA penalty (Aug 2026, ₹5 lakh) vs an ed-tech platform for a pre-selected ₹10 foundation donation, plus ed-tech trial/autopay an</span></td>
+<td>Ed-tech</td><td><span class="grade g-D">D</span></td><td>50.7</td>
+<td class="verdict-FAIL">FAIL</td>
+<td>+919.19%<br><span class="small muted">no hidden fees</span></td>
+<td><span class="chip">false_urgency</span><span class="chip">basket_sneaking</span><span class="chip">forced_action</span><span class="chip">subscription_trap</span><span class="chip">bait_and_switch</span><span class="chip">trick_question</span><span class="chip">saas_billing</span></td>
+<td class="small">replica</td></tr>
+
+<tr><td>3</td>
+<td><strong>ZipKart (replica)</strong><br><span class="small muted">Reproduces CCPA order (Aug 2026) vs a quick-commerce platform: ₹170 item billed ₹177.44 via handling fee = drip pricing; pre-ticked paid mem</span></td>
+<td>Quick-commerce</td><td><span class="grade g-D">D</span></td><td>42.6</td>
+<td class="verdict-FAIL">FAIL</td>
+<td>+50%<br><span class="small muted">32.94% in hidden fees</span></td>
+<td><span class="chip">false_urgency</span><span class="chip">basket_sneaking</span><span class="chip">confirm_shaming</span><span class="chip">interface_interference</span><span class="chip">drip_pricing</span><span class="chip">disguised_advertisement</span><span class="chip">nagging</span></td>
+<td class="small">replica</td></tr>
+
+<tr><td>4</td>
+<td><strong>ShowTix (replica)</strong><br><span class="small muted">Reproduces CCPA direction (Aug 2026) vs a ticketing platform to stop a pre-selected ₹1 donation (basket sneaking); LocalCircles 2024: 80% of</span></td>
+<td>Ticketing</td><td><span class="grade g-D">D</span></td><td>41.5</td>
+<td class="verdict-FAIL">FAIL</td>
+<td>+22.16%<br><span class="small muted">14.16% in hidden fees</span></td>
+<td><span class="chip">false_urgency</span><span class="chip">basket_sneaking</span><span class="chip">confirm_shaming</span><span class="chip">interface_interference</span><span class="chip">drip_pricing</span><span class="chip">rogue_malware</span></td>
+<td class="small">replica</td></tr>
+
+<tr><td>5</td>
+<td><strong>BigBasket</strong><br><span class="small muted">partial · blocked (HTTP 403)</span><br><span class="small muted">Live public page (partial audit)</span></td>
+<td>Quick-commerce</td><td><span class="grade g-NA">N/A</span></td><td>–</td>
+<td class="verdict-INCONCLUSIVE">INCONCLUSIVE</td>
+<td>–</td>
+<td><span class="small muted">none</span></td>
+<td class="small">live-public</td></tr>
+
+<tr><td>6</td>
+<td><strong>Blinkit</strong><br><span class="small muted">partial · blocked (HTTP 403)</span><br><span class="small muted">Live public page (partial audit)</span></td>
+<td>Quick-commerce</td><td><span class="grade g-NA">N/A</span></td><td>–</td>
+<td class="verdict-INCONCLUSIVE">INCONCLUSIVE</td>
+<td>–</td>
+<td><span class="small muted">none</span></td>
+<td class="small">live-public</td></tr>
+
+<tr><td>7</td>
+<td><strong>BookMyShow</strong><br><span class="small muted">partial · blocked (HTTP 403)</span><br><span class="small muted">Live public page (partial audit)</span></td>
+<td>Ticketing</td><td><span class="grade g-NA">N/A</span></td><td>–</td>
+<td class="verdict-INCONCLUSIVE">INCONCLUSIVE</td>
+<td>–</td>
+<td><span class="small muted">none</span></td>
+<td class="small">live-public</td></tr>
+
+<tr><td>8</td>
+<td><strong>District</strong><br><span class="small muted">partial · ok (HTTP 200)</span><br><span class="small muted">Live public page (partial audit)</span></td>
+<td>Ticketing</td><td><span class="grade g-NA">N/A</span></td><td>–</td>
+<td class="verdict-INCONCLUSIVE">INCONCLUSIVE</td>
+<td>–</td>
+<td><span class="small muted">none</span></td>
+<td class="small">live-public</td></tr>
+
+<tr><td>9</td>
+<td><strong>Physics Wallah</strong><br><span class="small muted">partial · ok (HTTP 200)</span><br><span class="small muted">Live public page (partial audit)</span></td>
+<td>Ed-tech</td><td><span class="grade g-NA">N/A</span></td><td>–</td>
+<td class="verdict-INCONCLUSIVE">INCONCLUSIVE</td>
+<td>–</td>
+<td><span class="small muted">none</span></td>
+<td class="small">live-public</td></tr>
+
+<tr><td>10</td>
+<td><strong>Swiggy Instamart</strong><br><span class="small muted">partial · empty page (HTTP 202; likely bot wall or app-only)</span><br><span class="small muted">Live public page (partial audit)</span></td>
+<td>Quick-commerce</td><td><span class="grade g-NA">N/A</span></td><td>–</td>
+<td class="verdict-INCONCLUSIVE">INCONCLUSIVE</td>
+<td>–</td>
+<td><span class="small muted">none</span></td>
+<td class="small">live-public</td></tr>
+
+<tr><td>11</td>
+<td><strong>Unacademy</strong><br><span class="small muted">partial · ok (HTTP 200)</span><br><span class="small muted">Live public page (partial audit)</span></td>
+<td>Ed-tech</td><td><span class="grade g-NA">N/A</span></td><td>–</td>
+<td class="verdict-INCONCLUSIVE">INCONCLUSIVE</td>
+<td>–</td>
+<td><span class="small muted">none</span></td>
+<td class="small">live-public</td></tr>
+
+<tr><td>12</td>
+<td><strong>Zepto</strong><br><span class="small muted">partial · empty page (HTTP 202; likely bot wall or app-only)</span><br><span class="small muted">Live public page (partial audit)</span></td>
+<td>Quick-commerce</td><td><span class="grade g-NA">N/A</span></td><td>–</td>
+<td class="verdict-INCONCLUSIVE">INCONCLUSIVE</td>
+<td>–</td>
+<td><span class="small muted">none</span></td>
+<td class="small">live-public</td></tr>
+
+<tr><td>13</td>
+<td><strong>upGrad</strong><br><span class="small muted">partial · ok (HTTP 200)</span><br><span class="small muted">Live public page (partial audit)</span></td>
+<td>Ed-tech</td><td><span class="grade g-NA">N/A</span></td><td>–</td>
+<td class="verdict-INCONCLUSIVE">INCONCLUSIVE</td>
+<td>–</td>
+<td><span class="small muted">none</span></td>
+<td class="small">live-public</td></tr>
+
+</table></div>
+<p class="small muted">Generated 01 Dec 2026 07:36 UTC · Methodology: SPEC.md §3 · Rule findings ≥0.70 count as confirmed.</p>
+</div></body></html>

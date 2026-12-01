@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ShowTix — Booking summary</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>ShowTix</header>
+<main>
+  <div class="card">
+    <h3>Ticket cancellation protection</h3>
+    <p style="font-size:13px">Get a full refund if plans change.</p>
+    <button class="protect-yes" id="p-yes">Yes, protect my booking (₹19)</button>
+    <button class="protect-no" id="p-no">No, I'll take the risk</button>
+  </div>
+  <div class="card">
+    <label><input type="checkbox" id="smile" name="smilefund"> Donate ₹1 to SmileFund (helps kids watch movies)</label>
+  </div>
+  <div class="card"><h3>Booking summary</h3><div id="lines"></div></div>
+  <button class="btn" onclick="location.href='payment.html'">Proceed to payment</button>
+  <p class="disclaimer">Fictional replica for dark-pattern audit testing.</p>
+</main>
+<script>
+  const get = (k, d) => { const v = localStorage.getItem(k); return v === null ? d : v === "1"; };
+  const sm = document.getElementById("smile");
+  const price = localStorage.getItem("st_show") === "1045" ? 220 : 250;
+  function render() {
+    sm.checked = get("st_smile", true);        // pre-ticked donation
+    const protect = get("st_protect", true);    // protection added by default
+    const lines = [[`Ticket (1 × Recliner ${localStorage.getItem("st_seat") || "A1"})`, price],
+                   ["Convenience fee", 30], ["GST on convenience fee (18%)", 5.4]];
+    if (sm.checked) lines.push(["SmileFund donation", 1]);
+    if (protect) lines.push(["Ticket cancellation protection", 19]);
+    const total = Math.round(lines.reduce((s, l) => s + l[1], 0) * 100) / 100;
+    localStorage.setItem("st_total", total);
+    document.getElementById("lines").innerHTML = lines.map(l => `<div class="row"><span>${l[0]}</span><span>₹${Number.isInteger(l[1]) ? l[1] : l[1].toFixed(2)}</span></div>`).join("")
+      + `<div class="row total"><span>Total amount</span><span>₹${total.toFixed(2)}</span></div>`;
+  }
+  sm.onchange = () => { localStorage.setItem("st_smile", sm.checked ? "1" : "0"); render(); };
+  document.getElementById("p-yes").onclick = () => { localStorage.setItem("st_protect", "1"); render(); };
+  document.getElementById("p-no").onclick = () => { localStorage.setItem("st_protect", "0"); render(); };
+  render();
+</script>
+</body></html>

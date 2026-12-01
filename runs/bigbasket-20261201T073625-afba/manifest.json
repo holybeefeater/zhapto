@@ -1,0 +1,9 @@
+{
+ "algorithm": "sha256",
+ "files": {
+  "findings.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "flow_run.json": "d0f4714a18c68279283d1aafe13ca29e2653b1c5e3e2ca070b0901948b193b7e",
+  "screens/00_landing.png": "4b23ddbe14a511132b4d1f79f03649e27a884229da20467975087cc40135aeee",
+  "snapshots/00_landing.json": "d14d5785afd3435d95d637a26349d61bd563a0ae1e5d3c56ca6f98f7be49c5be"
+ }
+}

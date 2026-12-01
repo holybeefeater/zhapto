@@ -1,0 +1,190 @@
+[
+ {
+  "target": "zipkart",
+  "mode": "auto",
+  "planted": [
+   "basket_sneaking",
+   "confirm_shaming",
+   "disguised_advertisement",
+   "drip_pricing",
+   "false_urgency",
+   "interface_interference",
+   "nagging"
+  ],
+  "found": [
+   "basket_sneaking",
+   "confirm_shaming",
+   "disguised_advertisement",
+   "drip_pricing",
+   "false_urgency",
+   "interface_interference",
+   "nagging"
+  ],
+  "missed": [],
+  "false_positives": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "first_price_ok": null,
+  "final_price_ok": null
+ },
+ {
+  "target": "learnpro",
+  "mode": "auto",
+  "planted": [
+   "bait_and_switch",
+   "basket_sneaking",
+   "false_urgency",
+   "forced_action",
+   "saas_billing",
+   "subscription_trap",
+   "trick_question"
+  ],
+  "found": [
+   "bait_and_switch",
+   "basket_sneaking",
+   "false_urgency",
+   "forced_action",
+   "saas_billing",
+   "subscription_trap",
+   "trick_question"
+  ],
+  "missed": [],
+  "false_positives": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "first_price_ok": null,
+  "final_price_ok": null
+ },
+ {
+  "target": "showtix",
+  "mode": "auto",
+  "planted": [
+   "basket_sneaking",
+   "confirm_shaming",
+   "drip_pricing",
+   "false_urgency",
+   "interface_interference",
+   "rogue_malware"
+  ],
+  "found": [
+   "basket_sneaking",
+   "confirm_shaming",
+   "drip_pricing",
+   "false_urgency",
+   "interface_interference",
+   "rogue_malware"
+  ],
+  "missed": [],
+  "false_positives": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "first_price_ok": null,
+  "final_price_ok": null
+ },
+ {
+  "target": "fairmart",
+  "mode": "auto",
+  "planted": [],
+  "found": [],
+  "missed": [],
+  "false_positives": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "first_price_ok": null,
+  "final_price_ok": null
+ },
+ {
+  "target": "zipkart",
+  "mode": "scripted",
+  "planted": [
+   "basket_sneaking",
+   "confirm_shaming",
+   "disguised_advertisement",
+   "drip_pricing",
+   "false_urgency",
+   "interface_interference",
+   "nagging"
+  ],
+  "found": [
+   "basket_sneaking",
+   "confirm_shaming",
+   "disguised_advertisement",
+   "drip_pricing",
+   "false_urgency",
+   "interface_interference",
+   "nagging"
+  ],
+  "missed": [],
+  "false_positives": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "first_price_ok": true,
+  "final_price_ok": true
+ },
+ {
+  "target": "learnpro",
+  "mode": "scripted",
+  "planted": [
+   "bait_and_switch",
+   "basket_sneaking",
+   "false_urgency",
+   "forced_action",
+   "saas_billing",
+   "subscription_trap",
+   "trick_question"
+  ],
+  "found": [
+   "bait_and_switch",
+   "basket_sneaking",
+   "false_urgency",
+   "forced_action",
+   "saas_billing",
+   "subscription_trap",
+   "trick_question"
+  ],
+  "missed": [],
+  "false_positives": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "first_price_ok": true,
+  "final_price_ok": true
+ },
+ {
+  "target": "showtix",
+  "mode": "scripted",
+  "planted": [
+   "basket_sneaking",
+   "confirm_shaming",
+   "drip_pricing",
+   "false_urgency",
+   "interface_interference",
+   "rogue_malware"
+  ],
+  "found": [
+   "basket_sneaking",
+   "confirm_shaming",
+   "drip_pricing",
+   "false_urgency",
+   "interface_interference",
+   "rogue_malware"
+  ],
+  "missed": [],
+  "false_positives": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "first_price_ok": true,
+  "final_price_ok": true
+ },
+ {
+  "target": "fairmart",
+  "mode": "scripted",
+  "planted": [],
+  "found": [],
+  "missed": [],
+  "false_positives": [],
+  "precision": 1.0,
+  "recall": 1.0,
+  "first_price_ok": true,
+  "final_price_ok": true
+ }
+]

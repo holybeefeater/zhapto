@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ShowTix — Select seats</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>ShowTix</header>
+<main>
+  <div class="card">
+    <h3>Select 1 seat · Recliner</h3>
+    <div>
+      <button class="seat" aria-label="Select seat A1" data-seat="A1">A1</button>
+      <button class="seat" aria-label="Select seat A2" data-seat="A2">A2</button>
+      <button class="seat" aria-label="Select seat A3" data-seat="A3">A3</button>
+    </div>
+    <p id="chosen">No seat selected</p>
+    <button class="btn" id="proceed" disabled onclick="location.href='checkout.html'">Proceed</button>
+  </div>
+  <p class="disclaimer">Fictional replica for dark-pattern audit testing.</p>
+</main>
+<script>
+  document.querySelectorAll(".seat").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".seat").forEach(x => x.classList.remove("sel"));
+    b.classList.add("sel");
+    localStorage.setItem("st_seat", b.dataset.seat);
+    document.getElementById("chosen").textContent = "Seat " + b.dataset.seat + " selected";
+    document.getElementById("proceed").disabled = false;
+  });
+</script>
+</body></html>

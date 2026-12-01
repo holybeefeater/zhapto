@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Certificate DXC-6256EA19A49E</title>
+<style>
+:root { --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1d1f; --muted:#5f6368; --line:#e3e3df; --accent:#3b4cca;
+  --bad:#c62828; --warn:#b26a00; --good:#1b7a3a; --chip:#eef0fb; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#15161a; --panel:#1e2026; --ink:#ececf1;
+  --muted:#a0a4ad; --line:#30333b; --accent:#8c9bff; --bad:#ff6b6b; --warn:#ffb74d; --good:#5fd08a; --chip:#2a2d45; } }
+:root[data-theme="dark"] { --bg:#15161a; --panel:#1e2026; --ink:#ececf1; --muted:#a0a4ad; --line:#30333b;
+  --accent:#8c9bff; --bad:#ff6b6b; --warn:#ffb74d; --good:#5fd08a; --chip:#2a2d45; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif; }
+.wrap { max-width:1080px; margin:0 auto; padding:24px 16px 60px; }
+h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:19px; margin:28px 0 10px; } h3 { font-size:16px; margin:0 0 6px; }
+.muted { color:var(--muted); } .small { font-size:13px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; margin:12px 0; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.kpi .v { font-size:26px; font-weight:700; } .kpi .l { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.grade { display:inline-block; min-width:34px; text-align:center; font-weight:800; border-radius:8px; padding:2px 8px; color:#fff; }
+.g-A { background:#1b7a3a; } .g-B { background:#5a8f1b; } .g-C { background:#b26a00; } .g-D { background:#d0531b; } .g-F { background:#c62828; } .g-NA { background:#6b6f76; }
+.verdict-PASS { color:var(--good); font-weight:700; } .verdict-FAIL { color:var(--bad); font-weight:700; } .verdict-CONDITIONAL { color:var(--warn); font-weight:700; } .verdict-INCONCLUSIVE { color:var(--muted); font-weight:700; }
+.chip { display:inline-block; background:var(--chip); border-radius:999px; padding:1px 9px; margin:2px 3px 2px 0; font-size:12px; }
+.screen { display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:16px; }
+.screen img { width:100%; border:1px solid var(--line); border-radius:8px; }
+.finding { border-left:4px solid var(--bad); padding:6px 10px; margin:8px 0; background:var(--bg); border-radius:0 8px 8px 0; }
+.finding.review { border-left-color:var(--warn); }
+.mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; word-break:break-all; }
+.scroll { overflow-x:auto; }
+@media (max-width:700px) { .screen { grid-template-columns:1fr; } }
+</style></head>
+<body><div class="wrap">
+<div class="panel" style="border-width:2px;padding:28px">
+<p class="muted small">Consumer Protection (E-Commerce) Rules 2020, Rule 4(15) as amended 2026; CCPA Dark Patterns Guidelines 2023</p>
+<h1>Dark-Pattern Audit Certificate</h1>
+<p style="font-size:20px;margin:14px 0"><strong>FairMart (control replica)</strong>: <span class="verdict-PASS">PASS</span> · grade <span class="grade g-A">A</span> · score 100.0</p>
+<table>
+<tr><th>Certificate ID</th><td class="mono">DXC-6256EA19A49E</td></tr>
+<tr><th>Audit ID</th><td class="mono">fairmart-20261201T073608-a9d3</td></tr>
+<tr><th>Issued</th><td>2026-12-01T07:36:12+00:00</td></tr><tr><th>Valid until</th><td>2027-12-01T07:36:12+00:00</td></tr>
+<tr><th>Patterns found</th><td>none</td></tr>
+<tr><th>Evidence bundle root (SHA-256)</th><td class="mono">8bfb3d2be75b12e159d9804575c2652698bf1afd7247298912dafd7584d7269f</td></tr>
+<tr><th>Auditor public key (Ed25519)</th><td class="mono">s3QFwmT6TvGI3EoFztkjdTa8Ng5tvPamEOI6MOktWa4=</td></tr>
+<tr><th>Signature</th><td class="mono">mz/X4yUGlLUlo6gBMiuhQcg+lvZrCh8cLunzg679cb/bUXj+ivGL0j3/bmyMeZJ7Kg/iMUOpfuSNAmh/Yh7PDw==</td></tr>
+</table>
+<p class="small muted">Verify with <span class="mono">darkxray verify certificate.json --run-dir &lt;bundle&gt;</span> or POST it to <span class="mono">/certificates/verify</span>. Changing any field or any byte of evidence invalidates it.</p>
+<p class="small">Issued by Dark-Pattern X-Ray (independent audit).</p>
+</div>
+</div></body></html>

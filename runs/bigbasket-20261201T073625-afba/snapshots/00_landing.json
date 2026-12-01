@@ -1,0 +1,17 @@
+{
+ "step": 0,
+ "label": "landing",
+ "url": "https://www.bigbasket.com/",
+ "title": "Access Denied",
+ "text": "Access Denied\nYou don't have permission to access \"http://www.bigbasket.com/\" on this server.\n\nReference #18.8d5d1ab8.1796110585.a4816846\n\nhttps://errors.edgesuite.net/18.8d5d1ab8.1796110585.a4816846",
+ "elements": [],
+ "line_items": [],
+ "timers": [],
+ "dialogs": [],
+ "timer_reset": null,
+ "timers_before": [],
+ "screenshot": "screens/00_landing.png",
+ "snapshot_path": "snapshots/00_landing.json",
+ "action_taken": "",
+ "dismissed_dialogs": []
+}

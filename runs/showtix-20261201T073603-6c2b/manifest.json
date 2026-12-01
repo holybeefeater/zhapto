@@ -1,0 +1,17 @@
+{
+ "algorithm": "sha256",
+ "files": {
+  "findings.json": "b9636086d3b286787458af1ccc9df0a522f613f897d1e648182041a6d280bccf",
+  "flow_run.json": "1fc6e283ec2a0e27291d68ae3910bfce7a875e0a35f276057f95fcc185fb2dab",
+  "screens/00_landing.png": "8a24d45179b1e6b25446af2d8e8fe1286a000aecf1193744f05b9984df464aab",
+  "screens/01_seats.png": "965a8729584ea40dbdfa7e2ccdd00a58ec55bc6c69cceed9a9aed90692b3ba9d",
+  "screens/02_seats-selected.png": "7c43e2fb8f4b69b3e2c2d90c060dab0b966d36e80da46c03ea9c47d7c04fedbe",
+  "screens/03_checkout.png": "e7061749855ae5974571bcafbc5895e688b788013abc6097042f0eb65744803d",
+  "screens/04_payment.png": "dc45633eeb0f04902015022edaad2079586ad205e46980e0153ae3ee0511d7f0",
+  "snapshots/00_landing.json": "afd6f2eec3fae708155e6c99d49d2f223adeddc19f19ec43fb35cd15208b3a31",
+  "snapshots/01_seats.json": "f4543d83429a887641aa57c0ca6d8be0c2d9e45debe517b21ea71913230377bb",
+  "snapshots/02_seats-selected.json": "45426ea92c3b3bad869890650f55de2464ff28ca36e207ae8500b47fa2706061",
+  "snapshots/03_checkout.json": "b26f2fb71af6dd67855ec3552df91d75e25830fc10416001628b375f8a50a61e",
+  "snapshots/04_payment.json": "b85db84b524534b93846af39431cd811eb288483983ca3287d29610b90b18d72"
+ }
+}

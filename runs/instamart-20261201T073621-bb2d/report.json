@@ -1,0 +1,54 @@
+{
+ "audit_id": "instamart-20261201T073621-bb2d",
+ "target": "instamart",
+ "display_name": "Swiggy Instamart",
+ "vertical": "Quick-commerce",
+ "source": "live-public",
+ "case_citation": "Live public page (partial audit)",
+ "mode": "live",
+ "created_at": "2026-12-01T07:36:25.111621Z",
+ "run": {
+  "target": "instamart",
+  "start_url": "https://www.swiggy.com/instamart",
+  "mode": "live",
+  "screens": [
+   {
+    "step": 0,
+    "label": "landing",
+    "url": "https://www.swiggy.com/instamart",
+    "title": "",
+    "text": "",
+    "elements": [],
+    "line_items": [],
+    "timers": [],
+    "dialogs": [],
+    "timer_reset": null,
+    "timers_before": [],
+    "screenshot": "screens/00_landing.png",
+    "snapshot_path": "snapshots/00_landing.json",
+    "action_taken": "",
+    "dismissed_dialogs": []
+   }
+  ],
+  "first_price": null,
+  "final_price": null,
+  "reached_payment": false,
+  "stop_reason": "robots.txt allows this path; public landing page captured (read-only, no interaction)",
+  "blocked_actions": [],
+  "status": "empty page (HTTP 202; likely bot wall or app-only)"
+ },
+ "findings": [],
+ "drip": {
+  "first_shown": null,
+  "final_payable": null,
+  "delta_abs": null,
+  "delta_pct": null,
+  "undisclosed_fees": [],
+  "disclosed_fees": [],
+  "addons": []
+ },
+ "score": 100.0,
+ "grade": "N/A",
+ "verdict": "INCONCLUSIVE",
+ "partial": true
+}

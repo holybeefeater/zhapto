@@ -1,0 +1,25 @@
+{
+ "certificate_id": "DXC-BAB8B2AC64C5",
+ "audit_id": "zipkart-20261201T073536-6ad1",
+ "target": "zipkart",
+ "display_name": "ZipKart (replica)",
+ "verdict": "FAIL",
+ "grade": "D",
+ "score": 42.6,
+ "patterns": [
+  "basket_sneaking",
+  "confirm_shaming",
+  "disguised_advertisement",
+  "drip_pricing",
+  "false_urgency",
+  "interface_interference",
+  "nagging"
+ ],
+ "bundle_root": "0191184e173efffd8e28f7b0d7b3ec5ca7793a9505891c4bc993a4b55c1bb7fe",
+ "issued_at": "2026-12-01T07:35:41+00:00",
+ "valid_until": "2027-12-01T07:35:41+00:00",
+ "issuer": "Dark-Pattern X-Ray (independent audit)",
+ "standard": "Consumer Protection (E-Commerce) Rules 2020, Rule 4(15) as amended 2026; CCPA Dark Patterns Guidelines 2023",
+ "public_key": "s3QFwmT6TvGI3EoFztkjdTa8Ng5tvPamEOI6MOktWa4=",
+ "signature": "LBWjydeoBUcCXDpHU6Xet1sey6sW9+iiUpTAblxDInkbwqvDDroTvmS02fxAPOFV/4sKvUX5ldyvEu9VEwq4CA=="
+}

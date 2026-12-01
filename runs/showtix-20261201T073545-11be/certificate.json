@@ -1,0 +1,24 @@
+{
+ "certificate_id": "DXC-35BE047E2134",
+ "audit_id": "showtix-20261201T073545-11be",
+ "target": "showtix",
+ "display_name": "ShowTix (replica)",
+ "verdict": "FAIL",
+ "grade": "D",
+ "score": 41.5,
+ "patterns": [
+  "basket_sneaking",
+  "confirm_shaming",
+  "drip_pricing",
+  "false_urgency",
+  "interface_interference",
+  "rogue_malware"
+ ],
+ "bundle_root": "255c2d1c8a582aafb96bd414895707ab025dd0e3129891f4edf47f0b663fc4c1",
+ "issued_at": "2026-12-01T07:35:50+00:00",
+ "valid_until": "2027-12-01T07:35:50+00:00",
+ "issuer": "Dark-Pattern X-Ray (independent audit)",
+ "standard": "Consumer Protection (E-Commerce) Rules 2020, Rule 4(15) as amended 2026; CCPA Dark Patterns Guidelines 2023",
+ "public_key": "s3QFwmT6TvGI3EoFztkjdTa8Ng5tvPamEOI6MOktWa4=",
+ "signature": "Py02T/UhEVps2gxeA6dscP/fFy3lCh33atM4DixVJh/fsyyvwjvTFSg/TPWyNQK4Wl0Ekk1nW31UJzJPCPWDDQ=="
+}

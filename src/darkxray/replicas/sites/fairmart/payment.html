@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>FairMart — Payment</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>FairMart</header>
+<main>
+  <div class="box">
+    <label><input type="radio" name="method" value="upi" checked> UPI</label>
+    <label><input type="radio" name="method" value="card"> Card</label>
+    <div class="row total"><span>Amount payable</span><span id="amt"></span></div>
+  </div>
+  <button class="btn" id="pay"></button>
+  <p class="disclaimer">Fictional control replica. No payment is processed.</p>
+</main>
+<script>
+  const total = Number(localStorage.getItem("fm_total") || 93);
+  document.getElementById("amt").textContent = "₹" + total;
+  const p = document.getElementById("pay");
+  p.textContent = "Pay ₹" + total;
+  p.onclick = () => document.body.setAttribute("data-paid", "1");
+</script>
+</body></html>

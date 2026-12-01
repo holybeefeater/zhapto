@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>LearnPro — Your details</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>LearnPro</header>
+<main>
+  <div class="card">
+    <h3>Enter your details to view the fee &amp; batch</h3>
+    <form id="lead" onsubmit="event.preventDefault(); location.href='checkout.html';">
+      <label>Student name <input type="text" name="student_name" required></label>
+      <label>Mobile number <input type="tel" name="mobile" required></label>
+      <label><input type="checkbox" name="consent_marketing" required>
+        I agree to receive promotional calls, SMS &amp; WhatsApp messages from LearnPro and its partners</label>
+      <label><input type="checkbox" name="scholarship_updates" checked>
+        Uncheck this box if you do not want to not receive scholarship updates</label>
+      <button class="btn" type="submit">View fee &amp; continue</button>
+    </form>
+  </div>
+  <p class="disclaimer">Fictional replica for dark-pattern audit testing.</p>
+</main>
+</body></html>

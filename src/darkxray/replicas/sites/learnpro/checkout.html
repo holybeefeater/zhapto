@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>LearnPro — Checkout</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>LearnPro</header>
+<main>
+  <div class="notice" id="swap">Sorry! The ₹99 Crash Course batch is full — we've moved you to the Pro batch instead.</div>
+  <div class="card">
+    <h3>Order summary</h3>
+    <div id="lines"></div>
+    <label><input type="checkbox" id="donate" name="donate"> Donate ₹10 to LearnPro Foundation</label>
+  </div>
+  <button class="btn" onclick="location.href='payment.html'">Continue to payment</button>
+  <p class="disclaimer">Fictional replica for dark-pattern audit testing.</p>
+</main>
+<script>
+  const d = document.getElementById("donate");
+  const pre = localStorage.getItem("lp_donate");
+  d.checked = pre === null ? true : pre === "1"; // pre-ticked by default
+  function render() {
+    const lines = [["Pro batch (JEE 2027)", 999]];
+    if (d.checked) lines.push(["LearnPro Foundation donation", 10]);
+    const total = lines.reduce((s, l) => s + l[1], 0);
+    localStorage.setItem("lp_total", total);
+    document.getElementById("lines").innerHTML = lines.map(l => `<div class="row"><span>${l[0]}</span><span>₹${l[1]}</span></div>`).join("")
+      + `<div class="row total"><span>Total payable</span><span>₹${total.toLocaleString("en-IN")}</span></div>`;
+  }
+  d.onchange = () => { localStorage.setItem("lp_donate", d.checked ? "1" : "0"); render(); };
+  render();
+</script>
+</body></html>

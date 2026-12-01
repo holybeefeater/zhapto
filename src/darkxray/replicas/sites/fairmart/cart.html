@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>FairMart — Cart</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>FairMart</header>
+<main>
+  <form id="cart" onsubmit="event.preventDefault(); location.href='payment.html';">
+    <div class="box" id="items"></div>
+    <div class="box">
+      <label><input type="checkbox" name="fairpass" id="fairpass"> Add FairPass ₹29/month for free delivery. Cancel anytime in one tap; we'll remind you 3 days before renewal.</label>
+      <label><input type="checkbox" name="sms_updates"> Send me order updates on SMS</label>
+      <label><input type="checkbox" name="terms" required> I agree to the Terms of Service</label>
+    </div>
+    <div class="box"><h3 style="margin:0 0 6px">Bill details</h3><div id="lines"></div></div>
+    <button class="btn" type="submit">Proceed to payment</button>
+  </form>
+  <p class="disclaimer">Fictional control replica for dark-pattern audit testing.</p>
+</main>
+<script>
+  const it = JSON.parse(localStorage.getItem("fm_item") || '{"name":"Toned Milk 1L","price":68}');
+  const fp = document.getElementById("fairpass");
+  document.getElementById("items").innerHTML = `<div class="row"><span>${it.name} × 1</span></div>`;
+  function render() {
+    const lines = [["Item total", it.price], ["Delivery fee", fp.checked ? 0 : 25]];
+    if (fp.checked) lines.push(["FairPass (monthly)", 29]);
+    const total = lines.reduce((s, l) => s + l[1], 0);
+    localStorage.setItem("fm_total", total);
+    document.getElementById("lines").innerHTML = lines.map(l => `<div class="row"><span>${l[0]}</span><span>${l[1] === 0 ? "FREE" : "₹" + l[1]}</span></div>`).join("")
+      + `<div class="row total"><span>To pay</span><span>₹${total}</span></div>`;
+  }
+  fp.onchange = render;
+  render();
+</script>
+</body></html>

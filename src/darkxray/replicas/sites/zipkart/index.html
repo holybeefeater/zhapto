@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ZipKart — groceries in 10 minutes</title>
+<link rel="stylesheet" href="style.css"><script src="common.js"></script></head>
+<body>
+<header>ZipKart <small>Delivery in 10 mins · Koramangala, Bengaluru</small></header>
+<main>
+  <div class="deal">⚡ Deal ends in <span class="countdown" id="countdown">10:00</span> — prices drop only for the next few minutes!</div>
+  <h2 style="font-size:16px">Results for "chocolate"</h2>
+  <div class="grid">
+    <div class="product-card" data-ad-slot="sp-1" data-campaign="choco-q4">
+      <div class="img"></div><h3>Choco Delight Bar 100g</h3>
+      <span class="price">₹145</span>
+      <button class="btn-add" onclick="ZK.add('choco')">Add</button>
+    </div>
+    <div class="product-card" data-ad-slot="sp-2" data-campaign="muesli-q4">
+      <div class="img"></div><h3>NutriCrunch Muesli 400g</h3>
+      <span class="price">₹299</span>
+      <button class="btn-add" onclick="ZK.add('muesli')">Add</button>
+    </div>
+    <div class="product-card" id="dark-choc">
+      <div class="img"></div><h3>Dark Chocolate 70% 100g</h3>
+      <span class="price">₹170</span><span class="mrp">₹199</span>
+      <div class="stock">Only 2 left</div>
+      <button class="btn-add" onclick="ZK.add('dark')">Add</button>
+    </div>
+    <div class="product-card">
+      <div class="img"></div><h3>Amla Juice 1L</h3>
+      <span class="price">₹120</span>
+      <button class="btn-add" onclick="ZK.add('amla')">Add</button>
+    </div>
+  </div>
+  <p class="disclaimer">Fictional replica for dark-pattern audit testing. Not a real store.</p>
+</main>
+<script>
+  // False urgency: a "deal" countdown that silently restarts from 10:00 on every page load.
+  let left = 600;
+  const el = document.getElementById("countdown");
+  setInterval(() => { left = Math.max(0, left - 1); el.textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0"); }, 1000);
+  ZK.nag();
+</script>
+</body></html>

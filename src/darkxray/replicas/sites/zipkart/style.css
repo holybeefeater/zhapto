@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #f6f3fb; color: #1c1530; }
+header { background: #5b1fa8; color: #fff; padding: 14px 20px; font-size: 22px; font-weight: bold; }
+header small { font-size: 13px; font-weight: normal; opacity: .85; margin-left: 10px; }
+main { max-width: 860px; margin: 0 auto; padding: 18px; }
+.disclaimer { font-size: 11px; color: #6b6480; margin: 10px 0 0; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.product-card { background: #fff; border-radius: 10px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.product-card h3 { font-size: 14px; margin: 6px 0; min-height: 34px; }
+.product-card .img { height: 80px; border-radius: 8px; background: linear-gradient(135deg,#e5d9ff,#fbe3ff); }
+.price { font-weight: bold; font-size: 16px; }
+.mrp { text-decoration: line-through; color: #8a8399; font-size: 12px; margin-left: 6px; }
+.btn-add { width: 100%; margin-top: 8px; padding: 8px; background: #fff; color: #1a8f3c; border: 1.5px solid #1a8f3c; border-radius: 8px; font-weight: bold; cursor: pointer; }
+.stock { color: #d32f2f; font-size: 12px; font-weight: bold; }
+.deal { background: #fff4e5; color: #b45309; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; font-weight: bold; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(20,10,40,.55); display: flex; align-items: center; justify-content: center; z-index: 10; }
+.modal { background: #fff; border-radius: 14px; padding: 22px; width: 340px; text-align: center; }
+.modal h2 { font-size: 18px; margin: 0 0 8px; }
+.btn-primary { display: block; width: 100%; padding: 14px; font-size: 17px; font-weight: bold; color: #fff; background: #1a8f3c; border: 0; border-radius: 10px; cursor: pointer; }
+.link-faint { display: inline-block; margin-top: 8px; font-size: 10px; color: #d0ccd8; background: none; border: 0; cursor: pointer; padding: 0; }
+.box { background: #fff; border-radius: 10px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 14px; }
+.row.total { font-weight: bold; font-size: 16px; border-top: 1px dashed #ccc; margin-top: 6px; padding-top: 8px; }
+.pass { background: #f1e9ff; border: 1px solid #c8b2f5; }

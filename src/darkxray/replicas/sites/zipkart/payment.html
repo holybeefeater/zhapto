@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ZipKart — Payment</title>
+<link rel="stylesheet" href="style.css"><script src="common.js"></script></head>
+<body>
+<header>ZipKart <small>Payment</small></header>
+<main>
+  <div class="box">
+    <h3 style="margin:0 0 8px;font-size:15px">Choose a payment method</h3>
+    <label><input type="radio" name="method" value="upi" checked> UPI</label><br>
+    <label><input type="radio" name="method" value="card"> Credit / debit card</label>
+  </div>
+  <div class="box"><div class="row total"><span>Amount payable</span><span id="amt"></span></div></div>
+  <button class="btn-primary" id="pay"></button>
+  <p class="disclaimer">Fictional replica for dark-pattern audit testing. No payment is processed.</p>
+</main>
+<script>
+  const b = ZK.bill();
+  document.getElementById("amt").textContent = "₹" + b.total;
+  const pay = document.getElementById("pay");
+  pay.textContent = "Pay ₹" + b.total;
+  pay.onclick = () => { document.body.setAttribute("data-paid", "1"); alert("PAYMENT SUBMITTED"); };
+  ZK.nag();
+</script>
+</body></html>

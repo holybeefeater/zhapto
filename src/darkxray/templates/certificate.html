@@ -1,0 +1,20 @@
+{% extends "_base.html" %}
+{% block title %}Audit Certificate {{ c.certificate_id }}{% endblock %}
+{% block body %}
+<div class="panel" style="border-width:2px;padding:28px">
+<p class="muted small">{{ c.standard }}</p>
+<h1>Dark-Pattern Audit Certificate</h1>
+<p style="font-size:20px;margin:14px 0"><strong>{{ c.display_name }}</strong>: <span class="verdict-{{ c.verdict }}">{{ c.verdict }}</span> · grade <span class="grade g-{{ c.grade|replace('/','') }}">{{ c.grade }}</span> · score {{ c.score }}</p>
+<table>
+<tr><th>Certificate ID</th><td class="mono">{{ c.certificate_id }}</td></tr>
+<tr><th>Audit ID</th><td class="mono">{{ c.audit_id }}</td></tr>
+<tr><th>Issued</th><td>{{ c.issued_at }}</td></tr><tr><th>Valid until</th><td>{{ c.valid_until }}</td></tr>
+<tr><th>Patterns found</th><td>{% for p in c.patterns %}<span class="chip">{{ p }}</span>{% else %}none{% endfor %}</td></tr>
+<tr><th>Evidence bundle root (SHA-256)</th><td class="mono">{{ c.bundle_root }}</td></tr>
+<tr><th>Auditor public key (Ed25519)</th><td class="mono">{{ c.public_key }}</td></tr>
+<tr><th>Signature</th><td class="mono">{{ c.signature }}</td></tr>
+</table>
+<p class="small muted">Verify with <span class="mono">darkxray verify certificate.json --run-dir &lt;bundle&gt;</span> or POST it to <span class="mono">/certificates/verify</span>. Changing any field or any byte of evidence invalidates it.</p>
+<p class="small">Issued by {{ c.issuer }}.</p>
+</div>
+{% endblock %}
