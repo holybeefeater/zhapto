@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   description: "Zhapto marks dark patterns inside Indian checkouts, tracks the first price against the final bill and keeps everything in your browser.",
 };
 
+/** Set NEXT_PUBLIC_CWS_URL in Vercel once the Chrome Web Store listing is approved. */
+const STORE = process.env.NEXT_PUBLIC_CWS_URL || "";
+
 const SITES = ["Zepto", "Blinkit", "Swiggy Instamart", "BigBasket", "BookMyShow", "District", "Physics Wallah", "Unacademy", "upGrad"];
 
 export default function Extension() {
@@ -23,11 +26,27 @@ export default function Extension() {
           sneaked add-ons when you press the button. Version 1.0, {SIZE}, no account.
         </p>
         <div className="hero__actions">
-          <a className="btn btn--primary" href="/zhapto-extension.zip" download><Download aria-hidden="true" />Get the extension</a>
+          {STORE
+            ? <a className="btn btn--primary" href={STORE}><Download aria-hidden="true" />Get the extension</a>
+            : <a className="btn btn--primary" href="/zhapto-extension.zip" download><Download aria-hidden="true" />Get the extension</a>}
           <a className="btn btn--ghost" href="https://github.com/holybeefeater/zhapto/tree/main/extension">Read the source</a>
         </div>
       </section>
 
+      {STORE ? (
+        <section className="section" aria-labelledby="install-h">
+          <div className="wrap" style={{ display: "grid", gap: 32 }}>
+            <h2 className="display h2" id="install-h">Install from the Chrome Web Store</h2>
+            <ol className="seq">
+              <li><span className="n">1</span><b>Open the listing</b><span className="muted">Chrome and Brave both install from the Chrome Web Store.</span></li>
+              <li><span className="n">2</span><b>Add to Chrome</b><span className="muted">Brave shows the same button; confirm the permissions prompt.</span></li>
+              <li><span className="n">3</span><b>Pin the icon</b><span className="muted">From the puzzle-piece menu in the toolbar.</span></li>
+              <li><span className="n">4</span><b>Open a checkout</b><span className="muted">The panel appears on the nine supported apps.</span></li>
+            </ol>
+            <p className="notice">Prefer to read the code first? <a className="link" href="/zhapto-extension.zip" download>Download the same build as a zip</a> and load it unpacked.</p>
+          </div>
+        </section>
+      ) : (
       <section className="section" aria-labelledby="install-h">
         <div className="wrap" style={{ display: "grid", gap: 32 }}>
           <h2 className="display h2" id="install-h">Install in four steps</h2>
@@ -40,6 +59,7 @@ export default function Extension() {
           <p className="notice">Zhapto is not on the Chrome Web Store yet, so it installs from the file. Chrome may remind you that a developer-mode extension is on; that is normal for an unpacked install.</p>
         </div>
       </section>
+      )}
 
       <section className="section" aria-labelledby="perm-h">
         <div className="wrap band__grid" style={{ alignItems: "start" }}>

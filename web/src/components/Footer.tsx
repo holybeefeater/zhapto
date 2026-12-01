@@ -25,6 +25,7 @@ export function Footer() {
               <li><a href="https://github.com/holybeefeater/zhapto">Code on GitHub</a></li>
               <li><a href="https://github.com/holybeefeater/zhapto/blob/main/SPEC.md">Method and spec</a></li>
               <li><a href="https://github.com/holybeefeater/zhapto/blob/main/EVIDENCE.md">Test evidence</a></li>
+              <li><a href="/privacy/">Privacy policy</a></li>
             </ul>
           </div>
         </div>

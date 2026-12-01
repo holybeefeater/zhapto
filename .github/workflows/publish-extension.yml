@@ -1,0 +1,48 @@
+# Publish the Zhapto extension to the Chrome Web Store (covers Chrome and Brave).
+#
+# The FIRST release must be submitted by hand in the Developer Dashboard (store/LISTING.md),
+# because the listing, privacy answers and $5 developer registration only exist there.
+# After that, add these repository secrets and run this workflow for each new version:
+#   CWS_EXTENSION_ID   the item id from the listing URL
+#   CWS_CLIENT_ID      Google Cloud OAuth client id (Chrome Web Store API enabled)
+#   CWS_CLIENT_SECRET  that client's secret
+#   CWS_REFRESH_TOKEN  refresh token for the developer account
+# Bump "version" in extension/manifest.json before running; the store rejects a repeated version.
+name: Publish extension
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Submit for review after upload (otherwise upload as draft)"
+        type: boolean
+        default: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Engine tests (unit + parity with the Python agent)
+        run: node --test extension/tests/*.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build store package
+        run: python scripts/package_extension.py --store
+      - name: Upload to the Chrome Web Store
+        env:
+          EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+          CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+        run: |
+          ZIP=$(ls store/zhapto-*.zip)
+          if [ "${{ inputs.publish }}" = "true" ]; then
+            npx --yes chrome-webstore-upload-cli@4.0.2 --source "$ZIP" --auto-publish
+          else
+            npx --yes chrome-webstore-upload-cli@4.0.2 --source "$ZIP"
+          fi
