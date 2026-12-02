@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zhapto</string>
+    <string name="share_label">Check with Zhapto</string>
+    <string name="live_reader_label">Zhapto live reader</string>
+    <string name="live_reader_description">Reads the text on the screen of the shopping apps you choose (Zepto, Blinkit, Swiggy Instamart, BigBasket, BookMyShow) and checks it against the 13 dark patterns in the CCPA Guidelines, 2023. It reads nothing in any other app, never types or taps for you, and sends nothing anywhere: there is no internet permission.</string>
+    <string name="bubble_channel">Check-this-screen bubble</string>
+</resources>

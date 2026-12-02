@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Zhapto" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#0B0B0C</item>
+        <item name="android:colorAccent">#FF3B1F</item>
+        <item name="android:statusBarColor">#0B0B0C</item>
+        <item name="android:windowBackground">@color/void_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Zhapto.Translucent" parent="Zhapto">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

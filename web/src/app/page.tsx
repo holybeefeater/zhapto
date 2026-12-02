@@ -145,7 +145,7 @@ export default function Home() {
               Most orders happen inside apps, where no extension can look. Screenshot the bill and share it to Zhapto. It reads the
               item total and every fee on top, checks that they add up, and never uploads the picture.
             </p>
-            <p><a className="btn btn--primary" href="/scan/"><ScanLine aria-hidden="true" />Scan a bill screenshot</a></p>
+            <p className="hero__actions"><a className="btn btn--primary" href="/scan/"><ScanLine aria-hidden="true" />Scan a bill screenshot</a><a className="btn btn--ghost" href="/android/">Get the Android app</a></p>
           </div>
           <div className="receipt" style={{ justifySelf: "center" }} aria-label="Example of a bill read from a screenshot">
             <div className="receipt__head"><b>Bill as read</b><span>1 screenshot · read on this phone</span></div>

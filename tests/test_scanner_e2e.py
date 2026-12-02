@@ -108,3 +108,14 @@ def test_screenshot_is_never_uploaded(phone, site):
     text = wait_result(phone).inner_text()
     assert "subscription trap" in text.lower() and "saas billing" in text.lower()
     assert posts == [], posts
+
+
+def test_scan_another_bill_goes_back_to_the_top(phone, site):
+    phone.goto(site + "/scan/")
+    phone.set_input_files("input[type=file]:not([capture])", str(PHONE / "fairmart-cart.png"))
+    wait_result(phone)
+    phone.get_by_role("button", name="Scan another bill").scroll_into_view_if_needed()
+    assert phone.evaluate("scrollY") > 400
+    phone.get_by_role("button", name="Scan another bill").click()
+    phone.wait_for_function("scrollY < 10", timeout=5000)
+    assert phone.get_by_role("button", name="Choose screenshots").is_visible()

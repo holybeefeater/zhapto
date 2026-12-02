@@ -1,6 +1,6 @@
 # Chrome Web Store submission: Zhapto
 
-Upload `store/zhapto-1.0.4.zip` (built with `python scripts/package_extension.py --store`). The fields below map one-to-one to the Developer Dashboard. Brave installs from the Chrome Web Store, so one listing covers both browsers.
+Upload `store/zhapto-1.0.5.zip` (built with `python scripts/package_extension.py --store`). The fields below map one-to-one to the Developer Dashboard. Brave installs from the Chrome Web Store, so one listing covers both browsers.
 
 ## Store listing tab
 

@@ -5,3 +5,9 @@ __pycache__/
 .coverage
 # auditor private signing key: never commit
 keys/
+
+# Android
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/

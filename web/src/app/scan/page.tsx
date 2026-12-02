@@ -26,6 +26,22 @@ export default function ScanPage() {
             <li><span className="n">3</span><b>Send it to Zhapto</b><span className="muted">Android: share the screenshot to Zhapto. iPhone: open Zhapto and choose it.</span></li>
             <li><span className="n">4</span><b>Read the result</b><span className="muted">All 13 patterns, each found, to check or not seen, then the bill checked against the total, with a file to keep.</span></li>
           </ol>
+          <div className="band__grid" style={{ alignItems: "start", marginTop: 24 }}>
+            <div style={{ display: "grid", gap: 12 }}>
+              <h3 className="h3">iPhone: two taps on the back of the phone</h3>
+              <p className="muted">Set it up once, then in any app double-tap the back of your iPhone: it takes the screenshot and opens Zhapto.</p>
+              <ol className="steps-plain">
+                <li>Open <b>Shortcuts</b>, tap <b>+</b>, add <b>Take Screenshot</b>, then <b>Save to Photo Album</b>, then <b>Open URLs</b> with <span className="code">https://zhapto.vercel.app/scan/</span>. Name it “Check with Zhapto”.</li>
+                <li>Go to <b>Settings › Accessibility › Touch › Back Tap › Double Tap</b> and choose “Check with Zhapto”.</li>
+                <li>In Zepto or Blinkit, double-tap the back of the phone, then tap <b>Choose screenshots</b>: the newest one is first.</li>
+              </ol>
+            </div>
+            <div style={{ display: "grid", gap: 12 }}>
+              <h3 className="h3">Android: the Zhapto app</h3>
+              <p className="muted">A floating Z checks the screen you are on, and an optional live reader shows a count while you shop. Same 13 checks, read on the phone.</p>
+              <p><a className="btn btn--primary" href="/android/">Get the Android app</a></p>
+            </div>
+          </div>
         </div>
       </section>
     </>

@@ -37,6 +37,14 @@ export default function Privacy() {
           <p>It unticks add-ons only when you press &ldquo;Untick&rdquo;. It never submits a payment, fills in your details or places an order.</p>
         </div>
         <div style={{ display: "grid", gap: 10 }}>
+          <h2 className="h3">The Android app</h2>
+          <p>The app reads only the screens you capture with the bubble or share to it, and, if you turn on the live reader, the on-screen text of Zepto, Blinkit, Swiggy Instamart, BigBasket and BookMyShow. Text is recognised on the phone by Google Play services. The app has no internet permission, stores nothing on disk and keeps the text in memory until you clear the check. It never reads other apps, OTPs or passwords, and never taps, types or buys for you.</p>
+        </div>
+        <div style={{ display: "grid", gap: 10 }}>
+          <h2 className="h3">Ad blockers</h2>
+          <p>The extension checks whether an ad blocker is hiding page elements, using a hidden test element on the page, so it can tell you when sponsored listings may be missing from its checks. The result stays in the page.</p>
+        </div>
+        <div style={{ display: "grid", gap: 10 }}>
           <h2 className="h3">The website</h2>
           <p>zhapto.vercel.app is a static site with no cookies, accounts or analytics. The audit request form opens your own mail app; nothing is sent until you send that email. Our host, Vercel, keeps standard server logs.</p>
         </div>

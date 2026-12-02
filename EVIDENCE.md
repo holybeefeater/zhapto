@@ -190,3 +190,19 @@ The form fields were inheriting the 48% line-field section's `.field` styles (72
 ### Self-audit walk (extension 1.0.4)
 Popup: Start an audit walk → Add this screen (screenshot + 13 checks + bill, SHA-256 per screenshot) → Download report (HTML + JSON). Guide: `/self-audit/` (Zepto as the worked example).
 `scripts/sample_self_audit.py` recorded a real walk on the ZipKart replica with the extension: `evidence/self-audit/self-audit-zipkart.html` and `.json`, 3 screens, 5 patterns found, 1 to check, ₹170 → ₹255. Tests: `test_self_audit_walk_records_screens_and_builds_a_report` (e2e), `extension/tests/report.test.mjs` (3).
+
+## 2 December 2026 (later): orders, statuses, ad blockers, examples, Android
+
+| Ask | Done | Proof |
+|---|---|---|
+| Two orders added together (₹101+₹235+₹215 vs ₹151) | Each screenshot with a total is its own bill; ₹-as-2 misreads solved per bill; same-order shots merge | `web/tests/scan.test.mjs` "two different orders…" (₹101+₹35+₹15=₹151, ₹180+₹5=₹185) |
+| Found / Check this / Not seen | Key shown on scanner, /patterns/, extension panel, popup, reports and the app | screenshots in `evidence/site-2026-12-02/` |
+| Back to the top on a new scan | `reset()` scrolls to top | `test_scan_another_bill_goes_back_to_the_top` |
+| Ad blocker | Bait element hidden by cosmetic filters → warning on row 09 and in evidence | `test_ad_blocker_is_detected_and_explained`, `checklist.test.mjs` |
+| Example per pattern | /patterns/: 4 real Blinkit screenshots (address blurred), 13 replica captures by `scripts/pattern_gallery.py` with the extension reporting each | `web/public/examples/replica/manifest.json` |
+| App level | Android app: bubble, opt-in live reader, share target; no INTERNET permission (verified with `aapt2 dump permissions`) | `android/` unit tests 5/5, lint 0 errors, `evidence/android/result-screen.png` (app result page on real Blinkit text) |
+| iPhone | Back Tap + Shortcut steps on /scan/ | page screenshot |
+
+Not verified here: the Android app on a real phone or emulator (no hardware acceleration in this container). The APK,
+its unit tests, lint and its result page with the shared engine are verified; the bubble, live reader and share flows
+need a device test.

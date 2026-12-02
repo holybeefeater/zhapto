@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- No INTERNET permission: nothing Zhapto reads can leave the phone. ML Kit's library asks for network access
+         for usage logging; it is removed here. The text model itself is delivered by Google Play services. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- The shopping apps the live reader is allowed to read (Android 11+ package visibility). -->
+    <queries>
+        <package android:name="com.zeptoconsumerapp" />
+        <package android:name="com.grofers.customerapp" />
+        <package android:name="in.swiggy.android" />
+        <package android:name="com.bigbasket.mobileapp" />
+        <package android:name="com.bt.bms" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_zhapto"
+        android:roundIcon="@drawable/ic_zhapto"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Zhapto">
+
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- "Share to Zhapto" from the gallery, or straight after taking a screenshot -->
+        <activity android:name=".ShareActivity" android:exported="true" android:label="@string/share_label">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".CaptureConsentActivity" android:exported="false" android:theme="@style/Zhapto.Translucent" />
+        <activity android:name=".DisclosureActivity" android:exported="false" />
+        <activity android:name=".ResultActivity" android:exported="false" />
+
+        <service
+            android:name=".BubbleService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+
+        <!-- Live reader: off until the person reads the disclosure and turns it on in Accessibility settings. -->
+        <service
+            android:name=".LiveReaderService"
+            android:exported="true"
+            android:label="@string/live_reader_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/live_reader" />
+        </service>
+    </application>
+</manifest>

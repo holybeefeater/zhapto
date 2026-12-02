@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagIncludeNotImportantViews"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/live_reader_description"
+    android:isAccessibilityTool="false"
+    android:notificationTimeout="400" />
+<!-- No packageNames filter on purpose: the service must know when another app comes to the front so it can hide its
+     chip. LiveReaderService reads screen content only in the five shopping apps listed in LiveReaderService.ALLOWED. -->

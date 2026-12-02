@@ -1,10 +1,10 @@
 {
-  "tool": "Zhapto extension 1.0.4",
+  "tool": "Zhapto extension 1.0.5",
   "kind": "Self-audit walk recorded by a shopper on their own account",
   "standard": "CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (Annexure 1)",
   "site": "zipkart (replica)",
-  "started_at": "2026-12-02T06:03:11.373Z",
-  "finished_at": "2026-12-02T06:03:16.042Z",
+  "started_at": "2026-12-02T09:56:50.099Z",
+  "finished_at": "2026-12-02T09:56:56.141Z",
   "dark_pattern_checks": [
     {
       "pattern": "false_urgency",
@@ -176,7 +176,7 @@
     "status": "read",
     "step": 2,
     "product_price": 170,
-    "product_url": "http://127.0.0.1:34791/zipkart/index.html",
+    "product_url": "http://127.0.0.1:43093/zipkart/index.html",
     "items": 170,
     "to_pay": 255,
     "on_top": 85,
@@ -220,13 +220,13 @@
   "steps": [
     {
       "n": 1,
-      "at": "2026-12-02T06:03:11.373Z",
-      "url": "http://127.0.0.1:34791/zipkart/index.html",
+      "at": "2026-12-02T09:56:50.099Z",
+      "url": "http://127.0.0.1:43093/zipkart/index.html",
       "title": "ZipKart — groceries in 10 minutes",
       "screenshot": {
         "file": "step-1.jpg (embedded in the HTML report)",
-        "sha256": "68bda35d10aa97d2b0cb6e4b580a54ef4fed538052b92a58ef10f465ad873634",
-        "bytes": 62831
+        "sha256": "4b205f3dc5eb59ce7ab6f629012237c148435fd5536269e68506630354388b7d",
+        "bytes": 62794
       },
       "checklist": [
         {
@@ -384,8 +384,8 @@
     },
     {
       "n": 2,
-      "at": "2026-12-02T06:03:13.749Z",
-      "url": "http://127.0.0.1:34791/zipkart/cart.html",
+      "at": "2026-12-02T09:56:53.126Z",
+      "url": "http://127.0.0.1:43093/zipkart/cart.html",
       "title": "ZipKart — Cart",
       "screenshot": {
         "file": "step-2.jpg (embedded in the HTML report)",
@@ -635,8 +635,8 @@
     },
     {
       "n": 3,
-      "at": "2026-12-02T06:03:16.042Z",
-      "url": "http://127.0.0.1:34791/zipkart/payment.html",
+      "at": "2026-12-02T09:56:56.141Z",
+      "url": "http://127.0.0.1:43093/zipkart/payment.html",
       "title": "ZipKart — Payment",
       "screenshot": {
         "file": "step-3.jpg (embedded in the HTML report)",

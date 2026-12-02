@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#0B0B0C</color>
+    <color name="void_bg">#F1F1EE</color>
+    <color name="paper">#FFFFFF</color>
+    <color name="riso">#FF3B1F</color>
+    <color name="dim">#55554F</color>
+</resources>

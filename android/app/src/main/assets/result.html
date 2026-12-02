@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhapto check</title>
+<style>
+:root{--ink:#0b0b0c;--paper:#fff;--void:#f1f1ee;--dim:#55554f;--red:#ff3b1f}
+*{box-sizing:border-box}body{margin:0;background:var(--void);color:var(--ink);font:15px/1.45 sans-serif}
+.wrap{padding:18px 16px 40px}h1{font:900 26px/1 sans-serif;text-transform:uppercase;margin:0 0 6px;letter-spacing:-.01em}
+h2{font:800 15px/1.2 sans-serif;text-transform:uppercase;margin:26px 0 8px;padding-top:12px;border-top:3px solid var(--ink)}
+.muted{color:var(--dim)}.mono{font-family:monospace}
+.slip{background:var(--paper);border:2px solid var(--ink);padding:12px 14px;margin:10px 0}
+.slip b{display:block;font:800 13px/1.2 sans-serif;text-transform:uppercase;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;gap:10px;font-family:monospace;padding:3px 0}
+.row.fee{background:var(--red);color:#fff;margin:0 -6px;padding:3px 6px}.row.total{font-weight:700;border-top:2px solid var(--ink);margin-top:6px;padding-top:6px}
+.ok,.bad{font-size:13px;margin:6px 0;padding:6px 8px;border:2px solid var(--ink)}.bad{background:var(--red);color:#fff}
+.key{display:grid;gap:6px;background:var(--paper);border:2px solid var(--ink);padding:10px 12px;font-size:13px}
+.st{font:700 10px/1 monospace;text-transform:uppercase;padding:3px 5px;border:1.5px solid var(--dim);color:var(--dim);white-space:nowrap;margin-right:6px}
+.st.found{background:var(--red);border-color:var(--red);color:#fff}.st.check{background:var(--ink);border-color:var(--ink);color:#fff}
+ol{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+li{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--ink)}
+li .no{font:800 17px/1.1 monospace;color:var(--dim)}li.found .no{color:var(--red)}li.check .no{color:var(--ink)}
+li .name{font:800 13px/1.3 sans-serif;text-transform:uppercase}li p{margin:4px 0 0;font-size:13px}
+button{width:100%;min-height:48px;margin-top:8px;font:700 15px sans-serif;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+button.primary{background:var(--ink);color:#fff}
+</style></head>
+<body><div class="wrap">
+<h1>Zhapto check</h1>
+<p class="muted" id="meta"></p>
+<div id="bills"></div>
+<h2>All 13 CCPA dark patterns</h2>
+<div class="key">
+  <div><span class="st found">Found</span>A rule matched clearly, like a paid add-on already ticked.</div>
+  <div><span class="st check">Check this</span>It looks like it; only you can confirm it.</div>
+  <div><span class="st">Not seen</span>Nothing showed up on these screens. Not proof the app is clean.</div>
+</div>
+<ol id="rows"></ol>
+<button class="primary" id="share">Share the result</button>
+<button id="evidence">Share the evidence (JSON)</button>
+<button id="clear">Clear these screens</button>
+<p class="muted" style="font-size:12px;margin-top:16px">Read on this phone; nothing was sent anywhere. To complain, call the National Consumer Helpline on 1915 or file at consumerhelpline.gov.in. Technical evidence, not a legal finding.</p>
+</div>
+<script src="zhapto-core.js"></script>
+<script>
+(function () {
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var money = function (n) { return n == null ? "–" : "₹" + Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 }); };
+  var screens = JSON.parse(window.ZhaptoApp ? ZhaptoApp.screensJson() : "[]");
+  var a = ZhaptoCore.analyse(screens);
+  var WORD = ZhaptoCore.STATUS_TEXT;
+  document.getElementById("meta").textContent = screens.length + " screen" + (screens.length === 1 ? "" : "s") + " · " + screens.map(function (s) { return s.name; }).join(", ");
+
+  var bills = a.bills.map(function (b, k) {
+    if (!b.bill) return "";
+    var bill = b.bill;
+    var rows = b.lines.filter(function (l) { return l.kind !== "pay"; }).map(function (l) {
+      return '<div class="row ' + (l.kind === "fee" || l.kind === "addon" ? "fee" : l.kind === "total" ? "total" : "") + '"><span>' + esc(l.label) + "</span><span>" + money(l.amount) + "</span></div>";
+    }).join("");
+    return '<div class="slip"><b>' + (a.bills.length > 1 ? "Order " + (k + 1) : "Bill") + " as read</b>" +
+      '<div class="' + (b.consistent ? "ok" : "bad") + '">' + (b.consistent ? "Adds up: every line was checked against the total." : "These lines do not add up to the total. Some may be off screen; for a correctable reading use the scanner on the website.") + "</div>" +
+      rows + '<div class="row"><span>On top of the items</span><span>' + (bill.extra > 0 ? "+" : "") + money(bill.extra) + "</span></div></div>";
+  }).join("");
+  document.getElementById("bills").innerHTML = bills || '<p class="muted">No bill on these screens, so no price check. The 13 checks below still ran.</p>';
+
+  document.getElementById("rows").innerHTML = a.checklist.map(function (r) {
+    var ev = r.evidence.length ? r.evidence.map(function (e) { return "<p>" + esc(e.text) + "</p>"; }).join("") : '<p class="muted">' + esc(r.limit || "Checked: " + r.checked) + "</p>";
+    return '<li class="' + r.status + '"><span class="no">' + String(r.annexure).padStart(2, "0") + '</span><div><span class="st ' + r.status + '">' + WORD[r.status] + '</span><span class="name">' + esc(r.name) + "</span>" + ev + "</div></li>";
+  }).join("");
+
+  var flagged = a.checklist.filter(function (r) { return r.status === "found" || r.status === "check"; });
+  document.getElementById("share").onclick = function () {
+    var text = "Zhapto checked " + screens.length + " screen(s) against the 13 CCPA dark patterns: " +
+      (flagged.length ? flagged.map(function (r) { return String(r.annexure).padStart(2, "0") + " " + r.name + " (" + WORD[r.status] + ")"; }).join(", ") : "nothing flagged") + "." +
+      a.bills.filter(function (b) { return b.bill; }).map(function (b, k) { return " Order " + (k + 1) + ": items " + money(b.bill.base) + ", to pay " + money(b.bill.total) + "."; }).join("");
+    ZhaptoApp.share("Checked by Zhapto", text);
+  };
+  document.getElementById("evidence").onclick = function () {
+    var ev = { tool: "Zhapto for Android", standard: "CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (Annexure 1)", captured_at: new Date().toISOString(),
+      read_on_device: true, dark_pattern_checks: a.checklist,
+      price_check: a.bills.map(function (b) { return b.bill && { items: b.bill.base, to_pay: b.bill.total, on_top_of_items: b.bill.extra, adds_up: b.consistent, lines: b.lines.map(function (l) { return { label: l.label, amount: l.amount, kind: l.kind }; }) }; }),
+      screens: screens.map(function (s) { return { name: s.name, text: s.text }; }),
+      note: "Read on the user's phone. Technical evidence, not a legal finding." };
+    ZhaptoApp.share("Zhapto evidence", JSON.stringify(ev, null, 2));
+  };
+  document.getElementById("clear").onclick = function () { ZhaptoApp.clear(); };
+})();
+</script>
+</body></html>
