@@ -70,3 +70,20 @@
 .btn:active { transform: none; box-shadow: none; }
 .btn--primary { background: var(--ink); color: #fff; }
 button:focus-visible { outline: 3px solid var(--riso); outline-offset: 2px; }
+
+/* all 13 checks */
+.checks { border-top: 2px solid var(--ink); }
+.checks summary { cursor: pointer; padding: 10px 12px; font: 800 12px/1.3 var(--display); font-stretch: 120%; text-transform: uppercase; display: flex; justify-content: space-between; gap: 8px; list-style: none; }
+.checks summary::-webkit-details-marker { display: none; }
+.checks summary::after { content: "+"; font: 700 14px/1 var(--mono); }
+.checks[open] summary::after { content: "–"; }
+.checks summary span { font: 500 10.5px/1.3 var(--mono); text-transform: none; color: var(--bone-dim); margin-left: auto; }
+.checks__list { list-style: none; margin: 0; padding: 0 12px 8px; }
+.check { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 7px 0; border-top: 1px solid var(--ink); }
+.check__no { font: 700 12px/1.5 var(--mono); color: var(--bone-dim); }
+.check b { font: 800 12px/1.25 var(--display); font-stretch: 120%; text-transform: uppercase; }
+.check__status { font: 700 10px/1 var(--mono); text-transform: uppercase; padding: 2px 4px; border: 1.5px solid var(--ink); margin-left: 4px; white-space: nowrap; }
+.check--found .check__no { color: var(--riso); } .check--found .check__status { background: var(--riso); border-color: var(--riso); color: #fff; }
+.check--check .check__status { background: var(--ink); color: #fff; }
+.check--clear .check__status, .check--not_read .check__status { color: var(--bone-dim); border-color: var(--bone-dim); }
+.check .ev { display: block; color: var(--bone-dim); font-size: 11.5px; margin-top: 2px; }

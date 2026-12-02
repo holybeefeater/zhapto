@@ -6,9 +6,14 @@
  * If no combination adds up we say so and let the person correct the numbers; we never guess quietly.
  */
 import E from "../engine.js";
+import C from "../checklist.js";
 
 const LOOKALIKE_DIGITS = new Set(["7", "2", "3", "4", "8", "9"]);
-const AMOUNT_AT_END = /^(.*?[A-Za-z].*?)[\s:.\-–=]*([-−–]?\s*(?:(?:₹|rs\.?|inr|¥|%|#)\s*|(?:x|z|r)(?=\d))?\d[\d,]*(?:\.\d{1,2})?|free)\s*$/i;
+const AMOUNT_AT_END = /^(.*?[A-Za-z].*?)[\s:.\-–=]*([-−–]?\s*(?:(?:₹|rs\.?|inr|¥|%|#)\s*|(?:x|z|r)(?=\d)|[A-Z]{1,2}(?=\d))?\d[\d,]*(?:\.\d{1,2})?|free)\s*$/;
+// a ₹ glyph that OCR turned into a letter pair ("₹119" -> "FN19"); case-sensitive so "x1" style tokens keep their own rule
+const LETTER_GLYPH = /^[A-Z]{1,2}(?=\d)/;
+// promo notes that sit inside the bill: "Pay only ₹12 as delivery fee by shopping above ₹199"
+const NOTE_RE = /\b(above|worth|more to (?:get|unlock|save)|to unlock|pay only|shop for|add items)\b/i;
 const DISCOUNT_RE = /\b(discount|savings?|coupon|offer|cashback|promo)\b/i;
 const MAX_AMBIGUOUS = 14;
 
@@ -24,10 +29,19 @@ export function readings(token) {
   const neg = /^[-−–]/.test(t);
   const body = t.replace(/^[-−–]/, "");
   const sign = (v) => (neg ? -v : v);
-  const explicit = /^(₹|rs\.?|inr|¥|%|#|(?:x|z|r)(?=\d))/i.exec(body);
-  const digits = body.replace(/^(₹|rs\.?|inr|¥|%|#|(?:x|z|r)(?=\d))/i, "").replace(/,/g, "");
+  const explicit = /^(₹|rs\.?|inr|¥|%|#|(?:x|z|r)(?=\d))/i.exec(body) || LETTER_GLYPH.exec(body);
+  const digits = body.replace(/^(₹|rs\.?|inr|¥|%|#|(?:x|z|r)(?=\d))/i, "").replace(LETTER_GLYPH, "").replace(/,/g, "");
   const value = parseFloat(digits);
   if (Number.isNaN(value)) return [];
+  // a glyph read in place of "₹" sometimes swallows the "1" after it ("₹130" -> "#30"), so offer both readings
+  const letter = LETTER_GLYPH.test(body) && !/^[xzr]/i.test(body);
+  if (letter) {
+    // a stray letter may be the ₹ itself, part of it ("₹119" -> "FN19"), or noise before a misread ₹ ("T7255")
+    const opts = [...readings(digits).map((v) => Math.abs(v)), ...(/^[1-9]/.test(digits) ? [parseFloat("1" + digits)] : [])];
+    return [...new Set(opts)].map(sign);
+  }
+  const swallows = explicit && explicit[0] === "#";
+  if (swallows && /^[1-9]/.test(digits)) return [sign(value), sign(parseFloat("1" + digits))];
   if (explicit) return [sign(value)];
   const out = [sign(value)];
   if (digits.length >= 2 && LOOKALIKE_DIGITS.has(digits[0])) {
@@ -45,7 +59,11 @@ export function parseLines(text) {
     if (line.length > 80 || /\(\s*[₹%]?\s*\d[\d,.]*\s*\)\s*$/.test(line)) return;
     const m = AMOUNT_AT_END.exec(line);
     if (!m) return;
-    const label = m[1].replace(/[\s:.\-–=]+$/, "").trim();
+    if (NOTE_RE.test(m[1])) return;
+    const label = m[1]
+      .replace(/^(?:[^A-Za-z0-9₹]+|[A-Za-z]\s+(?=[A-Z][a-z]))/, "") // icon read as a stray mark or letter: "@ Handling", "B Items"
+      .replace(/(?:\s+saved?)?(?:\s+[#%¥₹A-Z]{0,2}\d[\d,.]*)+\s*$/i, "") // struck-out MRP and "Saved ₹11" before the amount
+      .replace(/[\s:.\-–=]+$/, "").trim();
     const options = readings(m[2]);
     if (!label || !options.length || /^\d/.test(label)) return;
     out.push({ label, token: m[2].trim(), options, kind: kindOf(label, options[0]), row });
@@ -153,13 +171,22 @@ export function analyse(screens) {
   };
   const findings = E.runScreen(pseudo).filter((f) => ["false_urgency", "confirm_shaming", "forced_action", "subscription_trap", "bait_and_switch", "saas_billing", "rogue_malware"].includes(f.pattern));
   const { undisclosed, disclosed, finding } = E.billFinding(pseudo, solved.bill, productText);
-  if (finding) findings.push(finding);
+  // A screenshot of a listing or deals page may not show the item that was bought, so from pictures this is
+  // something to check, not a proven drip. The live extension, which sees the actual product page, can confirm it.
+  if (finding && solved.consistent) findings.push({ ...finding, confidence: Math.min(finding.confidence, 0.65), confirmed: false, needs_review: true,
+    evidence: `${finding.evidence}. Check that the other screenshot is the page where you chose the item.` });
   for (const a of solved.bill ? solved.bill.addons : []) {
     findings.push({ pattern: "basket_sneaking", confidence: 0.6, needs_review: true, confirmed: false, rule: "scan.addon_in_bill",
       evidence: `'${a.label}' (₹${a.amount}) is in the bill. If you did not choose it, it was added for you.` });
   }
+  // the rest of the 13: stock counters, unlabelled promotions, prompts that repeat, tiny "Not now" buttons
+  const seenEv = new Set(findings.map((f) => f.pattern + "|" + f.evidence));
+  const extra = [...C.textFindings(allText, { source: "screenshot" }), ...C.repeatFindings(screens), ...C.sizeFindings(screens)];
+  if (!extra.some((f) => f.pattern === "nagging") && !findings.some((f) => f.pattern === "nagging")) extra.push(...C.promptFindings(allText));
+  for (const f of extra) if (!seenEv.has(f.pattern + "|" + f.evidence)) { seenEv.add(f.pattern + "|" + f.evidence); findings.push(f); }
+  const checklist = C.build(findings, { source: "screenshot", billSeen: !!solved.bill, billUnreadable: !!solved.bill && !solved.consistent, productSeen: productScreens.length > 0 });
   return {
-    ...solved, findings, undisclosed, disclosed, productSeen: productScreens.length > 0,
+    ...solved, findings, checklist, undisclosed, disclosed, productSeen: productScreens.length > 0,
     screens: screens.map((s) => ({ name: s.name, isBill: billScreens.includes(s) })),
   };
 }

@@ -39,17 +39,29 @@ async function sha256(buf) {
   return Array.from(new Uint8Array(h)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+const STATUS_TEXT = { found: "Found", check: "Check this", clear: "Not seen", not_read: "Not checked yet" };
+function checksHtml(rows) {
+  if (!rows || !rows.length) return "";
+  const n = (k) => rows.filter((r) => r.status === k).length;
+  return `<details class="checks"><summary>All 13 CCPA checks <span>${n("found")} found · ${n("check")} to check · ${13 - n("found") - n("check")} clear</span></summary>
+    <ol class="checks__list">${rows.map((r) => `<li class="check check--${r.status}"><span class="check__no">${String(r.annexure).padStart(2, "0")}</span>
+      <span><b>${esc(r.name)}</b> <span class="check__status">${STATUS_TEXT[r.status]}</span>
+      <span class="ev">${esc(r.evidence.length ? r.evidence[0].text : r.limit || "Checked: " + r.checked)}</span></span></li>`).join("")}</ol></details>`;
+}
+
 function renderStatus(tab, s) {
   const count = s.findings.length;
   const c = $("#count");
   c.hidden = false;
-  c.textContent = `${count} found`;
+  const f = s.findings.filter((x) => x.confirmed).length, k = count - f;
+  c.textContent = !count ? "0 found" : k && f ? `${f} found · ${k} to check` : k ? `${k} to check` : `${f} found`;
   const b = s.bill;
   const hidden = b ? (b.undisclosed || []).reduce((t, f) => t + (f.amount || 0), 0) : 0;
   main.innerHTML = `
     <div class="site"><b>${esc(s.title || new URL(tab.url).hostname)}</b><span>${esc(s.url)}</span></div>
     ${b && b.base != null ? `<div class="meter"><span class="muted">Items → to pay</span><span class="big">${money(b.base)} → <span class="${b.extra > 0 ? "hl" : ""}">${money(b.total)}</span></span><span class="muted">${hidden ? `${money(hidden)} in fees was not on the product page` : b.extra > 0 ? `+${money(b.extra)} in fees and add-ons` : "Nothing charged on top of the items"}</span></div>` : ""}
     ${count ? `<ul>${s.findings.map((f) => `<li><span class="no ${f.confirmed ? "" : "no--review"}">${String(f.no).padStart(2, "0")}</span><span><b>${esc(f.name)}</b><span class="ev">${esc(f.evidence)}</span></span></li>`).join("")}</ul>` : `<p class="pad muted">No dark patterns found on this page.</p>`}
+    ${checksHtml(s.checklist)}
     <div class="actions">
       ${s.untick ? `<button class="btn btn--primary" id="untick">Untick ${s.untick} add-on${s.untick > 1 ? "s" : ""}</button>` : ""}
       <button class="btn" id="evidence">Save evidence</button>

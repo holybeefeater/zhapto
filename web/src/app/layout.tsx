@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   title: { default: "Zhapto · Dark-pattern scanner for Indian checkouts", template: "%s · Zhapto" },
   description:
     "Zhapto checks Indian quick-commerce, ed-tech and ticketing checkouts against the 13 dark patterns in the CCPA 2023 guidelines and shows the drip between the first price and the final bill.",
-  openGraph: { type: "website", siteName: "Zhapto", images: ["/og.png"] },
-  twitter: { card: "summary_large_image" },
+  openGraph: { type: "website", siteName: "Zhapto", images: [{ url: "/share-card.png", width: 1200, height: 630, alt: "Zhapto: the price is an optical illusion. ₹170 on the card, ₹255 at payment." }] },
+  twitter: { card: "summary_large_image", images: ["/share-card.png"] },
   icons: { icon: "/icon.svg", apple: "/icons/apple-touch-icon.png" },
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Zhapto", statusBarStyle: "black" },

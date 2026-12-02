@@ -1,7 +1,7 @@
 /* Zhapto service worker: session storage access, toolbar badge, sites the user opted in to. No network. */
 "use strict";
 
-const SCRIPTS = { js: ["src/engine.js", "src/snapshot.js", "src/content.js"] };
+const SCRIPTS = { js: ["src/engine.js", "src/checklist.js", "src/snapshot.js", "src/content.js"] };
 
 chrome.storage.session.setAccessLevel({ accessLevel: "TRUSTED_AND_UNTRUSTED_CONTEXTS" }).catch(() => {});
 chrome.runtime.onStartup.addListener(() => chrome.storage.session.setAccessLevel({ accessLevel: "TRUSTED_AND_UNTRUSTED_CONTEXTS" }).catch(() => {}));

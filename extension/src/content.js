@@ -5,6 +5,7 @@
   if (window.__zhaptoLoaded) return;
   window.__zhaptoLoaded = true;
   const E = globalThis.ZhaptoEngine;
+  const C = globalThis.ZhaptoChecklist;
   const NS = "zx";
 
   // ---------------------------------------------------------------- session state (per tab + site)
@@ -16,7 +17,7 @@
   async function sset(k, v) { try { await chrome.storage.session.set({ [key(k)]: v }); } catch { /* storage unavailable */ } }
 
   const view = { timersStored: false, dialogsCounted: new Set() };
-  let state = { findings: [], bill: null, marks: true, collapsed: false, plan: [] };
+  let state = { findings: [], bill: null, marks: true, collapsed: false, plan: [], checklist: [], checksOpen: false };
   const PRODUCT_TTL_MS = 60 * 60 * 1000; // the product page we remember is the last one, for an hour
 
   // ---------------------------------------------------------------- price next to a clicked "Add/Buy/Book"
@@ -84,6 +85,12 @@
     if (changed) await sset("dialogs", counts);
 
     const findings = E.runScreen(snap);
+    // text rules for real app pages (stock counters, unlabelled card/loan promos, "install the app to continue")
+    const have = new Set(findings.map((f) => f.pattern + "|" + f.evidence));
+    for (const f of C.textFindings(snap.text)) {
+      if (f.pattern === "false_urgency" && findings.some((x) => x.pattern === "false_urgency" && x.rule === "urgency.scarcity_claim") && f.rule === "checklist.stock_counter") continue;
+      if (!have.has(f.pattern + "|" + f.evidence)) findings.push(f);
+    }
     const nag = E.naggingFinding(snap, counts);
     if (nag) findings.push(nag);
     const product = await sget("product", null);
@@ -96,6 +103,7 @@
     state.bill = bill ? { ...bill, undisclosed, disclosed, product_seen: !!fresh } : null;
     state.snap = snap;
     state.plan = planUntick(snap, findings);
+    state.checklist = C.build(findings, { source: "page", billSeen: !!bill, productSeen: !!fresh });
     render();
     try { chrome.runtime.sendMessage({ type: "zx:badge", count: new Set(findings.map((f) => f.pattern)).size }); } catch { /* reloaded extension */ }
   }
@@ -190,6 +198,12 @@
     return [...m.values()].sort((a, b) => E.PATTERNS[a.pattern].no - E.PATTERNS[b.pattern].no);
   }
 
+  // same words as the checklist: proven findings are "found", the rest are "to check"
+  function headCount(list) {
+    const f = list.filter((x) => x.confirmed).length, c = list.length - f;
+    return !list.length ? "0 found" : c && f ? `${f} found · ${c} to check` : c ? `${c} to check` : `${f} found`;
+  }
+
   function render() {
     mount();
     const list = byPattern(state.findings);
@@ -216,16 +230,26 @@
     const items = list.length
       ? `<ul class="list">${list.map((f) => `<li><button class="item" data-key="${esc(f.pattern)}"><span class="no ${f.confirmed ? "" : "no--review"}">${String(E.PATTERNS[f.pattern].no).padStart(2, "0")}</span><span><b>${esc(E.PATTERNS[f.pattern].name)}</b><span class="ev">${esc(f.confirmed ? f.evidence : "Needs review: " + f.evidence)}</span></span></button></li>`).join("")}</ul>`
       : `<p class="clean">No dark patterns found on this page.</p>`;
+    const rows = state.checklist || [];
+    const nFound = rows.filter((r) => r.status === "found").length, nCheck = rows.filter((r) => r.status === "check").length;
+    const checks = rows.length ? `<details class="checks"${state.checksOpen ? " open" : ""}>
+        <summary>All 13 CCPA checks <span class="mono">${nFound} found · ${nCheck} to check · ${13 - nFound - nCheck} clear</span></summary>
+        <ol class="checks__list">${rows.map((r) => `<li class="check check--${r.status}">
+          <span class="check__no">${String(r.annexure).padStart(2, "0")}</span>
+          <span class="check__body"><b>${esc(r.name)}</b><span class="check__status">${esc(C.STATUS_TEXT[r.status])}</span>
+          <span class="ev">${esc(r.evidence.length ? r.evidence[0].text : r.limit || "Checked: " + r.checked)}</span></span></li>`).join("")}</ol>
+      </details>` : "";
     panelEl.dataset.collapsed = String(state.collapsed);
     panelEl.innerHTML = `
       <header class="head">
         <span class="brand">${MARK_SVG}<span>Zhapto</span></span>
-        <span class="count ${list.length ? "" : "count--zero"}">${list.length} found</span>
+        <span class="count ${list.length ? "" : "count--zero"}">${headCount(list)}</span>
         <button class="icon" data-act="collapse" aria-expanded="${!state.collapsed}" aria-label="${state.collapsed ? "Open" : "Minimise"} Zhapto panel">${state.collapsed ? "+" : "–"}</button>
       </header>
       <div class="body">
         ${meter}
         ${items}
+        ${checks}
         <footer class="foot">
           ${state.plan.length ? `<button class="btn btn--primary" data-act="untick">Untick ${state.plan.length} add-on${state.plan.length > 1 ? "s" : ""}</button>` : ""}
           <button class="btn" data-act="marks">${state.marks ? "Hide marks" : "Show marks"}</button>
@@ -257,6 +281,7 @@
     }
   }
 
+  panelEl.addEventListener("toggle", (ev) => { if (ev.target instanceof Element && ev.target.matches(".checks")) state.checksOpen = ev.target.open; }, true);
   panelEl.addEventListener("click", async (ev) => {
     const b = ev.target instanceof Element ? ev.target.closest("button") : null;
     if (!b) return;
@@ -276,17 +301,21 @@
       reply({
         url: location.href, title: document.title,
         findings: byPattern(state.findings).map((f) => ({ pattern: f.pattern, no: E.PATTERNS[f.pattern].no, name: E.PATTERNS[f.pattern].name, evidence: f.evidence, confirmed: f.confirmed })),
-        bill: state.bill, untick: state.plan.length, marks: state.marks,
+        bill: state.bill, untick: state.plan.length, marks: state.marks, checklist: state.checklist,
       });
     } else if (msg?.type === "zx:untick") { untick().then((done) => reply({ done })); return true; }
     else if (msg?.type === "zx:marks") { state.marks = !state.marks; render(); reply({ marks: state.marks }); }
     else if (msg?.type === "zx:evidence") {
       const s = state.snap || {};
       reply({
-        tool: "Zhapto extension 1.0", standard: "CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (Annexure 1)",
+        tool: `Zhapto extension ${chrome.runtime.getManifest().version}`, standard: "CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (Annexure 1)",
         captured_at: new Date().toISOString(), url: location.href, title: document.title,
+        // 1. the 13 patterns, one row each: found, to check, clear or not checked yet, with what was checked
+        dark_pattern_checks: state.checklist,
+        // 2. the money: items against the amount to pay, separately from the pattern checks
+        price_check: state.bill,
         findings: state.findings.map(({ idx, ...f }) => ({ ...f, name: E.PATTERNS[f.pattern].name, annexure: E.PATTERNS[f.pattern].no })),
-        bill: state.bill, line_items: s.line_items || [], dialogs: s.dialogs || [], timers: s.timers || [],
+        page_data: { line_items: s.line_items || [], dialogs: s.dialogs || [], timers: s.timers || [] },
         note: "Captured locally by the Zhapto extension. Technical evidence, not a legal finding.",
       });
     }

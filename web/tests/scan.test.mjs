@@ -27,6 +27,10 @@ test("readings: misread rupee signs give two candidates, explicit ones give one"
   assert.deepEqual(readings("FREE"), [0]);
   assert.deepEqual(readings("-₹20"), [-20]);
   assert.deepEqual(readings("205"), [205], "a remainder starting with 0 is not a price");
+  // dark-mode screens: the ₹ glyph swallows the 1 after it ("₹130" -> "#30", "₹119" -> "FN19")
+  assert.deepEqual(readings("#30"), [30, 130]);
+  assert.deepEqual(readings("FN19"), [19, 119]);
+  assert.deepEqual(readings("T7255"), [7255, 255, 17255], "noise letter before a misread ₹ keeps the lookalike reading");
 });
 
 test("ZipKart cart screenshot: the bill is solved so it adds up", () => {
@@ -81,4 +85,34 @@ test("recompute after the person corrects a line", () => {
   assert.ok(recompute(r.lines).consistent);
   const fixedKind = r.lines.map((l) => (l.label === "Handling fee" ? { ...l, kind: "ignore" } : l));
   assert.equal(recompute(fixedKind).consistent, false);
+});
+
+test("the shared checklist is byte-identical to the extension's", () => {
+  const a = fs.readFileSync(path.join(HERE, "../src/lib/checklist.js"), "utf8");
+  const b = fs.readFileSync(path.join(HERE, "../../extension/src/checklist.js"), "utf8");
+  assert.equal(a, b, "copy extension/src/checklist.js to web/src/lib/checklist.js");
+});
+
+test("every scan returns all 13 CCPA rows, separately from the price check", () => {
+  const deals = "LOWEST PRICE DEALS\n₹341 ₹540\nCorn Flakes\n10 mins 3 left\nApply for a co-branded Credit Card\nGet 5% OFF";
+  const snacks = "People also bought\nCola 1 left\nApply for a co-branded Credit Card\nGet 5% OFF";
+  const bill = "Bill details\nItems total ₹119\nHandling charge ₹10\nDelivery charge ₹35\nGrand total ₹164";
+  const a = analyse([{ name: "a", text: deals }, { name: "b", text: snacks }, { name: "c", text: bill }]);
+  assert.equal(a.checklist.length, 13);
+  const row = (k) => a.checklist.find((r) => r.pattern === k);
+  assert.equal(row("false_urgency").status, "check");
+  assert.equal(row("nagging").status, "check");
+  assert.equal(row("disguised_advertisement").status, "check");
+  assert.equal(row("drip_pricing").status, "check", "from pictures, fees missing on another screen are a check, not proof");
+  assert.equal(a.bill.total, 164);
+  assert.equal(a.bill.extra, 45);
+  const none = analyse([{ name: "a", text: deals }]);
+  assert.equal(none.bill, null);
+  assert.equal(none.checklist.length, 13, "the checks run even when there is no bill");
+});
+
+test("a dark-mode bill with swallowed digits and a promo note still adds up", () => {
+  const a = analyse([{ name: "b", text: "Bill details\nB Items total Saved #1 #30 FN19\n@ Handling charge 10\n& Delivery charge 35\nPay only 12 as delivery fee by shopping above ¥199\nGrand total ¥164" }]);
+  assert.equal(a.consistent, true);
+  assert.deepEqual(a.lines.map((l) => `${l.label}=${l.amount}`), ["Items total=119", "Handling charge=10", "Delivery charge=35", "Grand total=164"]);
 });

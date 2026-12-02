@@ -56,7 +56,7 @@ def test_upload_cart_screenshot_reads_and_checks_the_bill(phone, site):
     assert "₹255" in text and "+₹85" in text
     for fee in ("Handling fee", "Small cart fee", "Rain fee"):
         assert phone.locator(".scan-line--fee", has_text=fee).count() == 1
-    assert "Basket sneaking" in text
+    assert "basket sneaking" in text.lower()
     phone.screenshot(path=str(SHOTS / "scan-zipkart-cart.png"), full_page=True)
     assert phone.errors == []
 
@@ -66,7 +66,8 @@ def test_product_page_plus_cart_flags_drip_pricing(phone, site):
     phone.set_input_files("input[type=file]:not([capture])", [str(PHONE / "zipkart-product.png"), str(PHONE / "zipkart-cart.png")])
     text = wait_result(phone).inner_text()
     assert "Not on the product page: Handling fee, Small cart fee, Rain fee" in text
-    assert "Drip pricing" in text
+    assert "drip pricing" in text.lower()
+    assert phone.locator(".checklist__row").count() == 13, "all 13 CCPA patterns are listed, not just the price"
 
 
 def test_editing_a_line_recomputes(phone, site):
@@ -105,5 +106,5 @@ def test_screenshot_is_never_uploaded(phone, site):
     phone.goto(site + "/scan/")
     phone.set_input_files("input[type=file]:not([capture])", str(PHONE / "learnpro-payment.png"))
     text = wait_result(phone).inner_text()
-    assert "Subscription trap" in text and "SaaS billing" in text
+    assert "subscription trap" in text.lower() and "saas billing" in text.lower()
     assert posts == [], posts

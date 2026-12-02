@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Zhapto: checkout x-ray",
   "short_name": "Zhapto",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Marks the 13 CCPA dark patterns in Indian checkouts, tracks hidden fees against the first price, and unticks sneaked add-ons.",
   "minimum_chrome_version": "116",
   "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
@@ -22,7 +22,7 @@
         "*://*.bookmyshow.com/*", "*://*.district.in/*", "*://*.pw.live/*", "*://*.unacademy.com/*", "*://*.upgrad.com/*",
         "http://127.0.0.1/*", "http://localhost/*"
       ],
-      "js": ["src/engine.js", "src/snapshot.js", "src/content.js"],
+      "js": ["src/engine.js", "src/checklist.js", "src/snapshot.js", "src/content.js"],
       "run_at": "document_idle"
     }
   ],

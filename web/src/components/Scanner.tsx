@@ -4,8 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Camera, CheckCircle2, Download, ImagePlus, RotateCcw, Share2, TriangleAlert } from "lucide-react";
 import E from "@/lib/engine.js";
 import { analyse, recompute, type Analysis, type Line } from "@/lib/scan/bill-ocr.mjs";
+import C, { type OcrLine } from "@/lib/checklist.js";
 
-type Shot = { id: string; name: string; url: string; file: Blob; status: "waiting" | "reading" | "done" | "error"; text?: string };
+type Shot = { id: string; name: string; url: string; file: Blob; status: "waiting" | "reading" | "done" | "error"; text?: string; lines?: OcrLine[] };
 
 const money = (n: number | null | undefined) =>
   n == null ? "–" : (n < 0 ? "−₹" : "₹") + Math.abs(n).toLocaleString("en-IN", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
@@ -14,6 +15,36 @@ const KINDS = [["item", "Item"], ["fee", "Fee"], ["addon", "Add-on"], ["discount
 async function sha256(b: Blob) {
   const h = await crypto.subtle.digest("SHA-256", await b.arrayBuffer());
   return Array.from(new Uint8Array(h)).map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+/** OCR reads dark text on a light background best. Phone apps in dark mode are the opposite, and their small
+ *  labels ("3 left") are only a few pixels tall, so: greyscale, flip dark screens to light, and upscale small shots.
+ *  Runs on this device in a canvas; the picture never leaves the phone. */
+async function prepare(blob: Blob): Promise<Blob> {
+  try {
+    const bmp = await createImageBitmap(blob);
+    const scale = bmp.width < 1400 ? 2 : 1;
+    const c = document.createElement("canvas");
+    c.width = bmp.width * scale; c.height = bmp.height * scale;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    if (!g) return blob;
+    g.imageSmoothingQuality = "high";
+    g.drawImage(bmp, 0, 0, c.width, c.height);
+    const img = g.getImageData(0, 0, c.width, c.height);
+    const d = img.data;
+    let sum = 0;
+    for (let i = 0; i < d.length; i += 4) { const y = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; d[i] = y; sum += y; }
+    const dark = sum / (d.length / 4) < 110;
+    for (let i = 0; i < d.length; i += 4) {
+      let y = dark ? 255 - d[i] : d[i];
+      y = Math.max(0, Math.min(255, (y - 128) * 1.35 + 128)); // a little more contrast for faint grey text
+      d[i] = d[i + 1] = d[i + 2] = y;
+    }
+    g.putImageData(img, 0, 0);
+    return await new Promise<Blob>((res) => c.toBlob((b) => res(b || blob), "image/png"));
+  } catch {
+    return blob;
+  }
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -27,8 +58,14 @@ async function ocr(blob: Blob, onProgress: (p: number) => void) {
       }));
   }
   const worker = await workerPromise;
-  const { data } = await worker.recognize(blob);
-  return data.text as string;
+  const { data } = await worker.recognize(await prepare(blob), {}, { text: true, blocks: true });
+  // line boxes let us compare the size of a "Not now" with the "Allow" next to it
+  const lines: OcrLine[] = [];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  for (const b of (data.blocks || []) as any[]) for (const p of b.paragraphs || []) for (const l of p.lines || []) {
+    if (l.bbox && l.text) lines.push({ text: String(l.text).trim(), h: l.bbox.y1 - l.bbox.y0, y: l.bbox.y0 });
+  }
+  return { text: data.text as string, lines };
 }
 
 export function Scanner() {
@@ -50,14 +87,14 @@ export function Scanner() {
     for (const s of next) {
       setShots((cur) => cur.map((x) => (x.id === s.id ? { ...x, status: "reading" } : x)));
       try {
-        const text = await ocr(s.file, setProgress);
-        done.push({ ...s, status: "done", text });
+        const { text, lines: boxes } = await ocr(s.file, setProgress);
+        done.push({ ...s, status: "done", text, lines: boxes });
         setShots((cur) => cur.map((x) => (x.id === s.id ? { ...x, status: "done", text } : x)));
       } catch {
         setShots((cur) => cur.map((x) => (x.id === s.id ? { ...x, status: "error" } : x)));
       }
     }
-    const a = analyse(done.map((s) => ({ name: s.name, text: s.text || "" })));
+    const a = analyse(done.map((s) => ({ name: s.name, text: s.text || "", lines: s.lines })));
     setResult(a); setLines(a.lines); setBusy(false); setProgress(0);
     requestAnimationFrame(() => document.getElementById("scan-result")?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }, []);
@@ -88,9 +125,12 @@ export function Scanner() {
     if (!result) return;
     const images = await Promise.all(shots.map(async (s) => ({ file: s.name, sha256: await sha256(s.file), ocr_text: s.text || "" })));
     const evidence = {
-      tool: "Zhapto screenshot scanner 1.0", standard: "CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (Annexure 1)",
+      tool: "Zhapto screenshot scanner 1.1", standard: "CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (Annexure 1)",
       captured_at: new Date().toISOString(), read_on_device: true, edited_by_user: !!edited,
-      bill: bill && { items: bill.base, to_pay: bill.total, on_top_of_items: bill.extra, adds_up: bill.consistent,
+      // 1. the 13 patterns, one row each: found, to check, clear or not checked yet, with what was checked
+      dark_pattern_checks: result.checklist,
+      // 2. the money, separately: items against the amount to pay
+      price_check: bill && { items: bill.base, to_pay: bill.total, on_top_of_items: bill.extra, adds_up: bill.consistent,
         fees: bill.fees.map((f) => ({ label: f.label, amount: f.amount })), add_ons: bill.addons.map((f) => ({ label: f.label, amount: f.amount })), discount: bill.discount },
       lines: lines.map(({ label, amount, kind }) => ({ label, amount, kind })),
       findings: result.findings.map((f) => ({ pattern: f.pattern, annexure: E.PATTERNS[f.pattern].no, name: E.PATTERNS[f.pattern].name, evidence: f.evidence, needs_review: !f.confirmed })),
@@ -104,10 +144,15 @@ export function Scanner() {
   }
 
   async function share() {
-    if (!bill) return;
+    const flags = result ? result.checklist.filter((r) => r.status === "found" || r.status === "check").map((r) => `${String(r.annexure).padStart(2, "0")} ${r.name}`) : [];
+    if (!bill) {
+      const text = `Zhapto checked these screenshots against the 13 CCPA dark patterns: ${flags.length ? flags.join(", ") : "nothing flagged"}.`;
+      try { if (navigator.share) await navigator.share({ title: "Checked by Zhapto", text }); else { await navigator.clipboard.writeText(text); setNote("Summary copied."); } } catch { /* closed */ }
+      return;
+    }
     const fees = [...bill.fees, ...bill.addons].map((f) => `${f.label} ${money(f.amount ?? null)}`).join(", ");
     const text = `Zhapto read this bill: items ${money(bill.base)}, to pay ${money(bill.total)}` +
-      (bill.extra ? ` (${money(bill.extra)} on top: ${fees})` : "") + `. ${result?.findings.length || 0} CCPA dark-pattern flags.`;
+      (bill.extra ? ` (${money(bill.extra)} on top: ${fees})` : "") + `. CCPA dark patterns: ${flags.length ? flags.join(", ") : "nothing flagged"}.`;
     try {
       if (navigator.share) await navigator.share({ title: "Bill read by Zhapto", text });
       else { await navigator.clipboard.writeText(text); setNote("Summary copied."); }
@@ -176,20 +221,28 @@ export function Scanner() {
               {bill.fees.length > 0 && !result.productSeen && <div className="receipt__note">Add a product-page screenshot to check which fees it showed.</div>}
             </div>
           ) : (
-            <p className="notice">No total was found in these screenshots. Add the screen that shows &ldquo;To pay&rdquo; or &ldquo;Total&rdquo;.</p>
+            <p className="notice">No bill in these screenshots, so there is no price check. The 13 dark-pattern checks below still ran. For the price check, add the screen that shows &ldquo;To pay&rdquo; or &ldquo;Grand total&rdquo;.</p>
           )}
 
           <div className="scan-findings">
-            <h2 className="h3">{result.findings.length ? `${result.findings.length} CCPA flag${result.findings.length > 1 ? "s" : ""}` : "No CCPA flags in the text"}</h2>
-            <ul className="steps">
-              {result.findings.map((f, i) => (
-                <li key={i} style={{ gridTemplateColumns: "44px 1fr" }}>
-                  <span className="ledger__no" style={{ fontSize: "1.8rem", color: f.confirmed ? "var(--riso)" : "var(--bone-dim)" }}>{String(E.PATTERNS[f.pattern].no).padStart(2, "0")}</span>
-                  <div><b>{E.PATTERNS[f.pattern].name}{f.confirmed ? "" : " · check this"}</b><span>{f.evidence}</span></div>
+            <h2 className="h3" id="checks-h">All 13 CCPA dark patterns</h2>
+            <p className="small muted">
+              {(() => { const n = (k: string) => result.checklist.filter((r) => r.status === k).length; return `${n("found")} found · ${n("check")} to check · ${n("clear")} not seen${n("not_read") ? ` · ${n("not_read")} not checked yet` : ""}`; })()}
+            </p>
+            <ol className="checklist" aria-labelledby="checks-h">
+              {result.checklist.map((r) => (
+                <li key={r.pattern} className={`checklist__row checklist__row--${r.status}`}>
+                  <span className="checklist__no">{String(r.annexure).padStart(2, "0")}</span>
+                  <div>
+                    <b>{r.name}</b> <span className="checklist__status">{C.STATUS_TEXT[r.status]}</span>
+                    {r.evidence.map((e, i) => <span key={i} className="checklist__ev">{e.text}</span>)}
+                    {!r.evidence.length && <span className="checklist__ev muted">{r.limit || `Checked: ${r.checked}`}</span>}
+                    {r.evidence.length > 0 && r.limit && <span className="checklist__ev muted">{r.limit}</span>}
+                  </div>
                 </li>
               ))}
-            </ul>
-            <p className="small muted">A screenshot shows words and prices, not which boxes are ticked or how big a button is. Use the extension on a computer for those.</p>
+            </ol>
+            <p className="small muted">A screenshot shows words, prices and text sizes, not which boxes were ticked for you or what is in the page code. Use the extension on a computer for those.</p>
             <div className="hero__actions">
               <button className="btn btn--primary" onClick={saveEvidence}><Download aria-hidden="true" />Save evidence</button>
               <button className="btn btn--ghost" onClick={share}><Share2 aria-hidden="true" />Share summary</button>

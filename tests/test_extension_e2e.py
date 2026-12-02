@@ -137,4 +137,22 @@ def test_evidence_export_payload(ext_ctx, replica_server):
     pats = {f["pattern"] for f in evidence["findings"]}
     assert {"subscription_trap", "saas_billing"} <= pats
     assert evidence["standard"].startswith("CCPA") and "not a legal finding" in evidence["note"]
+    # the 13 patterns are reported row by row, separately from the price check
+    rows = evidence["dark_pattern_checks"]
+    assert [r["annexure"] for r in rows] == list(range(1, 14))
+    by = {r["pattern"]: r for r in rows}
+    assert by["subscription_trap"]["status"] == "found" and by["subscription_trap"]["evidence"]
+    assert by["rogue_malware"]["status"] == "clear" and by["rogue_malware"]["checked"]
+    assert "price_check" in evidence
+    page.close()
+
+
+def test_panel_lists_all_13_checks(ext_ctx, replica_server):
+    page = ext_ctx.new_page()
+    page.goto(replica_server.base_url + "/zipkart/index.html")
+    panel(page)
+    checks = page.locator("zhapto-xray .panel .checks")
+    assert "all 13 ccpa checks" in checks.locator("summary").inner_text().lower()
+    checks.locator("summary").click()
+    assert checks.locator(".check").count() == 13
     page.close()

@@ -1,6 +1,6 @@
 """Brand rasters from web/public/icon.svg: `python scripts/brand_assets.py`
 
-Writes the extension icons (16-128), the PWA icons (192, 512, maskable, apple-touch) and web/public/og.png.
+Writes the extension icons (16-128), the PWA icons (192, 512, maskable, apple-touch) and web/public/share-card.png.
 Below 48px the Z's lines blur into grey, so the small icons fill the Z solid white.
 """
 from pathlib import Path
@@ -68,9 +68,9 @@ def main():
         tmp.write_text(html)
         pg = b.new_page(viewport={"width": 1200, "height": 630})
         pg.goto(tmp.as_uri()); pg.wait_for_timeout(500)
-        pg.screenshot(path=str(pub / "og.png"))
+        pg.screenshot(path=str(pub / "share-card.png"))
         tmp.unlink()
-        print("web/public/og.png")
+        print("web/public/share-card.png")
         b.close()
 
 
