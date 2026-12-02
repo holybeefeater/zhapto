@@ -151,7 +151,7 @@ Auditor public key (Ed25519): `s3QFwmT6TvGI3EoFztkjdTa8Ng5tvPamEOI6MOktWa4=`. Th
 |---|---|
 | `scoreboard.png` | Public scoreboard: FairMart A, then the D-grade replicas, then 9 live rows (N/A, partial) |
 | `report_zipkart.png` and the other `report_*.png` | Full audit reports: KPI row, drip table, pattern table with Annexure citations, per-screen findings next to screenshots |
-| `certificate_zipkart.png`, `certificate_fairmart.png` | Signed Rule 4(15)-style certificates (FAIL vs PASS) |
+| `certificate_zipkart.png`, `certificate_fairmart.png` | Signed yearly self-audit certificates (FAIL vs PASS) |
 | `agent_<replica>_NN_<step>.png` | Every screen the agent recorded, e.g. `agent_zipkart_01_cart.png` (pre-ticked ZipPass, faint shaming link, fee stack, nagging modal) |
 | `live_<app>.png` | Live landing-page captures |
 
@@ -165,4 +165,28 @@ The API demo transcript (`evidence/api_demo.json`) has real responses from `/hea
 2. **Live coverage is landing pages only.** Checkout on Zepto, Blinkit and Instamart is app-first or behind OTP, and BookMyShow, Blinkit and BigBasket block headless bots. v1.1 adds Android emulation and company-provided test accounts.
 3. **A checkbox state alone can't prove who ticked it.** The agent never touches optional boxes, so any ticked paid add-on in a recording was pre-ticked. A human operator would need to keep to that rule too.
 4. **The Claude vision layer is implemented and unit-tested with a fake client**, but it was not run against the live API here because the environment has no API key. Run with `--llm claude` once `ANTHROPIC_API_KEY` is set.
-5. **The 2026 Rule 4(15) details come from law-firm commentary** (Triumvir, IMPRI, LexComply, Lawbeat). Check the gazette text before quoting it in legal material.
+5. **The 2026 amendment's obligations come from the PIB release of 10 September 2026** (yearly self-audit, displayed certificate, from 1 January 2027). The sub-rule number is not in that release; check the gazette text before quoting a number in legal material. Every figure on the site is listed with its source on /sources/.
+
+## 2 December 2026: sources, audit brief, self-audit walk
+
+### Every figure linked to its source
+`web/src/lib/sources.ts` holds each claim with its links; `<Cite>` shows a "Govt" or "Study" tag next to the fact and links to the record. `/sources/` lists all of them with how to check each one.
+
+| Claim on the site | Source | Change made |
+|---|---|---|
+| 13 dark patterns, notified 30 Nov 2023 | PIB release 1983994; consumeraffairs.nic.in; ccpa.doca.gov.in | linked |
+| Yearly self-audit + displayed certificate from 1 Jan 2027 | PIB release 2308759 (10 Sep 2026); e-Gazette | "Rule 4(15)" label removed: the sub-rule number is not in the release |
+| Self-audit advisory, 5 Jun 2025 | PIB release 2134765 | linked |
+| 9 platforms, about ₹20 lakh; Zepto ₹7 lakh | Rajya Sabha written reply, 6 Aug 2026 (sansad.in search), as reported by ANI and Business Standard | "₹170 billed ₹177.44" removed: no source found |
+| PhysicsWallah ₹5 lakh, McAfee ₹1 lakh | PIB release 2268302 (3 Jun 2026) | added |
+| 48% drip pricing | LocalCircles, May 2025: 109 of 228 platforms (not government) | corrected from "290 platforms" |
+| Helpline 1915 / 88000 01915 | consumerhelpline.gov.in | linked |
+
+The four replica audits were re-run and re-signed with the same auditor key (public key `s3QFwmT6…Wa4=`) so their case notes and certificate standard carry the corrected wording; `darkxray verify` returns `"valid": true`.
+
+### Audit request form
+The form fields were inheriting the 48% line-field section's `.field` styles (720px tall, centred). The section now uses `.linefield`; the form is a ruled "audit brief" (company, email, apps, flows, plan, notes). Screenshots: `evidence/site-2026-12-02/companies-*.png`.
+
+### Self-audit walk (extension 1.0.4)
+Popup: Start an audit walk → Add this screen (screenshot + 13 checks + bill, SHA-256 per screenshot) → Download report (HTML + JSON). Guide: `/self-audit/` (Zepto as the worked example).
+`scripts/sample_self_audit.py` recorded a real walk on the ZipKart replica with the extension: `evidence/self-audit/self-audit-zipkart.html` and `.json`, 3 screens, 5 patterns found, 1 to check, ₹170 → ₹255. Tests: `test_self_audit_walk_records_screens_and_builds_a_report` (e2e), `extension/tests/report.test.mjs` (3).

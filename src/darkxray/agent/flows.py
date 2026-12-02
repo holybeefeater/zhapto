@@ -24,9 +24,9 @@ class Target:
 REPLICAS: dict[str, Target] = {
     "zipkart": Target(
         name="zipkart", display_name="ZipKart (replica)", vertical="Quick-commerce", path="/zipkart/index.html",
-        case_citation=("Reproduces CCPA order (Aug 2026) vs a quick-commerce platform: ₹170 item billed ₹177.44 via "
-                       "handling fee = drip pricing; pre-ticked paid membership = basket sneaking. Small-cart/rain fees per "
-                       "Inc42/Inventiva reporting on quick-commerce fee stacks."),
+        case_citation=("Modelled on the quick-commerce case among the CCPA penalties reported from a Rajya Sabha reply on "
+                       "6 August 2026: a handling fee shown only at checkout (drip pricing) and a paid pass ticked by default "
+                       "(basket sneaking). Product, prices and fees here are fictional."),
         script=[
             [Step("click", text=r"^Add$", near=r"Dark Chocolate", label="cart")],
             [Step("click", text=r"^Proceed to payment$", label="payment")],
@@ -37,8 +37,8 @@ REPLICAS: dict[str, Target] = {
     ),
     "learnpro": Target(
         name="learnpro", display_name="LearnPro (replica)", vertical="Ed-tech", path="/learnpro/index.html",
-        case_citation=("Reproduces CCPA penalty (Aug 2026, ₹5 lakh) vs an ed-tech platform for a pre-selected ₹10 "
-                       "foundation donation, plus ed-tech trial/autopay and lead-capture complaints (ASCI, NCH)."),
+        case_citation=("Modelled on ed-tech dark-pattern cases: the CCPA fined an ed-tech platform ₹5 lakh (PIB, 3 June 2026). "
+                       "Courses, prices, the donation and the trial terms here are fictional."),
         script=[
             [Step("click", text=r"^Enrol now$", near=r"Crash Course", label="lead-form")],
             [Step("fill", name="student_name", value="Test Auditor"),
@@ -53,9 +53,8 @@ REPLICAS: dict[str, Target] = {
     ),
     "showtix": Target(
         name="showtix", display_name="ShowTix (replica)", vertical="Ticketing", path="/showtix/index.html",
-        case_citation=("Reproduces CCPA direction (Aug 2026) vs a ticketing platform to stop a pre-selected ₹1 donation "
-                       "(basket sneaking); LocalCircles 2024: 80% of ticketing users see undisclosed fees; airline "
-                       "'No, I will take risk' confirm-shaming wording."),
+        case_citation=("Modelled on the ticketing platforms named among the CCPA penalties reported on 6 August 2026. "
+                       "The ₹1 donation, fees and button wording here are fictional."),
         script=[
             [Step("click", text=r"^Book", near=r"7:30 PM", label="seats")],
             [Step("click", text=r"Select seat A1", label="seats-selected")],

@@ -29,6 +29,7 @@ export default function Extension() {
           {STORE
             ? <a className="btn btn--primary" href={STORE}><Download aria-hidden="true" />Get the extension</a>
             : <a className="btn btn--primary" href="/zhapto-extension.zip" download><Download aria-hidden="true" />Get the extension</a>}
+          <a className="btn btn--ghost" href="/self-audit/">Audit a checkout with your account</a>
           <a className="btn btn--ghost" href="https://github.com/holybeefeater/zhapto/tree/main/extension">Read the source</a>
         </div>
       </section>

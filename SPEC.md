@@ -17,7 +17,7 @@
 | D1 | How do we prove the agent works when live checkout needs OTP, geo-fencing and app-only flows? | **Local replica checkout apps + read-only crawls of live public pages.** |
 | D2 | Classification engine | **Hybrid**: deterministic rules (always on, offline, explainable) plus an optional Claude vision layer behind an interface. Tests use a mocked LLM. |
 | D3 | Stack | **Python 3.13 + Playwright, Pydantic, FastAPI, Jinja2, pytest + pytest-cov** |
-| D4 | MVP outputs | Per-flow audit report (HTML/JSON), public scoreboard, Rule 4(15)-style audit certificate, REST API + CLI |
+| D4 | MVP outputs | Per-flow audit report (HTML/JSON), public scoreboard, yearly self-audit certificate, REST API + CLI |
 | D5 | Branding of replicas | **Fictional brands with a citation to the public enforcement case each one reproduces.** Real brand names appear only on live public-page rows, labelled *"partial – public pages only"*. |
 | D6 | Unit-test bar | **≥ 90 % line coverage and zero failures.** Every detector has ≥ 2 positive and ≥ 2 negative tests. |
 | D7 | Name / location | `darkxray`, at `/home/user/darkxray`, with local `git init` and no remote |
@@ -30,14 +30,14 @@
 
 * **CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023** (notified 30 Nov 2023 under §18 of the Consumer Protection Act, 2019). Annexure 1 lists **13 specified dark patterns**: false urgency, basket sneaking, confirm shaming, forced action, subscription trap, interface interference, bait & switch, drip pricing, disguised advertisement, nagging, trick question, SaaS billing and rogue malware. Under Guideline 5, engaging in any listed practice counts as engaging in a dark pattern.
 * **CCPA advisory (5 Jun 2025)**: e-commerce platforms should self-audit within 3 months and *are encouraged to* self-declare. Between 26 and 31 platforms (Flipkart, Swiggy, Zomato and others) declared compliance.
-* **Consumer Protection (E-Commerce) (Amendment) Rules, 2026**, new **Rule 4(15)**: every e-commerce entity must comply with the 2023 Guidelines, **self-audit annually**, and **display a certificate prominently**. Effective **1 Jan 2027**.
+* **Consumer Protection (E-Commerce) (Amendment) Rules, 2026**, (PIB, 10 Sep 2026; quote the gazette for the sub-rule number): every e-commerce entity must comply with the 2023 Guidelines, **self-audit annually**, and **display a certificate prominently**. Effective **1 Jan 2027**.
 * **Gap**: the Rules do **not** specify who audits, the methodology, the auditor's qualifications, or what the certificate contains (Triumvir Law, IMPRI). Critics (IFF) have asked for a public registry of audit statements, and there is no evidence that the regulator cross-checks self-declarations.
 
 ### 1.2 Enforcement evidence (Aug 2026: 9 platforms, about ₹20 lakh in total)
 
 | Platform (sector) | Pattern(s) found by CCPA | Detail |
 |---|---|---|
-| Zepto (quick-commerce) — ₹7 L | Drip pricing, basket sneaking | Item advertised at ₹170 cost ₹177.44 at the cart because of a handling fee; Zepto Pass membership was ticked by default |
+| Zepto (quick-commerce) — ₹7 L | Drip pricing, basket sneaking | A handling fee appeared only at checkout; a paid Zepto Pass was ticked by default (Rajya Sabha written reply, 6 Aug 2026, as reported by ANI and Business Standard) |
 | BookMyShow (ticketing) | Basket sneaking | ₹1 BookASmile donation ticked by default |
 | Physics Wallah (ed-tech) — ₹5 L | Basket sneaking | ₹10 PW Foundation donation ticked by default |
 | IndiGo (travel) | Confirm shaming | Opt-out text "No, I will take risk" changed to a neutral wording |
@@ -70,7 +70,7 @@ Quick-commerce, ed-tech and ticketing each have **(a)** a documented CCPA penalt
 | Persona | Job to be done | Revenue path |
 |---|---|---|
 | **Consumer / journalist** | "Which app is fair? How much more will I really pay?" | Free public scoreboard (traffic, media) |
-| **Compliance head at an e-commerce company** | "I need a defensible Rule 4(15) annual self-audit and a certificate I can display." | **Paid audit**: scripted flows run with test credentials, evidence bundle, signed certificate |
+| **Compliance head at an e-commerce company** | "I need a defensible annual dark-pattern self-audit and a certificate I can display." | **Paid audit**: scripted flows run with test credentials, evidence bundle, signed certificate |
 | **Regulator / consumer-rights NGO** | "Cross-check self-declarations at scale." | Data licence / API |
 
 ### 2.2 User stories
@@ -291,7 +291,7 @@ A module is **eligible to be marked done** only if **all** of these hold:
 ## 9. Roadmap (post-MVP)
 
 * **v1.1**: Claude computer-use policy for autonomous navigation of unknown live flows; Android via Appium plus an emulator with Indian pin codes.
-* **v1.2**: a public registry that cross-checks companies' displayed Rule 4(15) certificates against independent re-audits (the critic's ask).
+* **v1.2**: a public registry that cross-checks companies' displayed compliance certificates against independent re-audits (the critic's ask).
 * **v2**: continuous monitoring (weekly re-crawl, diff alerts) and a licensed CCPA / NGO data feed.
 
 ## 10. Risks

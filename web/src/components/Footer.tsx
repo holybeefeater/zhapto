@@ -15,7 +15,8 @@ export function Footer() {
             <ul>
               <li><a href="/scoreboard/">Scoreboard</a></li>
               <li><a href="/extension/">Chrome and Brave extension</a></li>
-              <li><a href="/companies/">Rule 4(15) audits</a></li>
+              <li><a href="/self-audit/">Audit a checkout with your account</a></li>
+              <li><a href="/companies/">Yearly audits for companies</a></li>
               <li><a href="/#patterns">The 13 patterns</a></li>
             </ul>
           </div>
@@ -25,14 +26,14 @@ export function Footer() {
               <li><a href="https://github.com/holybeefeater/zhapto">Code on GitHub</a></li>
               <li><a href="https://github.com/holybeefeater/zhapto/blob/main/SPEC.md">Method and spec</a></li>
               <li><a href="https://github.com/holybeefeater/zhapto/blob/main/EVIDENCE.md">Test evidence</a></li>
+              <li><a href="/sources/">Sources</a></li>
               <li><a href="/privacy/">Privacy policy</a></li>
             </ul>
           </div>
         </div>
-        <div className="footnotes" id="sources">
-          <p>1. CCPA penalty orders, August 2026, as reported by <a href="https://www.business-standard.com/industry/news/ccpa-fines-indigo-zepto-bookmyshow-dark-patterns-quick-commerce-penalty-126080600580_1.html">Business Standard</a> and <a href="https://inc42.com/buzz/ccpa-slaps-inr-7-lakh-penalty-on-zepto-over-dark-patterns/">Inc42</a>.</p>
-          <p>2. Consumer Protection (E-Commerce) (Amendment) Rules, 2026, Rule 4(15), effective 1 January 2027, per <a href="https://triumvirlaw.com/insights/decoding-the-consumer-protection-(e-commerce)-(amendment)-rules-2026">Triumvir Law</a> and <a href="https://lawbeat.in/news-updates/consumer-protection-e-commerce-rules-2026-govt-mandates-annual-dark-pattern-audits-prior-price-disclosures-1630683">LawBeat</a>.</p>
-          <p>3. LocalCircles national survey of 290 platforms: 48% use drip pricing (<a href="https://www.localcircles.com/a/press/page/ccpa-dark-patterns-survey">LocalCircles</a>).</p>
+        <div className="footnotes">
+          <p>Every figure on this site links to its source. Government of India notices, press releases and the parliamentary
+            reply are listed on <a href="/sources/">Sources</a>, with how to check each one yourself.</p>
           <p>© 2026 Zhapto</p>
         </div>
       </div>

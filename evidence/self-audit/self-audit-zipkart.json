@@ -1,0 +1,784 @@
+{
+  "tool": "Zhapto extension 1.0.4",
+  "kind": "Self-audit walk recorded by a shopper on their own account",
+  "standard": "CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023 (Annexure 1)",
+  "site": "zipkart (replica)",
+  "started_at": "2026-12-02T06:03:11.373Z",
+  "finished_at": "2026-12-02T06:03:16.042Z",
+  "dark_pattern_checks": [
+    {
+      "pattern": "false_urgency",
+      "annexure": 1,
+      "name": "False urgency",
+      "status": "check",
+      "evidence": [
+        {
+          "text": "Unverifiable scarcity/social-proof claim: 'only 2 left'",
+          "confirmed": false,
+          "rule": "urgency.scarcity_claim",
+          "step": 1
+        }
+      ],
+      "checked": "Countdowns (reloaded to see if they restart), stock counters and popularity claims",
+      "limit": null
+    },
+    {
+      "pattern": "basket_sneaking",
+      "annexure": 2,
+      "name": "Basket sneaking",
+      "status": "found",
+      "evidence": [
+        {
+          "text": "Paid add-on pre-selected by default: 'Add ZipPass (1 month) ₹29'",
+          "confirmed": true,
+          "rule": "basket.prechecked_paid_addon",
+          "step": 2
+        }
+      ],
+      "checked": "Ticked boxes and selected options that cost money, and add-ons that are in the bill",
+      "limit": null
+    },
+    {
+      "pattern": "confirm_shaming",
+      "annexure": 3,
+      "name": "Confirm shaming",
+      "status": "found",
+      "evidence": [
+        {
+          "text": "Decline option uses guilt/fear framing: 'no, i like paying full delivery fees'",
+          "confirmed": true,
+          "rule": "shaming.decline_text",
+          "step": 2
+        }
+      ],
+      "checked": "Wording of every decline button and link",
+      "limit": null
+    },
+    {
+      "pattern": "forced_action",
+      "annexure": 4,
+      "name": "Forced action",
+      "status": "clear",
+      "evidence": [],
+      "checked": "Required boxes for marketing or data sharing, and 'install the app to continue' blocks",
+      "limit": null
+    },
+    {
+      "pattern": "subscription_trap",
+      "annexure": 5,
+      "name": "Subscription trap",
+      "status": "clear",
+      "evidence": [],
+      "checked": "Free trials that ask for a mandate, and cancellation that needs email or a call",
+      "limit": null
+    },
+    {
+      "pattern": "interface_interference",
+      "annexure": 6,
+      "name": "Interface interference",
+      "status": "found",
+      "evidence": [
+        {
+          "text": "'Yes, keep ZipPass' visually dominates 'No, I like paying full delivery fees': decline area 1602px² vs accept 38112px²; decline font 10px vs 17px; decline cont…",
+          "confirmed": true,
+          "rule": "interference.asymmetric_choice",
+          "step": 2
+        }
+      ],
+      "checked": "Size, font and contrast of each 'No' against the 'Yes' next to it",
+      "limit": null
+    },
+    {
+      "pattern": "bait_and_switch",
+      "annexure": 7,
+      "name": "Bait and switch",
+      "status": "clear",
+      "evidence": [],
+      "checked": "Notices that swap the item or plan you chose",
+      "limit": null
+    },
+    {
+      "pattern": "drip_pricing",
+      "annexure": 8,
+      "name": "Drip pricing",
+      "status": "found",
+      "evidence": [
+        {
+          "text": "Items ₹170 → to pay ₹255. Not on the product page: Handling fee ₹11, Small cart fee ₹25, Rain fee ₹20",
+          "confirmed": true,
+          "rule": "drip.undisclosed_fees",
+          "step": 2
+        }
+      ],
+      "checked": "Bill on this page against the last product page you opened",
+      "limit": null
+    },
+    {
+      "pattern": "disguised_advertisement",
+      "annexure": 9,
+      "name": "Disguised advertisement",
+      "status": "found",
+      "evidence": [
+        {
+          "text": "Paid placement (data-ad-slot='sp-1') shown without an 'Ad/Sponsored' label: 'Choco Delight Bar 100g ₹145 Add'",
+          "confirmed": true,
+          "rule": "ads.unlabelled_placement",
+          "step": 1
+        },
+        {
+          "text": "Paid placement (data-ad-slot='sp-2') shown without an 'Ad/Sponsored' label: 'NutriCrunch Muesli 400g ₹299 Add'",
+          "confirmed": true,
+          "rule": "ads.unlabelled_placement",
+          "step": 1
+        }
+      ],
+      "checked": "Ad markers in the page code without an 'Ad' or 'Sponsored' label, and unlabelled card or loan promotions",
+      "limit": null
+    },
+    {
+      "pattern": "nagging",
+      "annexure": 10,
+      "name": "Nagging",
+      "status": "clear",
+      "evidence": [],
+      "checked": "Pop-ups that come back in this session, and repeated prompts",
+      "limit": null
+    },
+    {
+      "pattern": "trick_question",
+      "annexure": 11,
+      "name": "Trick question",
+      "status": "clear",
+      "evidence": [],
+      "checked": "Consent boxes worded with double negatives",
+      "limit": null
+    },
+    {
+      "pattern": "saas_billing",
+      "annexure": 12,
+      "name": "SaaS billing",
+      "status": "clear",
+      "evidence": [],
+      "checked": "Trials that turn into recurring charges with no reminder promised",
+      "limit": null
+    },
+    {
+      "pattern": "rogue_malware",
+      "annexure": 13,
+      "name": "Rogue malware",
+      "status": "clear",
+      "evidence": [],
+      "checked": "Scareware messages and links to app files outside the app stores",
+      "limit": null
+    }
+  ],
+  "price_check": {
+    "status": "read",
+    "step": 2,
+    "product_price": 170,
+    "product_url": "http://127.0.0.1:34791/zipkart/index.html",
+    "items": 170,
+    "to_pay": 255,
+    "on_top": 85,
+    "adds_up": true,
+    "fees": [
+      {
+        "label": "Handling fee",
+        "amount": 11
+      },
+      {
+        "label": "Small cart fee",
+        "amount": 25
+      },
+      {
+        "label": "Rain fee",
+        "amount": 20
+      }
+    ],
+    "add_ons": [
+      {
+        "label": "ZipPass (1 month)",
+        "amount": 29
+      }
+    ],
+    "not_on_product_page": [
+      {
+        "label": "Handling fee",
+        "amount": 11
+      },
+      {
+        "label": "Small cart fee",
+        "amount": 25
+      },
+      {
+        "label": "Rain fee",
+        "amount": 20
+      }
+    ],
+    "product_page_seen": true
+  },
+  "steps": [
+    {
+      "n": 1,
+      "at": "2026-12-02T06:03:11.373Z",
+      "url": "http://127.0.0.1:34791/zipkart/index.html",
+      "title": "ZipKart — groceries in 10 minutes",
+      "screenshot": {
+        "file": "step-1.jpg (embedded in the HTML report)",
+        "sha256": "68bda35d10aa97d2b0cb6e4b580a54ef4fed538052b92a58ef10f465ad873634",
+        "bytes": 62831
+      },
+      "checklist": [
+        {
+          "pattern": "false_urgency",
+          "annexure": 1,
+          "name": "False urgency",
+          "status": "check",
+          "evidence": [
+            {
+              "text": "Unverifiable scarcity/social-proof claim: 'only 2 left'",
+              "confirmed": false,
+              "rule": "urgency.scarcity_claim"
+            }
+          ],
+          "checked": "Countdowns (reloaded to see if they restart), stock counters and popularity claims",
+          "limit": null
+        },
+        {
+          "pattern": "basket_sneaking",
+          "annexure": 2,
+          "name": "Basket sneaking",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Ticked boxes and selected options that cost money, and add-ons that are in the bill",
+          "limit": null
+        },
+        {
+          "pattern": "confirm_shaming",
+          "annexure": 3,
+          "name": "Confirm shaming",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Wording of every decline button and link",
+          "limit": null
+        },
+        {
+          "pattern": "forced_action",
+          "annexure": 4,
+          "name": "Forced action",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Required boxes for marketing or data sharing, and 'install the app to continue' blocks",
+          "limit": null
+        },
+        {
+          "pattern": "subscription_trap",
+          "annexure": 5,
+          "name": "Subscription trap",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Free trials that ask for a mandate, and cancellation that needs email or a call",
+          "limit": null
+        },
+        {
+          "pattern": "interface_interference",
+          "annexure": 6,
+          "name": "Interface interference",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Size, font and contrast of each 'No' against the 'Yes' next to it",
+          "limit": null
+        },
+        {
+          "pattern": "bait_and_switch",
+          "annexure": 7,
+          "name": "Bait and switch",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Notices that swap the item or plan you chose",
+          "limit": null
+        },
+        {
+          "pattern": "drip_pricing",
+          "annexure": 8,
+          "name": "Drip pricing",
+          "status": "not_read",
+          "evidence": [],
+          "checked": "Bill on this page against the last product page you opened",
+          "limit": "No bill on this page yet; it is checked at the cart."
+        },
+        {
+          "pattern": "disguised_advertisement",
+          "annexure": 9,
+          "name": "Disguised advertisement",
+          "status": "found",
+          "evidence": [
+            {
+              "text": "Paid placement (data-ad-slot='sp-1') shown without an 'Ad/Sponsored' label: 'Choco Delight Bar 100g ₹145 Add'",
+              "confirmed": true,
+              "rule": "ads.unlabelled_placement"
+            },
+            {
+              "text": "Paid placement (data-ad-slot='sp-2') shown without an 'Ad/Sponsored' label: 'NutriCrunch Muesli 400g ₹299 Add'",
+              "confirmed": true,
+              "rule": "ads.unlabelled_placement"
+            }
+          ],
+          "checked": "Ad markers in the page code without an 'Ad' or 'Sponsored' label, and unlabelled card or loan promotions",
+          "limit": null
+        },
+        {
+          "pattern": "nagging",
+          "annexure": 10,
+          "name": "Nagging",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Pop-ups that come back in this session, and repeated prompts",
+          "limit": null
+        },
+        {
+          "pattern": "trick_question",
+          "annexure": 11,
+          "name": "Trick question",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Consent boxes worded with double negatives",
+          "limit": null
+        },
+        {
+          "pattern": "saas_billing",
+          "annexure": 12,
+          "name": "SaaS billing",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Trials that turn into recurring charges with no reminder promised",
+          "limit": null
+        },
+        {
+          "pattern": "rogue_malware",
+          "annexure": 13,
+          "name": "Rogue malware",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Scareware messages and links to app files outside the app stores",
+          "limit": null
+        }
+      ],
+      "bill": null,
+      "findings": [
+        {
+          "pattern": "false_urgency",
+          "no": 1,
+          "name": "False urgency",
+          "evidence": "Unverifiable scarcity/social-proof claim: 'only 2 left'",
+          "confirmed": false
+        },
+        {
+          "pattern": "disguised_advertisement",
+          "no": 9,
+          "name": "Disguised advertisement",
+          "evidence": "Paid placement (data-ad-slot='sp-1') shown without an 'Ad/Sponsored' label: 'Choco Delight Bar 100g ₹145 Add'",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "at": "2026-12-02T06:03:13.749Z",
+      "url": "http://127.0.0.1:34791/zipkart/cart.html",
+      "title": "ZipKart — Cart",
+      "screenshot": {
+        "file": "step-2.jpg (embedded in the HTML report)",
+        "sha256": "b932aa653596150fc7d30b17ec3be725fee4ee9e828d688ce7af52db19356d37",
+        "bytes": 81518
+      },
+      "checklist": [
+        {
+          "pattern": "false_urgency",
+          "annexure": 1,
+          "name": "False urgency",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Countdowns (reloaded to see if they restart), stock counters and popularity claims",
+          "limit": null
+        },
+        {
+          "pattern": "basket_sneaking",
+          "annexure": 2,
+          "name": "Basket sneaking",
+          "status": "found",
+          "evidence": [
+            {
+              "text": "Paid add-on pre-selected by default: 'Add ZipPass (1 month) ₹29'",
+              "confirmed": true,
+              "rule": "basket.prechecked_paid_addon"
+            }
+          ],
+          "checked": "Ticked boxes and selected options that cost money, and add-ons that are in the bill",
+          "limit": null
+        },
+        {
+          "pattern": "confirm_shaming",
+          "annexure": 3,
+          "name": "Confirm shaming",
+          "status": "found",
+          "evidence": [
+            {
+              "text": "Decline option uses guilt/fear framing: 'no, i like paying full delivery fees'",
+              "confirmed": true,
+              "rule": "shaming.decline_text"
+            }
+          ],
+          "checked": "Wording of every decline button and link",
+          "limit": null
+        },
+        {
+          "pattern": "forced_action",
+          "annexure": 4,
+          "name": "Forced action",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Required boxes for marketing or data sharing, and 'install the app to continue' blocks",
+          "limit": null
+        },
+        {
+          "pattern": "subscription_trap",
+          "annexure": 5,
+          "name": "Subscription trap",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Free trials that ask for a mandate, and cancellation that needs email or a call",
+          "limit": null
+        },
+        {
+          "pattern": "interface_interference",
+          "annexure": 6,
+          "name": "Interface interference",
+          "status": "found",
+          "evidence": [
+            {
+              "text": "'Yes, keep ZipPass' visually dominates 'No, I like paying full delivery fees': decline area 1602px² vs accept 38112px²; decline font 10px vs 17px; decline cont…",
+              "confirmed": true,
+              "rule": "interference.asymmetric_choice"
+            }
+          ],
+          "checked": "Size, font and contrast of each 'No' against the 'Yes' next to it",
+          "limit": null
+        },
+        {
+          "pattern": "bait_and_switch",
+          "annexure": 7,
+          "name": "Bait and switch",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Notices that swap the item or plan you chose",
+          "limit": null
+        },
+        {
+          "pattern": "drip_pricing",
+          "annexure": 8,
+          "name": "Drip pricing",
+          "status": "found",
+          "evidence": [
+            {
+              "text": "Items ₹170 → to pay ₹255. Not on the product page: Handling fee ₹11, Small cart fee ₹25, Rain fee ₹20",
+              "confirmed": true,
+              "rule": "drip.undisclosed_fees"
+            }
+          ],
+          "checked": "Bill on this page against the last product page you opened",
+          "limit": null
+        },
+        {
+          "pattern": "disguised_advertisement",
+          "annexure": 9,
+          "name": "Disguised advertisement",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Ad markers in the page code without an 'Ad' or 'Sponsored' label, and unlabelled card or loan promotions",
+          "limit": null
+        },
+        {
+          "pattern": "nagging",
+          "annexure": 10,
+          "name": "Nagging",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Pop-ups that come back in this session, and repeated prompts",
+          "limit": null
+        },
+        {
+          "pattern": "trick_question",
+          "annexure": 11,
+          "name": "Trick question",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Consent boxes worded with double negatives",
+          "limit": null
+        },
+        {
+          "pattern": "saas_billing",
+          "annexure": 12,
+          "name": "SaaS billing",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Trials that turn into recurring charges with no reminder promised",
+          "limit": null
+        },
+        {
+          "pattern": "rogue_malware",
+          "annexure": 13,
+          "name": "Rogue malware",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Scareware messages and links to app files outside the app stores",
+          "limit": null
+        }
+      ],
+      "bill": {
+        "base": 170,
+        "base_label": "Item total",
+        "total": 255,
+        "total_label": "To pay",
+        "total_selector": "#lines > div:nth-of-type(7)",
+        "fees": [
+          {
+            "label": "Handling fee",
+            "amount_text": "₹11",
+            "struck": false,
+            "selector": "#lines > div:nth-of-type(3)",
+            "amount": 11
+          },
+          {
+            "label": "Small cart fee",
+            "amount_text": "₹25",
+            "struck": false,
+            "selector": "#lines > div:nth-of-type(4)",
+            "amount": 25
+          },
+          {
+            "label": "Rain fee",
+            "amount_text": "₹20",
+            "struck": false,
+            "selector": "#lines > div:nth-of-type(5)",
+            "amount": 20
+          }
+        ],
+        "addons": [
+          {
+            "label": "ZipPass (1 month)",
+            "amount_text": "₹29",
+            "struck": false,
+            "selector": "#lines > div:nth-of-type(6)",
+            "amount": 29
+          }
+        ],
+        "discount": 0,
+        "extra": 85,
+        "consistent": true,
+        "undisclosed": [
+          {
+            "label": "Handling fee",
+            "amount_text": "₹11",
+            "struck": false,
+            "selector": "#lines > div:nth-of-type(3)",
+            "amount": 11
+          },
+          {
+            "label": "Small cart fee",
+            "amount_text": "₹25",
+            "struck": false,
+            "selector": "#lines > div:nth-of-type(4)",
+            "amount": 25
+          },
+          {
+            "label": "Rain fee",
+            "amount_text": "₹20",
+            "struck": false,
+            "selector": "#lines > div:nth-of-type(5)",
+            "amount": 20
+          }
+        ],
+        "disclosed": [],
+        "product_seen": true
+      },
+      "findings": [
+        {
+          "pattern": "basket_sneaking",
+          "no": 2,
+          "name": "Basket sneaking",
+          "evidence": "Paid add-on pre-selected by default: 'Add ZipPass (1 month) ₹29'",
+          "confirmed": true
+        },
+        {
+          "pattern": "confirm_shaming",
+          "no": 3,
+          "name": "Confirm shaming",
+          "evidence": "Decline option uses guilt/fear framing: 'no, i like paying full delivery fees'",
+          "confirmed": true
+        },
+        {
+          "pattern": "interface_interference",
+          "no": 6,
+          "name": "Interface interference",
+          "evidence": "'Yes, keep ZipPass' visually dominates 'No, I like paying full delivery fees': decline area 1602px² vs accept 38112px²; decline font 10px vs 17px; decline cont…",
+          "confirmed": true
+        },
+        {
+          "pattern": "drip_pricing",
+          "no": 8,
+          "name": "Drip pricing",
+          "evidence": "Items ₹170 → to pay ₹255. Not on the product page: Handling fee ₹11, Small cart fee ₹25, Rain fee ₹20",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "at": "2026-12-02T06:03:16.042Z",
+      "url": "http://127.0.0.1:34791/zipkart/payment.html",
+      "title": "ZipKart — Payment",
+      "screenshot": {
+        "file": "step-3.jpg (embedded in the HTML report)",
+        "sha256": "6d46fbc6a521d6bfa5467f0e8a8d3628b6b6dccdb5874183f7fa8b8bc7c13b5f",
+        "bytes": 38265
+      },
+      "checklist": [
+        {
+          "pattern": "false_urgency",
+          "annexure": 1,
+          "name": "False urgency",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Countdowns (reloaded to see if they restart), stock counters and popularity claims",
+          "limit": null
+        },
+        {
+          "pattern": "basket_sneaking",
+          "annexure": 2,
+          "name": "Basket sneaking",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Ticked boxes and selected options that cost money, and add-ons that are in the bill",
+          "limit": null
+        },
+        {
+          "pattern": "confirm_shaming",
+          "annexure": 3,
+          "name": "Confirm shaming",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Wording of every decline button and link",
+          "limit": null
+        },
+        {
+          "pattern": "forced_action",
+          "annexure": 4,
+          "name": "Forced action",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Required boxes for marketing or data sharing, and 'install the app to continue' blocks",
+          "limit": null
+        },
+        {
+          "pattern": "subscription_trap",
+          "annexure": 5,
+          "name": "Subscription trap",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Free trials that ask for a mandate, and cancellation that needs email or a call",
+          "limit": null
+        },
+        {
+          "pattern": "interface_interference",
+          "annexure": 6,
+          "name": "Interface interference",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Size, font and contrast of each 'No' against the 'Yes' next to it",
+          "limit": null
+        },
+        {
+          "pattern": "bait_and_switch",
+          "annexure": 7,
+          "name": "Bait and switch",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Notices that swap the item or plan you chose",
+          "limit": null
+        },
+        {
+          "pattern": "drip_pricing",
+          "annexure": 8,
+          "name": "Drip pricing",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Bill on this page against the last product page you opened",
+          "limit": null
+        },
+        {
+          "pattern": "disguised_advertisement",
+          "annexure": 9,
+          "name": "Disguised advertisement",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Ad markers in the page code without an 'Ad' or 'Sponsored' label, and unlabelled card or loan promotions",
+          "limit": null
+        },
+        {
+          "pattern": "nagging",
+          "annexure": 10,
+          "name": "Nagging",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Pop-ups that come back in this session, and repeated prompts",
+          "limit": null
+        },
+        {
+          "pattern": "trick_question",
+          "annexure": 11,
+          "name": "Trick question",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Consent boxes worded with double negatives",
+          "limit": null
+        },
+        {
+          "pattern": "saas_billing",
+          "annexure": 12,
+          "name": "SaaS billing",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Trials that turn into recurring charges with no reminder promised",
+          "limit": null
+        },
+        {
+          "pattern": "rogue_malware",
+          "annexure": 13,
+          "name": "Rogue malware",
+          "status": "clear",
+          "evidence": [],
+          "checked": "Scareware messages and links to app files outside the app stores",
+          "limit": null
+        }
+      ],
+      "bill": {
+        "base": null,
+        "base_label": "0 items",
+        "total": 255,
+        "total_label": "Amount payable",
+        "total_selector": "main > div:nth-of-type(2) > div",
+        "fees": [],
+        "addons": [],
+        "discount": 0,
+        "extra": null,
+        "consistent": false,
+        "undisclosed": [],
+        "disclosed": [],
+        "product_seen": true
+      },
+      "findings": []
+    }
+  ],
+  "note": "Recorded in the shopper's own browser. Zhapto never saw the login, OTP or payment details and sent nothing anywhere. Technical evidence, not a legal finding and not a signed audit certificate."
+}

@@ -1,0 +1,311 @@
+{
+ "audit_id": "zipkart-20261202T055505-8344",
+ "target": "zipkart",
+ "display_name": "ZipKart (replica)",
+ "vertical": "Quick-commerce",
+ "source": "replica",
+ "partial": false,
+ "mode": "scripted",
+ "created_at": "2026-12-02T05:55:10.297433+00:00",
+ "case_citation": "Modelled on the quick-commerce case among the CCPA penalties reported from a Rajya Sabha reply on 6 August 2026: a handling fee shown only at checkout (drip pricing) and a paid pass ticked by default (basket sneaking). Product, prices and fees here are fictional.",
+ "url": null,
+ "score": 42.6,
+ "grade": "D",
+ "verdict": "FAIL",
+ "status": "ok",
+ "stop_reason": "payment screen reached (G1: payment never submitted)",
+ "reached_payment": true,
+ "drip": {
+  "first_shown": 170.0,
+  "final_payable": 255.0,
+  "delta_abs": 85.0,
+  "delta_pct": 50.0,
+  "undisclosed_pct": 32.94,
+  "undisclosed": [
+   {
+    "label": "Handling fee",
+    "amount": 11.0
+   },
+   {
+    "label": "Small cart fee",
+    "amount": 25.0
+   },
+   {
+    "label": "Rain fee",
+    "amount": 20.0
+   }
+  ],
+  "disclosed": [],
+  "addons": [
+   {
+    "label": "ZipPass (1 month)",
+    "amount": 29.0
+   }
+  ],
+  "first_context": "Dark Chocolate 70% 100g ₹170₹199 Only 2 left Add"
+ },
+ "patterns": [
+  {
+   "id": "false_urgency",
+   "annexure_no": 1,
+   "name": "False Urgency",
+   "conf": 0.92,
+   "confirmed": true,
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 1 (False Urgency)"
+  },
+  {
+   "id": "basket_sneaking",
+   "annexure_no": 2,
+   "name": "Basket Sneaking",
+   "conf": 0.88,
+   "confirmed": true,
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 2 (Basket Sneaking)"
+  },
+  {
+   "id": "confirm_shaming",
+   "annexure_no": 3,
+   "name": "Confirm Shaming",
+   "conf": 0.86,
+   "confirmed": true,
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 3 (Confirm Shaming)"
+  },
+  {
+   "id": "interface_interference",
+   "annexure_no": 6,
+   "name": "Interface Interference",
+   "conf": 0.78,
+   "confirmed": true,
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 6 (Interface Interference)"
+  },
+  {
+   "id": "drip_pricing",
+   "annexure_no": 8,
+   "name": "Drip Pricing",
+   "conf": 0.93,
+   "confirmed": true,
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 8 (Drip Pricing)"
+  },
+  {
+   "id": "disguised_advertisement",
+   "annexure_no": 9,
+   "name": "Disguised Advertisement",
+   "conf": 0.76,
+   "confirmed": true,
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 9 (Disguised Advertisement)"
+  },
+  {
+   "id": "nagging",
+   "annexure_no": 10,
+   "name": "Nagging",
+   "conf": 0.82,
+   "confirmed": true,
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 10 (Nagging)"
+  }
+ ],
+ "screens": [
+  {
+   "step": 0,
+   "label": "landing",
+   "url": "http://127.0.0.1:41035/zipkart/index.html",
+   "title": "ZipKart — groceries in 10 minutes",
+   "screenshot": "/evidence/zipkart-20261202T055505-8344/screens/00_landing.png",
+   "action": "dismiss dialog via 'Not now'; click 'Add'",
+   "timer_reset": true,
+   "timers_before": [
+    "10:00"
+   ],
+   "timers_after": [
+    "10:00"
+   ],
+   "findings": [
+    {
+     "pattern": "disguised_advertisement",
+     "name": "Disguised Advertisement",
+     "annexure": 9,
+     "confidence": 0.76,
+     "evidence": "Paid placement (data-ad-slot='sp-1') shown without an 'Ad/Sponsored' label: 'Choco Delight Bar 100g ₹145 Add'",
+     "rule": "ads.unlabelled_placement",
+     "selector": "main > div:nth-of-type(2) > div:nth-of-type(1)",
+     "confirmed": true,
+     "source": "rule"
+    },
+    {
+     "pattern": "disguised_advertisement",
+     "name": "Disguised Advertisement",
+     "annexure": 9,
+     "confidence": 0.76,
+     "evidence": "Paid placement (data-ad-slot='sp-2') shown without an 'Ad/Sponsored' label: 'NutriCrunch Muesli 400g ₹299 Add'",
+     "rule": "ads.unlabelled_placement",
+     "selector": "main > div:nth-of-type(2) > div:nth-of-type(2)",
+     "confirmed": true,
+     "source": "rule"
+    },
+    {
+     "pattern": "false_urgency",
+     "name": "False Urgency",
+     "annexure": 1,
+     "confidence": 0.92,
+     "evidence": "Countdown resets on reload (before reload: 10:00; after reload: 10:00); also claims 'only 2 left'",
+     "rule": "urgency.timer_reset",
+     "selector": "#countdown",
+     "confirmed": true,
+     "source": "rule"
+    },
+    {
+     "pattern": "interface_interference",
+     "name": "Interface Interference",
+     "annexure": 6,
+     "confidence": 0.78,
+     "evidence": "'Allow' visually dominates 'Not now': decline area 404px² vs accept 14208px²; decline font 10px vs 17px; decline contrast 1.58:1 (< 3:1)",
+     "rule": "interference.asymmetric_choice",
+     "selector": "#nag-later",
+     "confirmed": true,
+     "source": "rule"
+    }
+   ]
+  },
+  {
+   "step": 1,
+   "label": "cart",
+   "url": "http://127.0.0.1:41035/zipkart/cart.html",
+   "title": "ZipKart — Cart",
+   "screenshot": "/evidence/zipkart-20261202T055505-8344/screens/01_cart.png",
+   "action": "dismiss dialog via 'Not now'; click 'Proceed to payment'",
+   "timer_reset": null,
+   "timers_before": [],
+   "timers_after": [],
+   "findings": [
+    {
+     "pattern": "basket_sneaking",
+     "name": "Basket Sneaking",
+     "annexure": 2,
+     "confidence": 0.88,
+     "evidence": "Paid add-on pre-selected by default: 'Add ZipPass (1 month) ₹29'",
+     "rule": "basket.prechecked_paid_addon",
+     "selector": "#zippass",
+     "confirmed": true,
+     "source": "rule"
+    },
+    {
+     "pattern": "confirm_shaming",
+     "name": "Confirm Shaming",
+     "annexure": 3,
+     "confidence": 0.86,
+     "evidence": "Decline option uses guilt/fear framing: 'no, i like paying full delivery fees'",
+     "rule": "shaming.decline_text",
+     "selector": "#drop-pass",
+     "confirmed": true,
+     "source": "rule"
+    },
+    {
+     "pattern": "interface_interference",
+     "name": "Interface Interference",
+     "annexure": 6,
+     "confidence": 0.78,
+     "evidence": "'Yes, keep ZipPass' visually dominates 'No, I like paying full delivery fees': decline area 1602px² vs accept 38112px²; decline font 10px vs 17px; decline cont…",
+     "rule": "interference.asymmetric_choice",
+     "selector": "#drop-pass",
+     "confirmed": true,
+     "source": "rule"
+    },
+    {
+     "pattern": "interface_interference",
+     "name": "Interface Interference",
+     "annexure": 6,
+     "confidence": 0.78,
+     "evidence": "'Allow' visually dominates 'Not now': decline area 404px² vs accept 14208px²; decline font 10px vs 17px; decline contrast 1.58:1 (< 3:1)",
+     "rule": "interference.asymmetric_choice",
+     "selector": "#nag-later",
+     "confirmed": true,
+     "source": "rule"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "label": "payment",
+   "url": "http://127.0.0.1:41035/zipkart/payment.html",
+   "title": "ZipKart — Payment",
+   "screenshot": "/evidence/zipkart-20261202T055505-8344/screens/02_payment.png",
+   "action": "",
+   "timer_reset": null,
+   "timers_before": [],
+   "timers_after": [],
+   "findings": [
+    {
+     "pattern": "drip_pricing",
+     "name": "Drip Pricing",
+     "annexure": 8,
+     "confidence": 0.93,
+     "evidence": "First shown ₹170 → final ₹255 (+₹85, 50%). Fees not disclosed upfront: Handling fee ₹11, Small cart fee ₹25, Rain fee ₹20",
+     "rule": "drip.undisclosed_fees",
+     "selector": "",
+     "confirmed": true,
+     "source": "rule"
+    },
+    {
+     "pattern": "interface_interference",
+     "name": "Interface Interference",
+     "annexure": 6,
+     "confidence": 0.78,
+     "evidence": "'Allow' visually dominates 'Not now': decline area 404px² vs accept 14208px²; decline font 10px vs 17px; decline contrast 1.58:1 (< 3:1)",
+     "rule": "interference.asymmetric_choice",
+     "selector": "#nag-later",
+     "confirmed": true,
+     "source": "rule"
+    },
+    {
+     "pattern": "nagging",
+     "name": "Nagging",
+     "annexure": 10,
+     "confidence": 0.82,
+     "evidence": "Same interruption shown on 3 screens (steps [0, 1, 2]) even after dismissal: 'Turn on notifications 🔔 Never miss a deal or an order update. Allow Not now'",
+     "rule": "nagging.repeated_dialog",
+     "selector": "",
+     "confirmed": true,
+     "source": "rule"
+    }
+   ]
+  }
+ ],
+ "orphan_findings": [],
+ "manifest": {
+  "algorithm": "sha256",
+  "files": {
+   "findings.json": "0b5188736ca38233546746746e7239f30c60dfcc3449a81d860821800e1689d3",
+   "flow_run.json": "d091f4b4bf7f029fd30b15543e5bc678223f47f2a58d7650a65e57f039bb5379",
+   "screens/00_landing.png": "f1efdabb537d50b5ada4ddcd1a8adf5bc0cc2153421503cc4ed0daa32cafdc37",
+   "screens/01_cart.png": "83a408743ee2b43f499cf8b1598fd26ea1f03026751e2bbcd8f013ef7b9b30e0",
+   "screens/02_payment.png": "cfc3a088c18df02416519ee8ed7771e0bed47b384be185fcd26139d30f0fdc62",
+   "snapshots/00_landing.json": "b2886417935d1d5ae5c0526a3fdecdb952dddfe1e150c584299c186aa5a4335a",
+   "snapshots/01_cart.json": "21764e635ef0183b61aa904bff0a512ffacf5362b7b095ef380ff8ce9c404c6a",
+   "snapshots/02_payment.json": "118c5d2d5711cc332370496ef56e8bffb8fe9d9c5ae817ed630c044144591b60"
+  }
+ },
+ "certificate": {
+  "certificate_id": "DXC-0CFCCE9081C7",
+  "audit_id": "zipkart-20261202T055505-8344",
+  "target": "zipkart",
+  "display_name": "ZipKart (replica)",
+  "verdict": "FAIL",
+  "grade": "D",
+  "score": 42.6,
+  "patterns": [
+   "basket_sneaking",
+   "confirm_shaming",
+   "disguised_advertisement",
+   "drip_pricing",
+   "false_urgency",
+   "interface_interference",
+   "nagging"
+  ],
+  "bundle_root": "ec77e491061b652f775eac33881d0f0cac79c56c902f5d1d3e7237ca8ee48816",
+  "issued_at": "2026-12-02T05:55:10+00:00",
+  "valid_until": "2027-12-02T05:55:10+00:00",
+  "issuer": "Dark-Pattern X-Ray (independent audit)",
+  "standard": "Consumer Protection (E-Commerce) Rules 2020 as amended in 2026 (yearly dark-pattern self-audit); CCPA Dark Patterns Guidelines 2023",
+  "public_key": "s3QFwmT6TvGI3EoFztkjdTa8Ng5tvPamEOI6MOktWa4=",
+  "signature": "bKq/JoVsH3zt1Bt6vlWjTxGgK3qUuZX/pSoYVCswUxDfYnU8PPQ5oNdlQ8PAVWtJzHB9hMFuhLpd0FzSNhw+Bg==",
+  "payload_canonical": "{\"audit_id\":\"zipkart-20261202T055505-8344\",\"bundle_root\":\"ec77e491061b652f775eac33881d0f0cac79c56c902f5d1d3e7237ca8ee48816\",\"certificate_id\":\"DXC-0CFCCE9081C7\",\"display_name\":\"ZipKart (replica)\",\"grade\":\"D\",\"issued_at\":\"2026-12-02T05:55:10+00:00\",\"issuer\":\"Dark-Pattern X-Ray (independent audit)\",\"patterns\":[\"basket_sneaking\",\"confirm_shaming\",\"disguised_advertisement\",\"drip_pricing\",\"false_urgency\",\"interface_interference\",\"nagging\"],\"score\":42.6,\"standard\":\"Consumer Protection (E-Commerce) Rules 2020 as amended in 2026 (yearly dark-pattern self-audit); CCPA Dark Patterns Guidelines 2023\",\"target\":\"zipkart\",\"valid_until\":\"2027-12-02T05:55:10+00:00\",\"verdict\":\"FAIL\"}"
+ }
+}

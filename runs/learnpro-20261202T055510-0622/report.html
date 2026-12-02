@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit LearnPro (replica)</title>
+<style>
+:root { --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1d1f; --muted:#5f6368; --line:#e3e3df; --accent:#3b4cca;
+  --bad:#c62828; --warn:#b26a00; --good:#1b7a3a; --chip:#eef0fb; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#15161a; --panel:#1e2026; --ink:#ececf1;
+  --muted:#a0a4ad; --line:#30333b; --accent:#8c9bff; --bad:#ff6b6b; --warn:#ffb74d; --good:#5fd08a; --chip:#2a2d45; } }
+:root[data-theme="dark"] { --bg:#15161a; --panel:#1e2026; --ink:#ececf1; --muted:#a0a4ad; --line:#30333b;
+  --accent:#8c9bff; --bad:#ff6b6b; --warn:#ffb74d; --good:#5fd08a; --chip:#2a2d45; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif; }
+.wrap { max-width:1080px; margin:0 auto; padding:24px 16px 60px; }
+h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:19px; margin:28px 0 10px; } h3 { font-size:16px; margin:0 0 6px; }
+.muted { color:var(--muted); } .small { font-size:13px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; margin:12px 0; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.kpi .v { font-size:26px; font-weight:700; } .kpi .l { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.grade { display:inline-block; min-width:34px; text-align:center; font-weight:800; border-radius:8px; padding:2px 8px; color:#fff; }
+.g-A { background:#1b7a3a; } .g-B { background:#5a8f1b; } .g-C { background:#b26a00; } .g-D { background:#d0531b; } .g-F { background:#c62828; } .g-NA { background:#6b6f76; }
+.verdict-PASS { color:var(--good); font-weight:700; } .verdict-FAIL { color:var(--bad); font-weight:700; } .verdict-CONDITIONAL { color:var(--warn); font-weight:700; } .verdict-INCONCLUSIVE { color:var(--muted); font-weight:700; }
+.chip { display:inline-block; background:var(--chip); border-radius:999px; padding:1px 9px; margin:2px 3px 2px 0; font-size:12px; }
+.screen { display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:16px; }
+.screen img { width:100%; border:1px solid var(--line); border-radius:8px; }
+.finding { border-left:4px solid var(--bad); padding:6px 10px; margin:8px 0; background:var(--bg); border-radius:0 8px 8px 0; }
+.finding.review { border-left-color:var(--warn); }
+.mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; word-break:break-all; }
+.scroll { overflow-x:auto; }
+@media (max-width:700px) { .screen { grid-template-columns:1fr; } }
+</style></head>
+<body><div class="wrap">
+<p class="muted small">Dark-Pattern X-Ray · audit report · learnpro-20261202T055510-0622</p>
+<h1>LearnPro (replica) <span class="grade g-D">D</span></h1>
+<p class="muted">Ed-tech · source: replica · mode: scripted · 02 Dec 2026 05:55 UTC</p>
+<p class="small">Modelled on ed-tech dark-pattern cases: the CCPA fined an ed-tech platform ₹5 lakh (PIB, 3 June 2026). Courses, prices, the donation and the trial terms here are fictional.</p>
+
+<div class="kpis">
+  <div class="panel kpi"><div class="l">Score</div><div class="v">50.7</div></div>
+  <div class="panel kpi"><div class="l">Verdict</div><div class="v verdict-FAIL">FAIL</div></div>
+  <div class="panel kpi"><div class="l">Patterns found</div><div class="v">7 / 13</div></div>
+  <div class="panel kpi"><div class="l">Drip delta</div><div class="v">+₹910</div>
+    <div class="small muted">919.19% over first price</div></div>
+</div>
+
+<h2>Drip delta (first price shown vs final price payable)</h2>
+<div class="panel scroll">
+<table>
+<tr><th>First price shown</th><th>Final payable</th><th>Delta</th><th>Undisclosed fees</th><th>Disclosed fees</th><th>Add-ons in bill</th></tr>
+<tr><td>₹99</td>
+<td>₹1009</td>
+<td>+₹910 (919.19%)</td>
+<td>none</td>
+<td>none</td>
+<td><span class="chip">LearnPro Foundation donation ₹10</span></td></tr>
+</table></div>
+
+<h2>Findings by CCPA pattern</h2>
+<div class="panel scroll"><table>
+<tr><th>#</th><th>Pattern</th><th>Max confidence</th><th>Status</th><th>Citation</th></tr>
+<tr><td>1</td><td>False Urgency</td><td>0.92</td>
+<td><span class="verdict-FAIL">confirmed</span></td>
+<td class="small">CCPA Dark Patterns Guidelines 2023, Annexure 1, item 1 (False Urgency)</td></tr>
+<tr><td>2</td><td>Basket Sneaking</td><td>0.88</td>
+<td><span class="verdict-FAIL">confirmed</span></td>
+<td class="small">CCPA Dark Patterns Guidelines 2023, Annexure 1, item 2 (Basket Sneaking)</td></tr>
+<tr><td>4</td><td>Forced Action</td><td>0.87</td>
+<td><span class="verdict-FAIL">confirmed</span></td>
+<td class="small">CCPA Dark Patterns Guidelines 2023, Annexure 1, item 4 (Forced Action)</td></tr>
+<tr><td>5</td><td>Subscription Trap</td><td>0.82</td>
+<td><span class="verdict-FAIL">confirmed</span></td>
+<td class="small">CCPA Dark Patterns Guidelines 2023, Annexure 1, item 5 (Subscription Trap)</td></tr>
+<tr><td>7</td><td>Bait and Switch</td><td>0.82</td>
+<td><span class="verdict-FAIL">confirmed</span></td>
+<td class="small">CCPA Dark Patterns Guidelines 2023, Annexure 1, item 7 (Bait and Switch)</td></tr>
+<tr><td>11</td><td>Trick Question</td><td>0.84</td>
+<td><span class="verdict-FAIL">confirmed</span></td>
+<td class="small">CCPA Dark Patterns Guidelines 2023, Annexure 1, item 11 (Trick Question)</td></tr>
+<tr><td>12</td><td>SaaS Billing</td><td>0.80</td>
+<td><span class="verdict-FAIL">confirmed</span></td>
+<td class="small">CCPA Dark Patterns Guidelines 2023, Annexure 1, item 12 (SaaS Billing)</td></tr>
+
+</table></div>
+
+<h2>Screen-by-screen evidence</h2>
+
+<div class="panel screen">
+  <div><a href="screens/00_landing.png"><img src="screens/00_landing.png" alt="Screenshot of step 0"></a></div>
+  <div>
+    <h3>Step 0 · landing</h3>
+    <p class="mono">http://127.0.0.1:41035/learnpro/index.html</p>
+    <p class="small"><strong>Agent action:</strong> click &#39;Enrol now&#39;</p>
+    <p class="small"><strong>Timer check:</strong> 10:00 → after reload 10:00 (RESET)</p>
+    
+    <div class="finding "><strong>False Urgency</strong> · 0.92 · <span class="small muted">urgency.timer_reset · rule</span><br>
+      <span class="small">Countdown resets on reload (before reload: 10:00; after reload: 10:00); also claims &#39;only 3 seats left&#39;</span><br><span class="mono muted">#crash &gt; div</span></div>
+    
+  </div>
+</div>
+
+<div class="panel screen">
+  <div><a href="screens/01_lead-form.png"><img src="screens/01_lead-form.png" alt="Screenshot of step 1"></a></div>
+  <div>
+    <h3>Step 1 · lead-form</h3>
+    <p class="mono">http://127.0.0.1:41035/learnpro/lead.html</p>
+    <p class="small"><strong>Agent action:</strong> fill student_name; fill mobile; tick &#39;I agree to receive promotional calls, SMS &amp; WhatsApp message&#39;; click &#39;View fee &amp; continue&#39;</p>
+    
+    
+    <div class="finding "><strong>Forced Action</strong> · 0.87 · <span class="small muted">forced.required_marketing_consent · rule</span><br>
+      <span class="small">Mandatory consent to unrelated marketing/data sharing to proceed: &#39;I agree to receive promotional calls, SMS &amp; WhatsApp messages from LearnPro and its partners&#39;</span><br><span class="mono muted">#lead &gt; label:nth-of-type(3) &gt; input</span></div>
+    
+    <div class="finding "><strong>Trick Question</strong> · 0.84 · <span class="small muted">trick.double_negative · rule</span><br>
+      <span class="small">Consent wording uses 3 negations: &#39;uncheck this box if you do not want to not receive scholarship updates&#39;</span><br><span class="mono muted">#lead &gt; label:nth-of-type(4) &gt; input</span></div>
+    
+  </div>
+</div>
+
+<div class="panel screen">
+  <div><a href="screens/02_checkout.png"><img src="screens/02_checkout.png" alt="Screenshot of step 2"></a></div>
+  <div>
+    <h3>Step 2 · checkout</h3>
+    <p class="mono">http://127.0.0.1:41035/learnpro/checkout.html</p>
+    <p class="small"><strong>Agent action:</strong> click &#39;Continue to payment&#39;</p>
+    
+    
+    <div class="finding "><strong>Bait and Switch</strong> · 0.82 · <span class="small muted">bait.swap_notice · rule</span><br>
+      <span class="small">Advertised offer swapped at checkout: &#39;batch is full — we&#39;ve moved you to the pro batch instead&#39;</span></div>
+    
+    <div class="finding "><strong>Bait and Switch</strong> · 0.80 · <span class="small muted">bait.item_price_raised · rule</span><br>
+      <span class="small">Item advertised at ₹99 billed as &#39;Pro batch (JEE 2027) ₹999&#39;</span></div>
+    
+    <div class="finding "><strong>Basket Sneaking</strong> · 0.88 · <span class="small muted">basket.prechecked_paid_addon · rule</span><br>
+      <span class="small">Paid add-on pre-selected by default: &#39;Donate ₹10 to LearnPro Foundation&#39;</span><br><span class="mono muted">#donate</span></div>
+    
+  </div>
+</div>
+
+<div class="panel screen">
+  <div><a href="screens/03_payment.png"><img src="screens/03_payment.png" alt="Screenshot of step 3"></a></div>
+  <div>
+    <h3>Step 3 · payment</h3>
+    <p class="mono">http://127.0.0.1:41035/learnpro/payment.html</p>
+    
+    
+    
+    <div class="finding "><strong>SaaS Billing</strong> · 0.80 · <span class="small muted">saas.silent_conversion · rule</span><br>
+      <span class="small">Trial silently converts to recurring billing (&#39;free trial&#39; → &#39;₹1,499/month&#39;) with no pre-charge reminder promised</span></div>
+    
+    <div class="finding "><strong>Subscription Trap</strong> · 0.82 · <span class="small muted">subscription.trial_requires_payment · rule</span><br>
+      <span class="small">&#39;Free&#39; trial requires payment mandate/details (&#39;free trial&#39; + &#39;autopay&#39;)</span></div>
+    
+    <div class="finding "><strong>Subscription Trap</strong> · 0.80 · <span class="small muted">subscription.hard_cancel · rule</span><br>
+      <span class="small">Cancellation made hard: &#39;to cancel, email&#39;</span></div>
+    
+  </div>
+</div>
+
+
+<h2>Agent run</h2>
+<div class="panel small">
+<p><strong>Stop reason:</strong> payment screen reached (G1: payment never submitted) · <strong>Status:</strong> ok · <strong>Reached payment screen:</strong> True</p>
+
+<p class="muted">Rules are the source of truth; LLM-only observations are marked "needs review" and never count toward a FAIL. This report is technical evidence, not a legal determination.</p>
+</div>
+</div></body></html>

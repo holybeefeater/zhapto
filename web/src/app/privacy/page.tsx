@@ -9,7 +9,7 @@ export default function Privacy() {
   return (
     <section className="wrap page-head" style={{ maxWidth: 820 }}>
       <h1 className="display h1 striped">Privacy policy</h1>
-      <p className="lede muted">Effective 1 December 2026. Applies to the Zhapto browser extension and zhapto.vercel.app.</p>
+      <p className="lede muted">Effective 2 December 2026. Applies to the Zhapto browser extension and zhapto.vercel.app.</p>
 
       <div style={{ display: "grid", gap: 28, marginTop: 24 }}>
         <div style={{ display: "grid", gap: 10 }}>
@@ -27,6 +27,10 @@ export default function Privacy() {
         <div style={{ display: "grid", gap: 10 }}>
           <h2 className="h3">Evidence files</h2>
           <p>When you press &ldquo;Save evidence&rdquo;, the extension saves a screenshot of the visible tab and a JSON file of the findings to your Downloads folder. They stay on your computer unless you choose to share them.</p>
+        </div>
+        <div style={{ display: "grid", gap: 10 }}>
+          <h2 className="h3">Audit walks</h2>
+          <p>If you start an audit walk, each screen you add (a screenshot of the visible tab, the page address and the findings) is kept in your browser&apos;s session storage until you discard the walk or close the browser. &ldquo;Download report&rdquo; saves an HTML report and a JSON file to your Downloads. The screenshots can show your name, phone number and address, so crop them before you share the report. Zhapto never signs in for you and never sees your OTP or payment details.</p>
         </div>
         <div style={{ display: "grid", gap: 10 }}>
           <h2 className="h3">Actions it takes</h2>

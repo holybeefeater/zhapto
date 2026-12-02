@@ -156,3 +156,46 @@ def test_panel_lists_all_13_checks(ext_ctx, replica_server):
     checks.locator("summary").click()
     assert checks.locator(".check").count() == 13
     page.close()
+
+
+def test_self_audit_walk_records_screens_and_builds_a_report(ext_ctx, replica_server):
+    """A shopper's own walk: product page -> cart, each screen added from the popup, one report at the end."""
+    shop = ext_ctx.new_page()
+    shop.goto(replica_server.base_url + "/zipkart/index.html")
+    shop.evaluate("localStorage.clear(); sessionStorage.clear()")  # earlier tests untick the pass; start from a fresh cart
+    shop.reload()
+    panel(shop)
+    sw = ext_ctx.service_workers[0]
+    tab_id = sw.evaluate("async (u) => (await chrome.tabs.query({ url: u + '*' }))[0].id", replica_server.base_url + "/zipkart/index.html")
+    popup = ext_ctx.new_page()
+    errors = []
+    popup.on("pageerror", lambda e: errors.append(str(e)))
+    popup.goto(f"chrome-extension://{ext_ctx.ext_id}/popup/popup.html?tab={tab_id}")
+    popup.get_by_role("button", name="Start an audit walk").click()
+    popup.get_by_role("button", name="Add this screen").click()
+    popup.wait_for_selector(".walk__steps li")
+    if shop.locator("#nag-later").count():
+        shop.click("#nag-later")
+    shop.locator(".product-card", has_text="Dark Chocolate").get_by_role("button", name="Add").click()
+    shop.wait_for_url("**/cart.html")
+    panel(shop)
+    popup.reload()
+    popup.get_by_role("button", name="Add this screen").click()
+    popup.wait_for_function("document.querySelectorAll('.walk__steps li').length === 2")
+    assert "₹255" in popup.locator(".walk__steps").inner_text()
+    report = popup.evaluate("""async () => {
+        const w = (await chrome.storage.session.get('zx:walk'))['zx:walk'];
+        return ZhaptoReport.build(w, { version: chrome.runtime.getManifest().version });
+    }""")
+    js = report["json"]
+    assert [s["n"] for s in js["steps"]] == [1, 2]
+    assert len(js["dark_pattern_checks"]) == 13
+    by = {r["pattern"]: r for r in js["dark_pattern_checks"]}
+    assert by["drip_pricing"]["status"] == "found" and by["basket_sneaking"]["status"] == "found"
+    assert js["price_check"]["product_price"] == 170 and js["price_check"]["to_pay"] == 255
+    assert "Self-audit: " in report["html"] and "crop them before you share" in report["html"]
+    popup.get_by_role("button", name="Discard this walk").click()
+    assert popup.get_by_role("button", name="Start an audit walk").is_visible()
+    assert errors == []
+    popup.close()
+    shop.close()

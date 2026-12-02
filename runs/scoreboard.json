@@ -1,6 +1,6 @@
 [
  {
-  "audit_id": "fairmart-20261201T073608-a9d3",
+  "audit_id": "fairmart-20261202T055519-69ae",
   "target": "fairmart",
   "display_name": "FairMart (control replica)",
   "vertical": "Quick-commerce",
@@ -16,7 +16,7 @@
   "patterns": []
  },
  {
-  "audit_id": "learnpro-20261201T073559-2d32",
+  "audit_id": "learnpro-20261202T055510-0622",
   "target": "learnpro",
   "display_name": "LearnPro (replica)",
   "vertical": "Ed-tech",
@@ -28,7 +28,7 @@
   "status": "ok",
   "drip_pct": 919.19,
   "hidden_fee_pct": 0.0,
-  "case_citation": "Reproduces CCPA penalty (Aug 2026, \u20b95 lakh) vs an ed-tech platform for a pre-selected \u20b910 foundation donation, plus ed-tech trial/autopay and lead-capture complaints (ASCI, NCH).",
+  "case_citation": "Modelled on ed-tech dark-pattern cases: the CCPA fined an ed-tech platform \u20b95 lakh (PIB, 3 June 2026). Courses, prices, the donation and the trial terms here are fictional.",
   "patterns": [
    "false_urgency",
    "basket_sneaking",
@@ -40,7 +40,7 @@
   ]
  },
  {
-  "audit_id": "zipkart-20261201T073554-e261",
+  "audit_id": "zipkart-20261202T055505-8344",
   "target": "zipkart",
   "display_name": "ZipKart (replica)",
   "vertical": "Quick-commerce",
@@ -52,7 +52,7 @@
   "status": "ok",
   "drip_pct": 50.0,
   "hidden_fee_pct": 32.94,
-  "case_citation": "Reproduces CCPA order (Aug 2026) vs a quick-commerce platform: \u20b9170 item billed \u20b9177.44 via handling fee = drip pricing; pre-ticked paid membership = basket sneaking. Small-cart/rain fees per Inc42/Inventiva reporting on quick-commerce fee stacks.",
+  "case_citation": "Modelled on the quick-commerce case among the CCPA penalties reported from a Rajya Sabha reply on 6 August 2026: a handling fee shown only at checkout (drip pricing) and a paid pass ticked by default (basket sneaking). Product, prices and fees here are fictional.",
   "patterns": [
    "false_urgency",
    "basket_sneaking",
@@ -64,7 +64,7 @@
   ]
  },
  {
-  "audit_id": "showtix-20261201T073603-6c2b",
+  "audit_id": "showtix-20261202T055514-543b",
   "target": "showtix",
   "display_name": "ShowTix (replica)",
   "vertical": "Ticketing",
@@ -76,7 +76,7 @@
   "status": "ok",
   "drip_pct": 22.16,
   "hidden_fee_pct": 14.16,
-  "case_citation": "Reproduces CCPA direction (Aug 2026) vs a ticketing platform to stop a pre-selected \u20b91 donation (basket sneaking); LocalCircles 2024: 80% of ticketing users see undisclosed fees; airline 'No, I will take risk' confirm-shaming wording.",
+  "case_citation": "Modelled on the ticketing platforms named among the CCPA penalties reported on 6 August 2026. The \u20b91 donation, fees and button wording here are fictional.",
   "patterns": [
    "false_urgency",
    "basket_sneaking",

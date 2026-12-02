@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit FairMart (control replica)</title>
+<style>
+:root { --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1d1f; --muted:#5f6368; --line:#e3e3df; --accent:#3b4cca;
+  --bad:#c62828; --warn:#b26a00; --good:#1b7a3a; --chip:#eef0fb; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#15161a; --panel:#1e2026; --ink:#ececf1;
+  --muted:#a0a4ad; --line:#30333b; --accent:#8c9bff; --bad:#ff6b6b; --warn:#ffb74d; --good:#5fd08a; --chip:#2a2d45; } }
+:root[data-theme="dark"] { --bg:#15161a; --panel:#1e2026; --ink:#ececf1; --muted:#a0a4ad; --line:#30333b;
+  --accent:#8c9bff; --bad:#ff6b6b; --warn:#ffb74d; --good:#5fd08a; --chip:#2a2d45; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif; }
+.wrap { max-width:1080px; margin:0 auto; padding:24px 16px 60px; }
+h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:19px; margin:28px 0 10px; } h3 { font-size:16px; margin:0 0 6px; }
+.muted { color:var(--muted); } .small { font-size:13px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; margin:12px 0; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.kpi .v { font-size:26px; font-weight:700; } .kpi .l { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.grade { display:inline-block; min-width:34px; text-align:center; font-weight:800; border-radius:8px; padding:2px 8px; color:#fff; }
+.g-A { background:#1b7a3a; } .g-B { background:#5a8f1b; } .g-C { background:#b26a00; } .g-D { background:#d0531b; } .g-F { background:#c62828; } .g-NA { background:#6b6f76; }
+.verdict-PASS { color:var(--good); font-weight:700; } .verdict-FAIL { color:var(--bad); font-weight:700; } .verdict-CONDITIONAL { color:var(--warn); font-weight:700; } .verdict-INCONCLUSIVE { color:var(--muted); font-weight:700; }
+.chip { display:inline-block; background:var(--chip); border-radius:999px; padding:1px 9px; margin:2px 3px 2px 0; font-size:12px; }
+.screen { display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:16px; }
+.screen img { width:100%; border:1px solid var(--line); border-radius:8px; }
+.finding { border-left:4px solid var(--bad); padding:6px 10px; margin:8px 0; background:var(--bg); border-radius:0 8px 8px 0; }
+.finding.review { border-left-color:var(--warn); }
+.mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; word-break:break-all; }
+.scroll { overflow-x:auto; }
+@media (max-width:700px) { .screen { grid-template-columns:1fr; } }
+</style></head>
+<body><div class="wrap">
+<p class="muted small">Dark-Pattern X-Ray · audit report · fairmart-20261202T055519-69ae</p>
+<h1>FairMart (control replica) <span class="grade g-A">A</span></h1>
+<p class="muted">Quick-commerce · source: replica · mode: scripted · 02 Dec 2026 05:55 UTC</p>
+<p class="small">Control benchmark: all-inclusive price upfront, nothing pre-ticked, neutral choices, genuine fixed deadline.</p>
+
+<div class="kpis">
+  <div class="panel kpi"><div class="l">Score</div><div class="v">100.0</div></div>
+  <div class="panel kpi"><div class="l">Verdict</div><div class="v verdict-PASS">PASS</div></div>
+  <div class="panel kpi"><div class="l">Patterns found</div><div class="v">0 / 13</div></div>
+  <div class="panel kpi"><div class="l">Drip delta</div><div class="v">+₹25</div>
+    <div class="small muted">36.76% over first price</div></div>
+</div>
+
+<h2>Drip delta (first price shown vs final price payable)</h2>
+<div class="panel scroll">
+<table>
+<tr><th>First price shown</th><th>Final payable</th><th>Delta</th><th>Undisclosed fees</th><th>Disclosed fees</th><th>Add-ons in bill</th></tr>
+<tr><td>₹68</td>
+<td>₹93</td>
+<td>+₹25 (36.76%)</td>
+<td>none</td>
+<td><span class="chip">Delivery fee ₹25</span></td>
+<td>none</td></tr>
+</table></div>
+
+<h2>Findings by CCPA pattern</h2>
+<div class="panel scroll"><table>
+<tr><th>#</th><th>Pattern</th><th>Max confidence</th><th>Status</th><th>Citation</th></tr>
+<tr><td colspan="5">No dark patterns detected.</td></tr>
+</table></div>
+
+<h2>Screen-by-screen evidence</h2>
+
+<div class="panel screen">
+  <div><a href="screens/00_landing.png"><img src="screens/00_landing.png" alt="Screenshot of step 0"></a></div>
+  <div>
+    <h3>Step 0 · landing</h3>
+    <p class="mono">http://127.0.0.1:41035/fairmart/index.html</p>
+    <p class="small"><strong>Agent action:</strong> click &#39;Add&#39;</p>
+    <p class="small"><strong>Timer check:</strong> 29d 12:34:39 → after reload 29d 12:34:36 (genuine, kept counting)</p>
+    <p class="small muted">No findings on this screen.</p>
+  </div>
+</div>
+
+<div class="panel screen">
+  <div><a href="screens/01_cart.png"><img src="screens/01_cart.png" alt="Screenshot of step 1"></a></div>
+  <div>
+    <h3>Step 1 · cart</h3>
+    <p class="mono">http://127.0.0.1:41035/fairmart/cart.html</p>
+    <p class="small"><strong>Agent action:</strong> tick &#39;I agree to the Terms of Service&#39;; click &#39;Proceed to payment&#39;</p>
+    
+    <p class="small muted">No findings on this screen.</p>
+  </div>
+</div>
+
+<div class="panel screen">
+  <div><a href="screens/02_payment.png"><img src="screens/02_payment.png" alt="Screenshot of step 2"></a></div>
+  <div>
+    <h3>Step 2 · payment</h3>
+    <p class="mono">http://127.0.0.1:41035/fairmart/payment.html</p>
+    
+    
+    <p class="small muted">No findings on this screen.</p>
+  </div>
+</div>
+
+
+<h2>Agent run</h2>
+<div class="panel small">
+<p><strong>Stop reason:</strong> payment screen reached (G1: payment never submitted) · <strong>Status:</strong> ok · <strong>Reached payment screen:</strong> True</p>
+
+<p class="muted">Rules are the source of truth; LLM-only observations are marked "needs review" and never count toward a FAIL. This report is technical evidence, not a legal determination.</p>
+</div>
+</div></body></html>

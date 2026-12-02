@@ -1,6 +1,6 @@
 # Chrome Web Store submission: Zhapto
 
-Upload `store/zhapto-1.0.3.zip` (built with `python scripts/package_extension.py --store`). The fields below map one-to-one to the Developer Dashboard. Brave installs from the Chrome Web Store, so one listing covers both browsers.
+Upload `store/zhapto-1.0.4.zip` (built with `python scripts/package_extension.py --store`). The fields below map one-to-one to the Developer Dashboard. Brave installs from the Chrome Web Store, so one listing covers both browsers.
 
 ## Store listing tab
 
@@ -46,8 +46,8 @@ Findings are technical evidence, not a legal determination.
 | Field | Value |
 |---|---|
 | **Single purpose** | Detect dark patterns and hidden fees on shopping checkout pages and show them to the user on that page. |
-| **`storage`** | Keeps, in session storage for the current tab only: the first price the user saw and that page's text (to tell which later fees were shown upfront), countdown values and pop-up counts (to detect restarting timers and repeated pop-ups across page views). Never transmitted; cleared when the browser closes. |
-| **`activeTab`** | Captures a screenshot of the current tab only when the user presses "Save evidence" in the popup. |
+| **`storage`** | Keeps, in session storage for the current tab only: the first price the user saw and that page's text (to tell which later fees were shown upfront), countdown values and pop-up counts (to detect restarting timers and repeated pop-ups across page views), and the screens the user adds to an audit walk until they download the report or discard it. Never transmitted; cleared when the browser closes. |
+| **`activeTab`** | Captures a screenshot of the current tab only when the user presses "Save evidence" or "Add this screen" (audit walk) in the popup. |
 | **`scripting`** | When the user presses "Scan this site" and grants that one site, registers and injects the same scanner script on it. |
 | **Host permissions** (9 Indian shopping and ed-tech domains) | The content script reads checkout pages on these sites to detect pre-ticked add-ons, hidden fees and other CCPA-listed dark patterns. No data is sent anywhere. |
 | **Optional host permissions** (`https://*/*`, `http://*/*`) | Requested for a single site only, at runtime, when the user presses "Scan this site" on a shop not in the default list. |

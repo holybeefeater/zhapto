@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/scoreboard/", label: "Scoreboard" },
   { href: "/#patterns", label: "Patterns" },
   { href: "/extension/", label: "Extension" },
+  { href: "/self-audit/", label: "Audit a checkout" },
   { href: "/companies/", label: "For companies" },
 ];
 

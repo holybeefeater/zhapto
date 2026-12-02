@@ -4,6 +4,7 @@ import { LineField } from "@/components/LineField";
 import { PrintOnView } from "@/components/PrintOnView";
 import { Grade, Stamp } from "@/components/Marks";
 import { Mark } from "@/components/Logo";
+import { Cite } from "@/components/Cite";
 import { ART, ChocolateArt } from "@/components/ProductArt";
 import { patterns, reportByTarget, rupees, rupees2, scoreboard } from "@/lib/data";
 
@@ -25,7 +26,8 @@ export default function Home() {
               the CCPA banned in 2023 and shows every rupee they hid.
             </p>
             <p className="hero__fact" data-enter="2">
-              August 2026: the CCPA fined Zepto <strong>₹7 lakh</strong> for a ₹170 item billed at <strong>₹177.44</strong> and a pass ticked by default.<a href="#sources" aria-label="Source 1"><sup>1</sup></a>
+              The CCPA fined Zepto <strong>₹7 lakh</strong> for a handling fee that appeared only at checkout and a paid pass ticked
+              by default: one of nine penalties, about ₹20 lakh in all, reported to Parliament in August 2026. <Cite id="penalties-2026" />
             </p>
             <div className="hero__actions" data-enter="3">
               <a className="btn btn--primary" href="/scan/"><ScanLine aria-hidden="true" />Scan a bill screenshot</a>
@@ -106,11 +108,11 @@ export default function Home() {
       </section>
 
       {/* ------------------------------------------------------------------ line field: the scale */}
-      <section className="field" aria-labelledby="scale-h">
+      <section className="linefield" aria-labelledby="scale-h">
         <LineField />
-        <div className="field__copy">
-          <span className="field__num" id="scale-h">48%</span>
-          <p className="lede" style={{ margin: "0 auto" }}>of Indian apps add charges after the price is shown.<a href="#sources" aria-label="Source 3"><sup>3</sup></a> Move through the lines: your eye bends them the way a checkout bends a price.</p>
+        <div className="linefield__copy">
+          <span className="linefield__num" id="scale-h">48%</span>
+          <p className="lede" style={{ margin: "0 auto" }}>of 228 Indian platforms studied added charges after the price was shown. <Cite id="localcircles" /> Move through the lines: your eye bends them the way a checkout bends a price.</p>
         </div>
       </section>
 
@@ -119,7 +121,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section__head">
             <h2 className="display h2" id="patterns-h">Thirteen tricks, illegal since 30 November 2023</h2>
-            <p className="lede muted">Annexure 1 of the CCPA Guidelines. Each has a rule in Zhapto you can read. Point at a name to bring it into focus.</p>
+            <p className="lede muted">Annexure 1 of the CCPA Guidelines. <Cite id="guidelines" /> Each has a rule in Zhapto you can read. Point at a name to bring it into focus.</p>
           </div>
           <ol className="ledger">
             {patterns.map((p) => (
@@ -233,9 +235,9 @@ export default function Home() {
       <section className="section band" aria-labelledby="co-h">
         <div className="wrap band__grid">
           <div style={{ display: "grid", gap: 20 }}>
-            <h2 className="display h2" id="co-h">Rule 4(15) audits for e&#8209;commerce platforms</h2>
+            <h2 className="display h2" id="co-h">Yearly dark-pattern audits for e&#8209;commerce platforms</h2>
             <p className="lede muted">
-              From 1 January 2027 every platform must self-audit for dark patterns each year and display a certificate.<a href="#sources" aria-label="Source 2"><sup>2</sup></a>{" "}
+              From 1 January 2027 every platform must self-audit for dark patterns each year and display a certificate. <Cite id="amendment-2026" />{" "}
               Ours is signed with Ed25519, and anyone can check it against the evidence in their own browser.
             </p>
             <div className="hero__actions">

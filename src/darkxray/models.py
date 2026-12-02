@@ -181,6 +181,6 @@ class Certificate(BaseModel):
     issued_at: str
     valid_until: str
     issuer: str = "Dark-Pattern X-Ray (independent audit)"
-    standard: str = "Consumer Protection (E-Commerce) Rules 2020, Rule 4(15) as amended 2026; CCPA Dark Patterns Guidelines 2023"
+    standard: str = "Consumer Protection (E-Commerce) Rules 2020 as amended in 2026 (yearly dark-pattern self-audit); CCPA Dark Patterns Guidelines 2023"
     public_key: str = ""
     signature: str = ""

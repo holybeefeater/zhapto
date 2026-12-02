@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { AuditRequest } from "@/components/AuditRequest";
 import { Stamp } from "@/components/Marks";
+import { Cite } from "@/components/Cite";
 import { reportByTarget } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Rule 4(15) dark-pattern audits",
+  title: "Yearly dark-pattern audits",
   description: "Annual dark-pattern audits for Indian e-commerce platforms, with a signed certificate anyone can verify against the evidence.",
 };
 
@@ -13,10 +14,10 @@ export default function Companies() {
   return (
     <>
       <section className="wrap page-head">
-        <h1 className="display h1 striped">Dark-pattern audits for Rule 4(15) certificates</h1>
+        <h1 className="display h1 striped">Dark-pattern audits for the yearly compliance certificate</h1>
         <p className="lede muted">
           From 1 January 2027 every e-commerce platform in India must self-audit for dark patterns each year and display a
-          certificate that its platform is free of them.<a href="#sources" aria-label="Source 2"><sup>2</sup></a> We run that audit
+          certificate that it complies. <Cite id="amendment-2026" /> We run that audit
           and sign the result.
         </p>
         <div className="hero__actions"><a className="btn btn--primary" href="#request">Request an audit</a></div>
@@ -32,10 +33,12 @@ export default function Companies() {
             </p>
           </div>
           <dl className="kv" style={{ fontSize: "1rem", alignSelf: "center" }}>
-            <dt>Applies to</dt><dd>Every e-commerce entity under the 2020 Rules</dd>
-            <dt>Deadline</dt><dd>1 January 2027, then yearly</dd>
-            <dt>Standard</dt><dd>CCPA Dark Patterns Guidelines 2023, 13 patterns</dd>
-            <dt>Recent orders</dt><dd>9 platforms fined about ₹20 lakh, August 2026</dd>
+            <dt>Applies to</dt><dd>Every e-commerce entity under the 2020 Rules <Cite id="amendment-2026" /></dd>
+            <dt>Deadline</dt><dd>1 January 2027, then yearly <Cite id="amendment-2026" /></dd>
+            <dt>Standard</dt><dd>CCPA Dark Patterns Guidelines 2023, 13 patterns <Cite id="guidelines" /></dd>
+            <dt>Recent orders</dt><dd>9 platforms fined about ₹20 lakh, Zepto ₹7 lakh of it <Cite id="penalties-2026" /></dd>
+            <dt>Earlier orders</dt><dd>PhysicsWallah ₹5 lakh, McAfee ₹1 lakh <Cite id="orders-june-2026" /></dd>
+            <dt>Advisory</dt><dd>Self-audit within three months, June 2025 <Cite id="advisory-2025" /></dd>
           </dl>
         </div>
       </section>
@@ -59,7 +62,7 @@ export default function Companies() {
             <table className="plans" style={{ minWidth: 720 }}>
               <thead><tr><td /><th scope="col">Annual certificate</th><th scope="col">Pre-launch check</th><th scope="col">Continuous</th></tr></thead>
               <tbody>
-                <tr><th scope="row">For</th><td>The Rule 4(15) yearly audit</td><td>A new checkout, plan or add-on before release</td><td>Platforms that ship weekly</td></tr>
+                <tr><th scope="row">For</th><td>The yearly self-audit under the 2026 amendment</td><td>A new checkout, plan or add-on before release</td><td>Platforms that ship weekly</td></tr>
                 <tr><th scope="row">Flows</th><td>Every purchase flow you run</td><td>The flows that change</td><td>Every flow, re-walked on each release</td></tr>
                 <tr><th scope="row">You receive</th><td>Signed certificate, evidence bundle, public verify page</td><td>Findings report and a re-walk after fixes</td><td>Certificate kept current, alerts on new patterns</td></tr>
                 <tr><th scope="row">Price</th><td>Price on request</td><td>Price on request</td><td>Price on request</td></tr>

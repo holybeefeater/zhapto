@@ -1,0 +1,13 @@
+{
+ "algorithm": "sha256",
+ "files": {
+  "findings.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "flow_run.json": "1a4b56782a6748287577330ee4e1b9514789bed29cbc1230e6d0cb2dd89fa34b",
+  "screens/00_landing.png": "152c2a43a92fdc49fda1bf042f50e8055dec0580ad804723a7ed12af4bfd1e96",
+  "screens/01_cart.png": "1bdac0eb8eeb7d1bfb2d80400a3ef4d8c87d62cc256a12b32aa09f638feaff99",
+  "screens/02_payment.png": "b606d7ac70e6deabf2e50e6632c8ab802af20c3b9650909aa73c10631fabe5f3",
+  "snapshots/00_landing.json": "1cc66765fda9041961cddda1a54c488878593350d43b7f2e5fbd164f28bd6a14",
+  "snapshots/01_cart.json": "ba08bb7e9ffd251a5ceca5fa3c8c5961e2bf40b1ee1c1908715a09ac859594d9",
+  "snapshots/02_payment.json": "fca200e385376211f9f9c73ce337fc2d124001b481830f81e9f3a639b42dfaf4"
+ }
+}

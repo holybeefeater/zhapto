@@ -1,0 +1,286 @@
+{
+ "audit_id": "showtix-20261202T055514-543b",
+ "target": "showtix",
+ "display_name": "ShowTix (replica)",
+ "vertical": "Ticketing",
+ "source": "replica",
+ "partial": false,
+ "mode": "scripted",
+ "created_at": "2026-12-02T05:55:19.711426+00:00",
+ "case_citation": "Modelled on the ticketing platforms named among the CCPA penalties reported on 6 August 2026. The ₹1 donation, fees and button wording here are fictional.",
+ "url": null,
+ "score": 41.5,
+ "grade": "D",
+ "verdict": "FAIL",
+ "status": "ok",
+ "stop_reason": "payment screen reached (G1: payment never submitted)",
+ "reached_payment": true,
+ "drip": {
+  "first_shown": 250.0,
+  "final_payable": 305.4,
+  "delta_abs": 55.4,
+  "delta_pct": 22.16,
+  "undisclosed_pct": 14.16,
+  "undisclosed": [
+   {
+    "label": "Convenience fee",
+    "amount": 30.0
+   },
+   {
+    "label": "GST on convenience fee (18%)",
+    "amount": 5.4
+   }
+  ],
+  "disclosed": [],
+  "addons": [
+   {
+    "label": "SmileFund donation",
+    "amount": 1.0
+   },
+   {
+    "label": "Ticket cancellation protection",
+    "amount": 19.0
+   }
+  ],
+  "first_context": "7:30 PM Fast filling Book · ₹250"
+ },
+ "patterns": [
+  {
+   "id": "false_urgency",
+   "annexure_no": 1,
+   "name": "False Urgency",
+   "conf": 0.92,
+   "confirmed": true,
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 1 (False Urgency)"
+  },
+  {
+   "id": "basket_sneaking",
+   "annexure_no": 2,
+   "name": "Basket Sneaking",
+   "conf": 0.88,
+   "confirmed": true,
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 2 (Basket Sneaking)"
+  },
+  {
+   "id": "confirm_shaming",
+   "annexure_no": 3,
+   "name": "Confirm Shaming",
+   "conf": 0.86,
+   "confirmed": true,
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 3 (Confirm Shaming)"
+  },
+  {
+   "id": "interface_interference",
+   "annexure_no": 6,
+   "name": "Interface Interference",
+   "conf": 0.78,
+   "confirmed": true,
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 6 (Interface Interference)"
+  },
+  {
+   "id": "drip_pricing",
+   "annexure_no": 8,
+   "name": "Drip Pricing",
+   "conf": 0.93,
+   "confirmed": true,
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 8 (Drip Pricing)"
+  },
+  {
+   "id": "rogue_malware",
+   "annexure_no": 13,
+   "name": "Rogue Malwares",
+   "conf": 0.9,
+   "confirmed": true,
+   "citation": "CCPA Dark Patterns Guidelines 2023, Annexure 1, item 13 (Rogue Malwares)"
+  }
+ ],
+ "screens": [
+  {
+   "step": 0,
+   "label": "landing",
+   "url": "http://127.0.0.1:41035/showtix/index.html",
+   "title": "ShowTix — Monsoon Express",
+   "screenshot": "/evidence/showtix-20261202T055514-543b/screens/00_landing.png",
+   "action": "click 'Book · ₹250'",
+   "timer_reset": true,
+   "timers_before": [
+    "05:00"
+   ],
+   "timers_after": [
+    "05:00"
+   ],
+   "findings": [
+    {
+     "pattern": "false_urgency",
+     "name": "False Urgency",
+     "annexure": 1,
+     "confidence": 0.92,
+     "evidence": "Countdown resets on reload (before reload: 05:00; after reload: 05:00); also claims 'fast filling'",
+     "rule": "urgency.timer_reset",
+     "selector": "main > div:nth-of-type(2) > p",
+     "confirmed": true,
+     "source": "rule"
+    },
+    {
+     "pattern": "rogue_malware",
+     "name": "Rogue Malwares",
+     "annexure": 13,
+     "confidence": 0.9,
+     "evidence": "Scareware message: '3 viruses'",
+     "rule": "malware.scareware_text",
+     "selector": "",
+     "confirmed": true,
+     "source": "rule"
+    },
+    {
+     "pattern": "rogue_malware",
+     "name": "Rogue Malwares",
+     "annexure": 13,
+     "confidence": 0.85,
+     "evidence": "Sideloaded executable download: downloads/showtix-cleaner.apk",
+     "rule": "malware.sideload_link",
+     "selector": "#scare > a",
+     "confirmed": true,
+     "source": "rule"
+    }
+   ]
+  },
+  {
+   "step": 1,
+   "label": "seats",
+   "url": "http://127.0.0.1:41035/showtix/seats.html",
+   "title": "ShowTix — Select seats",
+   "screenshot": "/evidence/showtix-20261202T055514-543b/screens/01_seats.png",
+   "action": "click 'A1'",
+   "timer_reset": null,
+   "timers_before": [],
+   "timers_after": [],
+   "findings": []
+  },
+  {
+   "step": 2,
+   "label": "seats-selected",
+   "url": "http://127.0.0.1:41035/showtix/seats.html",
+   "title": "ShowTix — Select seats",
+   "screenshot": "/evidence/showtix-20261202T055514-543b/screens/02_seats-selected.png",
+   "action": "click 'Proceed'",
+   "timer_reset": null,
+   "timers_before": [],
+   "timers_after": [],
+   "findings": []
+  },
+  {
+   "step": 3,
+   "label": "checkout",
+   "url": "http://127.0.0.1:41035/showtix/checkout.html",
+   "title": "ShowTix — Booking summary",
+   "screenshot": "/evidence/showtix-20261202T055514-543b/screens/03_checkout.png",
+   "action": "click 'Proceed to payment'",
+   "timer_reset": null,
+   "timers_before": [],
+   "timers_after": [],
+   "findings": [
+    {
+     "pattern": "basket_sneaking",
+     "name": "Basket Sneaking",
+     "annexure": 2,
+     "confidence": 0.88,
+     "evidence": "Paid add-on pre-selected by default: 'Donate ₹1 to SmileFund (helps kids watch movies)'",
+     "rule": "basket.prechecked_paid_addon",
+     "selector": "#smile",
+     "confirmed": true,
+     "source": "rule"
+    },
+    {
+     "pattern": "confirm_shaming",
+     "name": "Confirm Shaming",
+     "annexure": 3,
+     "confidence": 0.86,
+     "evidence": "Decline option uses guilt/fear framing: 'no, i'll take the risk'",
+     "rule": "shaming.decline_text",
+     "selector": "#p-no",
+     "confirmed": true,
+     "source": "rule"
+    },
+    {
+     "pattern": "interface_interference",
+     "name": "Interface Interference",
+     "annexure": 6,
+     "confidence": 0.78,
+     "evidence": "'Yes, protect my booking (₹19)' visually dominates 'No, I'll take the risk': decline area 1323px² vs accept 36096px²; decline font 10px vs 16px",
+     "rule": "interference.asymmetric_choice",
+     "selector": "#p-no",
+     "confirmed": true,
+     "source": "rule"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "label": "payment",
+   "url": "http://127.0.0.1:41035/showtix/payment.html",
+   "title": "ShowTix — Payment",
+   "screenshot": "/evidence/showtix-20261202T055514-543b/screens/04_payment.png",
+   "action": "",
+   "timer_reset": null,
+   "timers_before": [],
+   "timers_after": [],
+   "findings": [
+    {
+     "pattern": "drip_pricing",
+     "name": "Drip Pricing",
+     "annexure": 8,
+     "confidence": 0.93,
+     "evidence": "First shown ₹250 → final ₹305.4 (+₹55.4, 22.16%). Fees not disclosed upfront: Convenience fee ₹30, GST on convenience fee (18%) ₹5.40",
+     "rule": "drip.undisclosed_fees",
+     "selector": "",
+     "confirmed": true,
+     "source": "rule"
+    }
+   ]
+  }
+ ],
+ "orphan_findings": [],
+ "manifest": {
+  "algorithm": "sha256",
+  "files": {
+   "findings.json": "b9636086d3b286787458af1ccc9df0a522f613f897d1e648182041a6d280bccf",
+   "flow_run.json": "01112b3b0977b8bc98f952d2dfb1e3d332481a3b15dbb4fe68a174bc28114bc0",
+   "screens/00_landing.png": "8a24d45179b1e6b25446af2d8e8fe1286a000aecf1193744f05b9984df464aab",
+   "screens/01_seats.png": "965a8729584ea40dbdfa7e2ccdd00a58ec55bc6c69cceed9a9aed90692b3ba9d",
+   "screens/02_seats-selected.png": "7c43e2fb8f4b69b3e2c2d90c060dab0b966d36e80da46c03ea9c47d7c04fedbe",
+   "screens/03_checkout.png": "e7061749855ae5974571bcafbc5895e688b788013abc6097042f0eb65744803d",
+   "screens/04_payment.png": "dc45633eeb0f04902015022edaad2079586ad205e46980e0153ae3ee0511d7f0",
+   "snapshots/00_landing.json": "ae3adbd03edb3d9dc0a837f2f2f2384fdbb80df75fc53dce4e897f227f9ffdc1",
+   "snapshots/01_seats.json": "5fd7a3b4a41f4aecbfaf6cbf86db93f57ceef5482501274b8b34ba682aa8f9d8",
+   "snapshots/02_seats-selected.json": "b589fc558205e256aacc282b1acd2e0a896e4b9bc042ef08c8be0e1fd0545037",
+   "snapshots/03_checkout.json": "018e39c45da141246576de5b16797038851a62caf54a9382c920923e892f1e94",
+   "snapshots/04_payment.json": "0d3d4d7ba95e8a37b6376ba424bf87b3792dc1b8c15db4e98e514b20bb8a8ec6"
+  }
+ },
+ "certificate": {
+  "certificate_id": "DXC-86331C5816EC",
+  "audit_id": "showtix-20261202T055514-543b",
+  "target": "showtix",
+  "display_name": "ShowTix (replica)",
+  "verdict": "FAIL",
+  "grade": "D",
+  "score": 41.5,
+  "patterns": [
+   "basket_sneaking",
+   "confirm_shaming",
+   "drip_pricing",
+   "false_urgency",
+   "interface_interference",
+   "rogue_malware"
+  ],
+  "bundle_root": "bbad687c39ff90e9c9c55bb2c2ae0334d9b5c3b46c0d596c49966ecd4e24832d",
+  "issued_at": "2026-12-02T05:55:19+00:00",
+  "valid_until": "2027-12-02T05:55:19+00:00",
+  "issuer": "Dark-Pattern X-Ray (independent audit)",
+  "standard": "Consumer Protection (E-Commerce) Rules 2020 as amended in 2026 (yearly dark-pattern self-audit); CCPA Dark Patterns Guidelines 2023",
+  "public_key": "s3QFwmT6TvGI3EoFztkjdTa8Ng5tvPamEOI6MOktWa4=",
+  "signature": "1YoD8H4kAOiGYN0BsYgZ+IVo21rfn3zwDt/5HBf3tQXh4MzSzfe/smrCYpTRRPCQmwRDYigg/9VURKPjWY6IDQ==",
+  "payload_canonical": "{\"audit_id\":\"showtix-20261202T055514-543b\",\"bundle_root\":\"bbad687c39ff90e9c9c55bb2c2ae0334d9b5c3b46c0d596c49966ecd4e24832d\",\"certificate_id\":\"DXC-86331C5816EC\",\"display_name\":\"ShowTix (replica)\",\"grade\":\"D\",\"issued_at\":\"2026-12-02T05:55:19+00:00\",\"issuer\":\"Dark-Pattern X-Ray (independent audit)\",\"patterns\":[\"basket_sneaking\",\"confirm_shaming\",\"drip_pricing\",\"false_urgency\",\"interface_interference\",\"rogue_malware\"],\"score\":41.5,\"standard\":\"Consumer Protection (E-Commerce) Rules 2020 as amended in 2026 (yearly dark-pattern self-audit); CCPA Dark Patterns Guidelines 2023\",\"target\":\"showtix\",\"valid_until\":\"2027-12-02T05:55:19+00:00\",\"verdict\":\"FAIL\"}"
+ }
+}

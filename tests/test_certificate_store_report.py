@@ -107,4 +107,4 @@ def test_certificate_html(tmp_path):
     key = certs.load_or_create_key(tmp_path / "keys")
     c = certs.issue(_report(), _bundle(tmp_path / "run"), key)
     html = render_certificate_html(c)
-    assert c.certificate_id in html and c.bundle_root in html and "Rule 4(15)" in html
+    assert c.certificate_id in html and c.bundle_root in html and "as amended in 2026" in html

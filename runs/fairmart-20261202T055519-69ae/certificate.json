@@ -1,0 +1,17 @@
+{
+ "certificate_id": "DXC-16943DFEFB11",
+ "audit_id": "fairmart-20261202T055519-69ae",
+ "target": "fairmart",
+ "display_name": "FairMart (control replica)",
+ "verdict": "PASS",
+ "grade": "A",
+ "score": 100.0,
+ "patterns": [],
+ "bundle_root": "7f166d5e0e9aa1f7ac9c4d4b9602fae0c608ffed32f7d231b5e8bbac05a9875e",
+ "issued_at": "2026-12-02T05:55:23+00:00",
+ "valid_until": "2027-12-02T05:55:23+00:00",
+ "issuer": "Dark-Pattern X-Ray (independent audit)",
+ "standard": "Consumer Protection (E-Commerce) Rules 2020 as amended in 2026 (yearly dark-pattern self-audit); CCPA Dark Patterns Guidelines 2023",
+ "public_key": "s3QFwmT6TvGI3EoFztkjdTa8Ng5tvPamEOI6MOktWa4=",
+ "signature": "6OQGTHT7XwvDYUdAAPdk01UIfG+InZCNX9VFjZDEQnaEEZUvLlRhY52eSy1BDRhJadMM1MGf578C7IPvybKMBQ=="
+}

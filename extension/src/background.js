@@ -7,7 +7,7 @@ chrome.storage.session.setAccessLevel({ accessLevel: "TRUSTED_AND_UNTRUSTED_CONT
 chrome.runtime.onStartup.addListener(() => chrome.storage.session.setAccessLevel({ accessLevel: "TRUSTED_AND_UNTRUSTED_CONTEXTS" }).catch(() => {}));
 chrome.runtime.onInstalled.addListener(() => {
   chrome.storage.session.setAccessLevel({ accessLevel: "TRUSTED_AND_UNTRUSTED_CONTEXTS" }).catch(() => {});
-  chrome.action.setBadgeBackgroundColor({ color: "#FF3EA5" });
+  chrome.action.setBadgeBackgroundColor({ color: "#FF3B1F" });
 });
 
 const scriptId = (origin) => "zx-site-" + origin.replace(/[^a-z0-9]/gi, "_");
@@ -15,7 +15,7 @@ const scriptId = (origin) => "zx-site-" + origin.replace(/[^a-z0-9]/gi, "_");
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   if (msg?.type === "zx:whoami") { reply({ tabId: sender.tab ? sender.tab.id : null }); return false; }
   if (msg?.type === "zx:badge" && sender.tab) {
-    chrome.action.setBadgeBackgroundColor({ tabId: sender.tab.id, color: msg.count ? "#FF3EA5" : "#22313C" });
+    chrome.action.setBadgeBackgroundColor({ tabId: sender.tab.id, color: msg.count ? "#FF3B1F" : "#0B0B0C" });
     chrome.action.setBadgeText({ tabId: sender.tab.id, text: msg.count ? String(msg.count) : "" });
     return false;
   }

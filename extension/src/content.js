@@ -104,6 +104,7 @@
     state.snap = snap;
     state.plan = planUntick(snap, findings);
     state.checklist = C.build(findings, { source: "page", billSeen: !!bill, productSeen: !!fresh });
+    state.product = fresh ? { price: fresh.price, url: fresh.url } : null;
     render();
     try { chrome.runtime.sendMessage({ type: "zx:badge", count: new Set(findings.map((f) => f.pattern)).size }); } catch { /* reloaded extension */ }
   }
@@ -302,6 +303,13 @@
         url: location.href, title: document.title,
         findings: byPattern(state.findings).map((f) => ({ pattern: f.pattern, no: E.PATTERNS[f.pattern].no, name: E.PATTERNS[f.pattern].name, evidence: f.evidence, confirmed: f.confirmed })),
         bill: state.bill, untick: state.plan.length, marks: state.marks, checklist: state.checklist,
+      });
+    } else if (msg?.type === "zx:step") {
+      // one screen of a self-audit walk: what the shopper sees right now, nothing more
+      reply({
+        url: location.href, title: document.title, at: new Date().toISOString(),
+        checklist: state.checklist, bill: state.bill, product: state.product || null,
+        findings: byPattern(state.findings).map((f) => ({ pattern: f.pattern, no: E.PATTERNS[f.pattern].no, name: E.PATTERNS[f.pattern].name, evidence: f.evidence, confirmed: f.confirmed })),
       });
     } else if (msg?.type === "zx:untick") { untick().then((done) => reply({ done })); return true; }
     else if (msg?.type === "zx:marks") { state.marks = !state.marks; render(); reply({ marks: state.marks }); }

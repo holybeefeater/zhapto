@@ -1,5 +1,5 @@
 // ZipKart replica — FICTIONAL brand. Reproduces patterns from the public CCPA order against a
-// quick-commerce platform (Aug 2026: drip pricing via handling fee + pre-ticked paid membership).
+// quick-commerce case reported 6 Aug 2026 (drip pricing via a handling fee + a pre-ticked paid pass). Prices are fictional.
 const ZK = {
   products: {
     choco: { name: "Choco Delight Bar 100g", price: 145 },

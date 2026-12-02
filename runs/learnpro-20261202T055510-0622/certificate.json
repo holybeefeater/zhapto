@@ -1,0 +1,25 @@
+{
+ "certificate_id": "DXC-F60AD9E28909",
+ "audit_id": "learnpro-20261202T055510-0622",
+ "target": "learnpro",
+ "display_name": "LearnPro (replica)",
+ "verdict": "FAIL",
+ "grade": "D",
+ "score": 50.7,
+ "patterns": [
+  "bait_and_switch",
+  "basket_sneaking",
+  "false_urgency",
+  "forced_action",
+  "saas_billing",
+  "subscription_trap",
+  "trick_question"
+ ],
+ "bundle_root": "e2f2adcdec5b8f661b290c9170bbd70e9abf8136616c76c06af7337b064807e7",
+ "issued_at": "2026-12-02T05:55:14+00:00",
+ "valid_until": "2027-12-02T05:55:14+00:00",
+ "issuer": "Dark-Pattern X-Ray (independent audit)",
+ "standard": "Consumer Protection (E-Commerce) Rules 2020 as amended in 2026 (yearly dark-pattern self-audit); CCPA Dark Patterns Guidelines 2023",
+ "public_key": "s3QFwmT6TvGI3EoFztkjdTa8Ng5tvPamEOI6MOktWa4=",
+ "signature": "l8m4jONNXFX7eswy8R26SnrQ3o10OwSEseEENZlpcHWlToS9VVG+aXff2NvNBftr4ZZv+nKgP02ndQR24WwUDQ=="
+}

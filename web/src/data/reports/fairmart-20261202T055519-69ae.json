@@ -1,0 +1,109 @@
+{
+ "audit_id": "fairmart-20261202T055519-69ae",
+ "target": "fairmart",
+ "display_name": "FairMart (control replica)",
+ "vertical": "Quick-commerce",
+ "source": "replica",
+ "partial": false,
+ "mode": "scripted",
+ "created_at": "2026-12-02T05:55:23.584987+00:00",
+ "case_citation": "Control benchmark: all-inclusive price upfront, nothing pre-ticked, neutral choices, genuine fixed deadline.",
+ "url": null,
+ "score": 100.0,
+ "grade": "A",
+ "verdict": "PASS",
+ "status": "ok",
+ "stop_reason": "payment screen reached (G1: payment never submitted)",
+ "reached_payment": true,
+ "drip": {
+  "first_shown": 68.0,
+  "final_payable": 93.0,
+  "delta_abs": 25.0,
+  "delta_pct": 36.76,
+  "undisclosed_pct": 0.0,
+  "undisclosed": [],
+  "disclosed": [
+   {
+    "label": "Delivery fee",
+    "amount": 25.0
+   }
+  ],
+  "addons": [],
+  "first_context": "Toned Milk 1L ₹68 + delivery fee ₹25 = ₹93 all-inclusive Add"
+ },
+ "patterns": [],
+ "screens": [
+  {
+   "step": 0,
+   "label": "landing",
+   "url": "http://127.0.0.1:41035/fairmart/index.html",
+   "title": "FairMart — honest groceries",
+   "screenshot": "/evidence/fairmart-20261202T055519-69ae/screens/00_landing.png",
+   "action": "click 'Add'",
+   "timer_reset": false,
+   "timers_before": [
+    "29d 12:34:39"
+   ],
+   "timers_after": [
+    "29d 12:34:36"
+   ],
+   "findings": []
+  },
+  {
+   "step": 1,
+   "label": "cart",
+   "url": "http://127.0.0.1:41035/fairmart/cart.html",
+   "title": "FairMart — Cart",
+   "screenshot": "/evidence/fairmart-20261202T055519-69ae/screens/01_cart.png",
+   "action": "tick 'I agree to the Terms of Service'; click 'Proceed to payment'",
+   "timer_reset": null,
+   "timers_before": [],
+   "timers_after": [],
+   "findings": []
+  },
+  {
+   "step": 2,
+   "label": "payment",
+   "url": "http://127.0.0.1:41035/fairmart/payment.html",
+   "title": "FairMart — Payment",
+   "screenshot": "/evidence/fairmart-20261202T055519-69ae/screens/02_payment.png",
+   "action": "",
+   "timer_reset": null,
+   "timers_before": [],
+   "timers_after": [],
+   "findings": []
+  }
+ ],
+ "orphan_findings": [],
+ "manifest": {
+  "algorithm": "sha256",
+  "files": {
+   "findings.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "flow_run.json": "1a4b56782a6748287577330ee4e1b9514789bed29cbc1230e6d0cb2dd89fa34b",
+   "screens/00_landing.png": "152c2a43a92fdc49fda1bf042f50e8055dec0580ad804723a7ed12af4bfd1e96",
+   "screens/01_cart.png": "1bdac0eb8eeb7d1bfb2d80400a3ef4d8c87d62cc256a12b32aa09f638feaff99",
+   "screens/02_payment.png": "b606d7ac70e6deabf2e50e6632c8ab802af20c3b9650909aa73c10631fabe5f3",
+   "snapshots/00_landing.json": "1cc66765fda9041961cddda1a54c488878593350d43b7f2e5fbd164f28bd6a14",
+   "snapshots/01_cart.json": "ba08bb7e9ffd251a5ceca5fa3c8c5961e2bf40b1ee1c1908715a09ac859594d9",
+   "snapshots/02_payment.json": "fca200e385376211f9f9c73ce337fc2d124001b481830f81e9f3a639b42dfaf4"
+  }
+ },
+ "certificate": {
+  "certificate_id": "DXC-16943DFEFB11",
+  "audit_id": "fairmart-20261202T055519-69ae",
+  "target": "fairmart",
+  "display_name": "FairMart (control replica)",
+  "verdict": "PASS",
+  "grade": "A",
+  "score": 100.0,
+  "patterns": [],
+  "bundle_root": "7f166d5e0e9aa1f7ac9c4d4b9602fae0c608ffed32f7d231b5e8bbac05a9875e",
+  "issued_at": "2026-12-02T05:55:23+00:00",
+  "valid_until": "2027-12-02T05:55:23+00:00",
+  "issuer": "Dark-Pattern X-Ray (independent audit)",
+  "standard": "Consumer Protection (E-Commerce) Rules 2020 as amended in 2026 (yearly dark-pattern self-audit); CCPA Dark Patterns Guidelines 2023",
+  "public_key": "s3QFwmT6TvGI3EoFztkjdTa8Ng5tvPamEOI6MOktWa4=",
+  "signature": "6OQGTHT7XwvDYUdAAPdk01UIfG+InZCNX9VFjZDEQnaEEZUvLlRhY52eSy1BDRhJadMM1MGf578C7IPvybKMBQ==",
+  "payload_canonical": "{\"audit_id\":\"fairmart-20261202T055519-69ae\",\"bundle_root\":\"7f166d5e0e9aa1f7ac9c4d4b9602fae0c608ffed32f7d231b5e8bbac05a9875e\",\"certificate_id\":\"DXC-16943DFEFB11\",\"display_name\":\"FairMart (control replica)\",\"grade\":\"A\",\"issued_at\":\"2026-12-02T05:55:23+00:00\",\"issuer\":\"Dark-Pattern X-Ray (independent audit)\",\"patterns\":[],\"score\":100.0,\"standard\":\"Consumer Protection (E-Commerce) Rules 2020 as amended in 2026 (yearly dark-pattern self-audit); CCPA Dark Patterns Guidelines 2023\",\"target\":\"fairmart\",\"valid_until\":\"2027-12-02T05:55:23+00:00\",\"verdict\":\"PASS\"}"
+ }
+}

@@ -1,4 +1,4 @@
-"""Tamper-evident evidence bundle + Ed25519-signed audit certificate (Rule 4(15) style).
+"""Tamper-evident evidence bundle + Ed25519-signed audit certificate (for the yearly self-audit under the 2026 E-Commerce amendment).
 
 * manifest.json = SHA-256 of every evidence file (screens, DOM snapshots, flow run, findings).
 * bundle_root   = SHA-256 of the canonical manifest JSON.

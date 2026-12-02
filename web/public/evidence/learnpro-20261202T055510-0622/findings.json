@@ -1,0 +1,92 @@
+[
+ {
+  "pattern": "false_urgency",
+  "confidence": 0.92,
+  "evidence": "Countdown resets on reload (before reload: 10:00; after reload: 10:00); also claims 'only 3 seats left'",
+  "step": 0,
+  "selector": "#crash > div",
+  "rule": "urgency.timer_reset",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "forced_action",
+  "confidence": 0.87,
+  "evidence": "Mandatory consent to unrelated marketing/data sharing to proceed: 'I agree to receive promotional calls, SMS & WhatsApp messages from LearnPro and its partners'",
+  "step": 1,
+  "selector": "#lead > label:nth-of-type(3) > input",
+  "rule": "forced.required_marketing_consent",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "trick_question",
+  "confidence": 0.84,
+  "evidence": "Consent wording uses 3 negations: 'uncheck this box if you do not want to not receive scholarship updates'",
+  "step": 1,
+  "selector": "#lead > label:nth-of-type(4) > input",
+  "rule": "trick.double_negative",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "bait_and_switch",
+  "confidence": 0.82,
+  "evidence": "Advertised offer swapped at checkout: 'batch is full \u2014 we've moved you to the pro batch instead'",
+  "step": 2,
+  "selector": "",
+  "rule": "bait.swap_notice",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "bait_and_switch",
+  "confidence": 0.8,
+  "evidence": "Item advertised at \u20b999 billed as 'Pro batch (JEE 2027) \u20b9999'",
+  "step": 2,
+  "selector": "",
+  "rule": "bait.item_price_raised",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "basket_sneaking",
+  "confidence": 0.88,
+  "evidence": "Paid add-on pre-selected by default: 'Donate \u20b910 to LearnPro Foundation'",
+  "step": 2,
+  "selector": "#donate",
+  "rule": "basket.prechecked_paid_addon",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "saas_billing",
+  "confidence": 0.8,
+  "evidence": "Trial silently converts to recurring billing ('free trial' \u2192 '\u20b91,499/month') with no pre-charge reminder promised",
+  "step": 3,
+  "selector": "",
+  "rule": "saas.silent_conversion",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "subscription_trap",
+  "confidence": 0.82,
+  "evidence": "'Free' trial requires payment mandate/details ('free trial' + 'autopay')",
+  "step": 3,
+  "selector": "",
+  "rule": "subscription.trial_requires_payment",
+  "source": "rule",
+  "needs_review": false
+ },
+ {
+  "pattern": "subscription_trap",
+  "confidence": 0.8,
+  "evidence": "Cancellation made hard: 'to cancel, email'",
+  "step": 3,
+  "selector": "",
+  "rule": "subscription.hard_cancel",
+  "source": "rule",
+  "needs_review": false
+ }
+]

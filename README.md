@@ -1,6 +1,6 @@
 # Dark-Pattern X-Ray (`darkxray`)
 
-A computer-use agent that walks checkout flows on Indian quick-commerce, ed-tech and ticketing apps. It records every screen and classifies it against the **13 dark patterns in Annexure 1 of the CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023**. It also measures the **drip delta**, the gap between the first price shown and the final price payable, and issues a tamper-evident, Ed25519-signed audit certificate in the style of **Rule 4(15) of the E-Commerce (Amendment) Rules, 2026**.
+A computer-use agent that walks checkout flows on Indian quick-commerce, ed-tech and ticketing apps. It records every screen and classifies it against the **13 dark patterns in Annexure 1 of the CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023**. It also measures the **drip delta**, the gap between the first price shown and the final price payable, and issues a tamper-evident, Ed25519-signed audit certificate in the style of **the 2026 yearly self-audit rule of the E-Commerce (Amendment) Rules, 2026**.
 
 * PRD and technical spec: [`SPEC.md`](SPEC.md)
 * Proof of delivery (tests, coverage, accuracy matrix, tamper demo, live crawl): [`EVIDENCE.md`](EVIDENCE.md)
