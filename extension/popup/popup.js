@@ -47,7 +47,7 @@ function checksHtml(rows) {
   if (!rows || !rows.length) return "";
   const n = (k) => rows.filter((r) => r.status === k).length;
   return `<details class="checks"><summary>All 13 CCPA checks <span>${n("found")} found · ${n("check")} to check · ${13 - n("found") - n("check")} clear</span></summary>
-    <ol class="checks__list">${rows.map((r) => `<li class="check check--${r.status}"><span class="check__no">${String(r.annexure).padStart(2, "0")}</span>
+    <p class="checks__key">Found: a rule matched clearly. Check this: it looks like it, you confirm. Not seen: nothing on this page.</p><ol class="checks__list">${rows.map((r) => `<li class="check check--${r.status}"><span class="check__no">${String(r.annexure).padStart(2, "0")}</span>
       <span><b>${esc(r.name)}</b> <span class="check__status">${STATUS_TEXT[r.status]}</span>
       <span class="ev">${esc(r.evidence.length ? r.evidence[0].text : r.limit || "Checked: " + r.checked)}</span></span></li>`).join("")}</ol></details>`;
 }
@@ -65,6 +65,7 @@ function renderStatus(tab, s) {
     <div class="site"><b>${esc(s.title || new URL(tab.url).hostname)}</b><span>${esc(s.url)}</span></div>
     ${b && b.base != null ? `<div class="meter"><span class="muted">Items → to pay</span><span class="big">${money(b.base)} → <span class="${b.extra > 0 ? "hl" : ""}">${money(b.total)}</span></span><span class="muted">${hidden ? `${money(hidden)} in fees was not on the product page` : b.extra > 0 ? `+${money(b.extra)} in fees and add-ons` : "Nothing charged on top of the items"}</span></div>` : ""}
     ${count ? `<ul>${s.findings.map((f) => `<li><span class="no ${f.confirmed ? "" : "no--review"}">${String(f.no).padStart(2, "0")}</span><span><b>${esc(f.name)}</b><span class="ev">${esc(f.evidence)}</span></span></li>`).join("")}</ul>` : `<p class="pad muted">No dark patterns found on this page.</p>`}
+    ${s.adBlocker ? `<p class="pad adnote">An ad blocker is on. Sponsored listings it hides cannot be checked, so row 09 may miss them.</p>` : ""}
     ${checksHtml(s.checklist)}
     <section class="walk" id="walk" aria-label="Audit walk"></section>
     <div class="actions">

@@ -68,10 +68,21 @@ async function ocr(blob: Blob, onProgress: (p: number) => void) {
   return { text: data.text as string, lines };
 }
 
+/** What each status means, shown wherever the 13 rows are. */
+export function StatusKey() {
+  return (
+    <dl className="statuskey" aria-label="What the statuses mean">
+      <div><dt><span className="checklist__status checklist__status--found">Found</span></dt><dd>A rule matched clearly, like a paid add-on that was already ticked or a fee missing from the product page.</dd></div>
+      <div><dt><span className="checklist__status checklist__status--check">Check this</span></dt><dd>It looks like the pattern, but only you can confirm it: whether &ldquo;3 left&rdquo; is true, or whether you chose an add-on.</dd></div>
+      <div><dt><span className="checklist__status">Not seen</span></dt><dd>Checked, and nothing showed up on these screens. Not proof the app is clean: add more screens to check more.</dd></div>
+    </dl>
+  );
+}
+
 export function Scanner() {
   const [shots, setShots] = useState<Shot[]>([]);
   const [result, setResult] = useState<Analysis | null>(null);
-  const [lines, setLines] = useState<Line[]>([]);
+  const [billLines, setBillLines] = useState<Line[][]>([]);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
   const [note, setNote] = useState("");
@@ -95,7 +106,7 @@ export function Scanner() {
       }
     }
     const a = analyse(done.map((s) => ({ name: s.name, text: s.text || "", lines: s.lines })));
-    setResult(a); setLines(a.lines); setBusy(false); setProgress(0);
+    setResult(a); setBillLines(a.bills.map((b) => b.lines)); setBusy(false); setProgress(0);
     requestAnimationFrame(() => document.getElementById("scan-result")?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }, []);
 
@@ -113,12 +124,16 @@ export function Scanner() {
     })();
   }, [run]);
 
-  const bill = result ? (lines === result.lines ? result.bill : recompute(lines)) : null;
-  const edited = result && lines !== result.lines;
-  const adds = bill ? bill.consistent : false;
+  // one slip per order: each screenshot with its own total is its own bill
+  const slips = result ? result.bills.map((b, k) => {
+    const lines = billLines[k] || b.lines;
+    const edited = lines !== b.lines;
+    return { ...b, lines, edited, bill: edited ? recompute(lines) : b.bill };
+  }) : [];
+  const edited = slips.some((x) => x.edited);
 
-  function edit(i: number, patch: Partial<Line>) {
-    setLines((cur) => cur.map((l, j) => (j === i ? { ...l, ...patch } : l)));
+  function edit(k: number, i: number, patch: Partial<Line>) {
+    setBillLines((cur) => cur.map((ls, kk) => (kk !== k ? ls : ls.map((l, j) => (j === i ? { ...l, ...patch } : l)))));
   }
 
   async function saveEvidence() {
@@ -130,9 +145,9 @@ export function Scanner() {
       // 1. the 13 patterns, one row each: found, to check, clear or not checked yet, with what was checked
       dark_pattern_checks: result.checklist,
       // 2. the money, separately: items against the amount to pay
-      price_check: bill && { items: bill.base, to_pay: bill.total, on_top_of_items: bill.extra, adds_up: bill.consistent,
-        fees: bill.fees.map((f) => ({ label: f.label, amount: f.amount })), add_ons: bill.addons.map((f) => ({ label: f.label, amount: f.amount })), discount: bill.discount },
-      lines: lines.map(({ label, amount, kind }) => ({ label, amount, kind })),
+      price_check: slips.map(({ names, bill, lines }) => bill && { screenshots: names, items: bill.base, to_pay: bill.total, on_top_of_items: bill.extra, adds_up: bill.consistent,
+          lines: lines.map(({ label, amount, kind }) => ({ label, amount, kind })),
+          fees: bill.fees.map((f) => ({ label: f.label, amount: f.amount })), add_ons: bill.addons.map((f) => ({ label: f.label, amount: f.amount })), discount: bill.discount }),
       findings: result.findings.map((f) => ({ pattern: f.pattern, annexure: E.PATTERNS[f.pattern].no, name: E.PATTERNS[f.pattern].name, evidence: f.evidence, needs_review: !f.confirmed })),
       images, note: "Read from screenshots on the user's phone. Technical evidence, not a legal finding.",
     };
@@ -145,21 +160,30 @@ export function Scanner() {
 
   async function share() {
     const flags = result ? result.checklist.filter((r) => r.status === "found" || r.status === "check").map((r) => `${String(r.annexure).padStart(2, "0")} ${r.name}`) : [];
-    if (!bill) {
+    const read = slips.filter((x) => x.bill);
+    if (!read.length) {
       const text = `Zhapto checked these screenshots against the 13 CCPA dark patterns: ${flags.length ? flags.join(", ") : "nothing flagged"}.`;
       try { if (navigator.share) await navigator.share({ title: "Checked by Zhapto", text }); else { await navigator.clipboard.writeText(text); setNote("Summary copied."); } } catch { /* closed */ }
       return;
     }
-    const fees = [...bill.fees, ...bill.addons].map((f) => `${f.label} ${money(f.amount ?? null)}`).join(", ");
-    const text = `Zhapto read this bill: items ${money(bill.base)}, to pay ${money(bill.total)}` +
-      (bill.extra ? ` (${money(bill.extra)} on top: ${fees})` : "") + `. CCPA dark patterns: ${flags.length ? flags.join(", ") : "nothing flagged"}.`;
+    const one = (b: NonNullable<(typeof read)[number]["bill"]>) => {
+      const fees = [...b.fees, ...b.addons].map((f) => `${f.label} ${money(f.amount ?? null)}`).join(", ");
+      return `items ${money(b.base)}, to pay ${money(b.total)}` + (b.extra ? ` (${money(b.extra)} on top: ${fees})` : "");
+    };
+    const text = (read.length === 1 ? `Zhapto read this bill: ${one(read[0].bill!)}` : `Zhapto read ${read.length} bills: ${read.map((x, k) => `order ${k + 1}, ${one(x.bill!)}`).join("; ")}`) +
+      `. CCPA dark patterns: ${flags.length ? flags.join(", ") : "nothing flagged"}.`;
     try {
       if (navigator.share) await navigator.share({ title: "Bill read by Zhapto", text });
       else { await navigator.clipboard.writeText(text); setNote("Summary copied."); }
     } catch { /* the person closed the share sheet */ }
   }
 
-  function reset() { shots.forEach((s) => URL.revokeObjectURL(s.url)); setShots([]); setResult(null); setLines([]); setNote(""); }
+  function reset() {
+    shots.forEach((s) => URL.revokeObjectURL(s.url));
+    setShots([]); setResult(null); setBillLines([]); setNote("");
+    // back to the top, where the next screenshots are chosen
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
 
   const pick = (list: FileList | null) => list && run(Array.from(list), Array.from(list).map((f) => f.name));
 
@@ -194,31 +218,42 @@ export function Scanner() {
 
       {result && (
         <section id="scan-result" className="scan-result" aria-label="What Zhapto read">
-          {bill ? (
-            <div className="receipt scan-slip">
-              <div className="receipt__head"><b>Bill as read</b><span>{shots.length} screenshot{shots.length > 1 ? "s" : ""} · read on this phone</span></div>
-              <div className={`scan-check ${adds ? "scan-check--ok" : "scan-check--bad"}`}>
-                {adds ? <CheckCircle2 aria-hidden="true" /> : <TriangleAlert aria-hidden="true" />}
-                <span>{adds ? (edited ? "Adds up after your edits." : "Adds up: every line was checked against the total.") : "These lines do not add up to the total. Check the highlighted amounts, or add the screenshot that shows the rest of the bill."}</span>
-              </div>
-              <ol className="scan-lines">
-                {lines.map((l, i) => (
-                  <li key={i} className={`scan-line scan-line--${l.kind}`}>
-                    <label className="sr-only" htmlFor={`amt-${i}`}>Amount for {l.label}</label>
-                    <span className="scan-line__label">{l.label}</span>
-                    <select aria-label={`What ${l.label} is`} value={l.kind} onChange={(e) => edit(i, { kind: e.target.value })}>
-                      {KINDS.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
-                    </select>
-                    <input id={`amt-${i}`} inputMode="decimal" value={l.amount} onChange={(e) => edit(i, { amount: Number(e.target.value.replace(/[^\d.-]/g, "")) || 0 })} />
-                  </li>
-                ))}
-              </ol>
-              <hr />
-              <div className="receipt__row"><span>Items</span><span>{money(bill.base)}</span></div>
-              {bill.extra != null && <div className={`receipt__row ${bill.extra > 0 ? "receipt__row--hl" : ""}`}><span>On top of the items</span><span>{bill.extra > 0 ? "+" : ""}{money(bill.extra)}</span></div>}
-              <div className="receipt__row receipt__row--total"><span>To pay</span><span>{money(bill.total)}</span></div>
-              {result.undisclosed.length > 0 && <div className="receipt__note receipt__note--hl">Not on the product page: {result.undisclosed.map((f) => f.label).join(", ")}</div>}
-              {bill.fees.length > 0 && !result.productSeen && <div className="receipt__note">Add a product-page screenshot to check which fees it showed.</div>}
+          {slips.length ? (
+            <div className="scan-slips">
+              {slips.length > 1 && <p className="small muted scan-slips__note">{slips.length} separate orders in these screenshots. Each is read on its own and never added to another.</p>}
+              {slips.map((x, k) => {
+                const bill = x.bill;
+                const adds = bill ? bill.consistent : false;
+                return (
+                  <div className="receipt scan-slip" key={k}>
+                    <div className="receipt__head"><b>{slips.length > 1 ? `Order ${k + 1} as read` : "Bill as read"}</b><span>{x.names.join(", ")} · read on this phone</span></div>
+                    <div className={`scan-check ${adds ? "scan-check--ok" : "scan-check--bad"}`}>
+                      {adds ? <CheckCircle2 aria-hidden="true" /> : <TriangleAlert aria-hidden="true" />}
+                      <span>{adds ? (x.edited ? "Adds up after your edits." : "Adds up: every line was checked against the total.") : "These lines do not add up to the total. Check the highlighted amounts, or add the screenshot that shows the rest of the bill."}</span>
+                    </div>
+                    <ol className="scan-lines">
+                      {x.lines.map((l, i) => (
+                        <li key={i} className={`scan-line scan-line--${l.kind}`}>
+                          <label className="sr-only" htmlFor={`amt-${k}-${i}`}>Amount for {l.label}</label>
+                          <span className="scan-line__label">{l.label}</span>
+                          <select aria-label={`What ${l.label} is`} value={l.kind} onChange={(e) => edit(k, i, { kind: e.target.value })}>
+                            {KINDS.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+                          </select>
+                          <input id={`amt-${k}-${i}`} inputMode="decimal" value={l.amount} onChange={(e) => edit(k, i, { amount: Number(e.target.value.replace(/[^\d.-]/g, "")) || 0 })} />
+                        </li>
+                      ))}
+                    </ol>
+                    {bill && (<>
+                      <hr />
+                      <div className="receipt__row"><span>Items</span><span>{money(bill.base)}</span></div>
+                      {bill.extra != null && <div className={`receipt__row ${bill.extra > 0 ? "receipt__row--hl" : ""}`}><span>On top of the items</span><span>{bill.extra > 0 ? "+" : ""}{money(bill.extra)}</span></div>}
+                      <div className="receipt__row receipt__row--total"><span>To pay</span><span>{money(bill.total)}</span></div>
+                      {x.undisclosed.length > 0 && <div className="receipt__note receipt__note--hl">Not on the product page: {x.undisclosed.map((f) => f.label).join(", ")}</div>}
+                      {bill.fees.length > 0 && !result.productSeen && <div className="receipt__note">Add a product-page screenshot to check which fees it showed.</div>}
+                    </>)}
+                  </div>
+                );
+              })}
             </div>
           ) : (
             <p className="notice">No bill in these screenshots, so there is no price check. The 13 dark-pattern checks below still ran. For the price check, add the screen that shows &ldquo;To pay&rdquo; or &ldquo;Grand total&rdquo;.</p>
@@ -229,6 +264,7 @@ export function Scanner() {
             <p className="small muted">
               {(() => { const n = (k: string) => result.checklist.filter((r) => r.status === k).length; return `${n("found")} found · ${n("check")} to check · ${n("clear")} not seen${n("not_read") ? ` · ${n("not_read")} not checked yet` : ""}`; })()}
             </p>
+            <StatusKey />
             <ol className="checklist" aria-labelledby="checks-h">
               {result.checklist.map((r) => (
                 <li key={r.pattern} className={`checklist__row checklist__row--${r.status}`}>

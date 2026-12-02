@@ -151,15 +151,28 @@ export function recompute(lines) {
 export function analyse(screens) {
   const billScreens = screens.filter((s) => parseLines(s.text).some((l) => l.kind === "total"));
   const productScreens = screens.filter((s) => !billScreens.includes(s));
-  const seen = new Set();
-  const lines = [];
+  // Every screenshot with a total is its own order. Two screenshots of the same order (same total, overlapping lines)
+  // are merged; two different orders are never added together.
+  const groups = [];
   for (const s of billScreens) {
-    for (const l of billBlock(parseLines(s.text))) {
-      const key = l.label.toLowerCase() + "|" + l.token;
-      if (!seen.has(key)) { seen.add(key); lines.push(l); }
+    const block = billBlock(parseLines(s.text));
+    if (!block.length) continue;
+    const total = block[block.length - 1];
+    const labels = new Set(block.map((l) => l.label.toLowerCase()));
+    const same = groups.find((g) => g.total.token === total.token &&
+      [...labels].filter((x) => g.labels.has(x)).length >= Math.min(labels.size, g.labels.size) / 2);
+    if (same) {
+      for (const l of block) {
+        const key = l.label.toLowerCase() + "|" + l.token;
+        if (!same.keys.has(key)) { same.keys.add(key); same.lines.splice(same.lines.length - 1, 0, l); labels.forEach((x) => same.labels.add(x)); }
+      }
+      same.names.push(s.name);
+    } else {
+      groups.push({ names: [s.name], total, labels, keys: new Set(block.map((l) => l.label.toLowerCase() + "|" + l.token)), lines: [...block] });
     }
   }
-  const solved = lines.length ? solveBill(lines) : { lines: [], bill: null, consistent: false, checked: false };
+  const bills = groups.map((g) => ({ names: g.names, ...solveBill(g.lines) }));
+  const solved = bills[0] || { lines: [], bill: null, consistent: false, checked: false };
   const productText = productScreens.map((s) => s.text).join("\n");
   const allText = screens.map((s) => s.text).join("\n");
 
@@ -170,23 +183,29 @@ export function analyse(screens) {
       .map((t, i) => ({ idx: i, tag: "button", text: t, label: "", aria_label: "", visible: true, clickable: true, attrs: {}, classes: "", href: "" })),
   };
   const findings = E.runScreen(pseudo).filter((f) => ["false_urgency", "confirm_shaming", "forced_action", "subscription_trap", "bait_and_switch", "saas_billing", "rogue_malware"].includes(f.pattern));
-  const { undisclosed, disclosed, finding } = E.billFinding(pseudo, solved.bill, productText);
-  // A screenshot of a listing or deals page may not show the item that was bought, so from pictures this is
-  // something to check, not a proven drip. The live extension, which sees the actual product page, can confirm it.
-  if (finding && solved.consistent) findings.push({ ...finding, confidence: Math.min(finding.confidence, 0.65), confirmed: false, needs_review: true,
-    evidence: `${finding.evidence}. Check that the other screenshot is the page where you chose the item.` });
-  for (const a of solved.bill ? solved.bill.addons : []) {
-    findings.push({ pattern: "basket_sneaking", confidence: 0.6, needs_review: true, confirmed: false, rule: "scan.addon_in_bill",
-      evidence: `'${a.label}' (₹${a.amount}) is in the bill. If you did not choose it, it was added for you.` });
-  }
+  const undisclosed = [], disclosed = [];
+  bills.forEach((b, k) => {
+    const r = E.billFinding(pseudo, b.bill, productText);
+    b.undisclosed = r.undisclosed; b.disclosed = r.disclosed;
+    undisclosed.push(...r.undisclosed); disclosed.push(...r.disclosed);
+    const which = bills.length > 1 ? `Order ${k + 1}: ` : "";
+    // A screenshot of a listing or deals page may not show the item that was bought, so from pictures this is
+    // something to check, not a proven drip. The live extension, which sees the actual product page, can confirm it.
+    if (r.finding && b.consistent) findings.push({ ...r.finding, confidence: Math.min(r.finding.confidence, 0.65), confirmed: false, needs_review: true,
+      evidence: `${which}${r.finding.evidence}. Check that the other screenshot is the page where you chose the item.` });
+    for (const a of b.bill ? b.bill.addons : []) {
+      findings.push({ pattern: "basket_sneaking", confidence: 0.6, needs_review: true, confirmed: false, rule: "scan.addon_in_bill",
+        evidence: `${which}'${a.label}' (₹${a.amount}) is in the bill. If you did not choose it, it was added for you.` });
+    }
+  });
   // the rest of the 13: stock counters, unlabelled promotions, prompts that repeat, tiny "Not now" buttons
   const seenEv = new Set(findings.map((f) => f.pattern + "|" + f.evidence));
   const extra = [...C.textFindings(allText, { source: "screenshot" }), ...C.repeatFindings(screens), ...C.sizeFindings(screens)];
   if (!extra.some((f) => f.pattern === "nagging") && !findings.some((f) => f.pattern === "nagging")) extra.push(...C.promptFindings(allText));
   for (const f of extra) if (!seenEv.has(f.pattern + "|" + f.evidence)) { seenEv.add(f.pattern + "|" + f.evidence); findings.push(f); }
-  const checklist = C.build(findings, { source: "screenshot", billSeen: !!solved.bill, billUnreadable: !!solved.bill && !solved.consistent, productSeen: productScreens.length > 0 });
+  const checklist = C.build(findings, { source: "screenshot", billSeen: bills.length > 0, billUnreadable: bills.length > 0 && bills.every((b) => !b.consistent), productSeen: productScreens.length > 0 });
   return {
-    ...solved, findings, checklist, undisclosed, disclosed, productSeen: productScreens.length > 0,
+    ...solved, bills, findings, checklist, undisclosed, disclosed, productSeen: productScreens.length > 0,
     screens: screens.map((s) => ({ name: s.name, isBill: billScreens.includes(s) })),
   };
 }

@@ -109,6 +109,7 @@ not a legal finding and not a signed audit certificate. <b>The screenshots may s
 <h2>Price check</h2>${priceHtml}
 
 <h2>All 13 CCPA dark patterns</h2>
+<p class="muted"><b>Found</b>: a rule matched clearly, like a paid add-on already ticked. <b>Check this</b>: it looks like the pattern, but only you can confirm it. <b>Not seen</b>: checked, and nothing showed up on the screens you added; not proof the app is clean. <b>Not checked</b>: a screen it needs was not added.</p>
 <table><tbody>${checks.map((r) => `<tr><td class="no">${String(r.annexure).padStart(2, "0")}</td><td><b>${esc(r.name)}</b>
 ${r.evidence.length ? r.evidence.map((e) => `<p class="ev"><b>Step ${e.step}:</b> ${esc(e.text)}</p>`).join("") : `<p class="ev muted">${esc(r.limit || "Checked: " + (r.checked || ""))}</p>`}</td>
 <td><span class="st st--${r.status}">${WORD[r.status]}</span></td></tr>`).join("")}</tbody></table>

@@ -9,7 +9,7 @@ declare const C: {
   repeatFindings(screens: { text: string }[]): Finding[];
   promptFindings(text: string): Finding[];
   sizeFindings(screens: { lines?: OcrLine[] }[]): Finding[];
-  build(findings: Finding[], ctx?: { source?: "page" | "screenshot"; billSeen?: boolean; billUnreadable?: boolean; productSeen?: boolean }): CheckRow[];
+  build(findings: Finding[], ctx?: { source?: "page" | "screenshot"; billSeen?: boolean; billUnreadable?: boolean; productSeen?: boolean; adBlocker?: boolean }): CheckRow[];
   STATUS_TEXT: Record<CheckRow["status"], string>;
 };
 export default C;

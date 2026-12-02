@@ -125,9 +125,9 @@ export default function Home() {
           </div>
           <ol className="ledger">
             {patterns.map((p) => (
-              <li className="ledger__row" key={p.id} tabIndex={0}>
+              <li className="ledger__row" key={p.id}>
                 <span className="ledger__no" aria-hidden="true">{String(p.annexure).padStart(2, "0")}</span>
-                <span className="ledger__name">{p.name}</span>
+                <a className="ledger__name" href={`/patterns/#${p.id}`}>{p.name}</a>
                 <span className="ledger__def">{p.definition}</span>
                 <span className="ledger__sig">{p.signals.join(" · ")}</span>
               </li>

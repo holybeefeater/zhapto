@@ -50,6 +50,24 @@
     sset("product", { text: (document.body.innerText || "").slice(0, 30000), price: near ? E.parseInr(near.text) : null, url: location.href, at: Date.now() });
   }, true);
 
+  // ---------------------------------------------------------------- ad blocker
+  // An ad blocker hides sponsored listings before Zhapto can read them, so the "disguised advertisement" check
+  // would be incomplete. Detect cosmetic filtering with a bait element the common filter lists hide.
+  async function detectAdBlocker() {
+    const bait = document.createElement("div");
+    bait.className = "ad ads adsbox ad-banner ad-placement sponsored-ad textAd banner_ad";
+    bait.setAttribute("data-zx-bait", "");
+    bait.setAttribute("aria-hidden", "true");
+    bait.style.cssText = "position:absolute!important;left:-10000px!important;top:-10000px!important;width:10px;height:10px;pointer-events:none;";
+    bait.innerHTML = "&nbsp;";
+    (document.body || document.documentElement).appendChild(bait);
+    await new Promise((r) => setTimeout(r, 350));
+    const cs = getComputedStyle(bait);
+    const hidden = !bait.isConnected || bait.offsetHeight === 0 || cs.display === "none" || cs.visibility === "hidden";
+    bait.remove();
+    return hidden;
+  }
+
   // ---------------------------------------------------------------- scanning
   async function scan() {
     let snap;
@@ -103,7 +121,7 @@
     state.bill = bill ? { ...bill, undisclosed, disclosed, product_seen: !!fresh } : null;
     state.snap = snap;
     state.plan = planUntick(snap, findings);
-    state.checklist = C.build(findings, { source: "page", billSeen: !!bill, productSeen: !!fresh });
+    state.checklist = C.build(findings, { source: "page", billSeen: !!bill, productSeen: !!fresh, adBlocker: state.adBlocker });
     state.product = fresh ? { price: fresh.price, url: fresh.url } : null;
     render();
     try { chrome.runtime.sendMessage({ type: "zx:badge", count: new Set(findings.map((f) => f.pattern)).size }); } catch { /* reloaded extension */ }
@@ -235,11 +253,13 @@
     const nFound = rows.filter((r) => r.status === "found").length, nCheck = rows.filter((r) => r.status === "check").length;
     const checks = rows.length ? `<details class="checks"${state.checksOpen ? " open" : ""}>
         <summary>All 13 CCPA checks <span class="mono">${nFound} found · ${nCheck} to check · ${13 - nFound - nCheck} clear</span></summary>
+        <p class="checks__key">Found: a rule matched clearly. Check this: it looks like it, you confirm. Not seen: nothing on this page.</p>
         <ol class="checks__list">${rows.map((r) => `<li class="check check--${r.status}">
           <span class="check__no">${String(r.annexure).padStart(2, "0")}</span>
           <span class="check__body"><b>${esc(r.name)}</b><span class="check__status">${esc(C.STATUS_TEXT[r.status])}</span>
           <span class="ev">${esc(r.evidence.length ? r.evidence[0].text : r.limit || "Checked: " + r.checked)}</span></span></li>`).join("")}</ol>
       </details>` : "";
+    const adNote = state.adBlocker ? `<p class="adnote small">An ad blocker is on. Sponsored listings it hides cannot be checked, so row 09 may miss them.</p>` : "";
     panelEl.dataset.collapsed = String(state.collapsed);
     panelEl.innerHTML = `
       <header class="head">
@@ -249,6 +269,7 @@
       </header>
       <div class="body">
         ${meter}
+        ${adNote}
         ${items}
         ${checks}
         <footer class="foot">
@@ -302,7 +323,7 @@
       reply({
         url: location.href, title: document.title,
         findings: byPattern(state.findings).map((f) => ({ pattern: f.pattern, no: E.PATTERNS[f.pattern].no, name: E.PATTERNS[f.pattern].name, evidence: f.evidence, confirmed: f.confirmed })),
-        bill: state.bill, untick: state.plan.length, marks: state.marks, checklist: state.checklist,
+        bill: state.bill, untick: state.plan.length, marks: state.marks, checklist: state.checklist, adBlocker: !!state.adBlocker,
       });
     } else if (msg?.type === "zx:step") {
       // one screen of a self-audit walk: what the shopper sees right now, nothing more
@@ -322,6 +343,7 @@
         dark_pattern_checks: state.checklist,
         // 2. the money: items against the amount to pay, separately from the pattern checks
         price_check: state.bill,
+        browser: { ad_blocker_active: !!state.adBlocker },
         findings: state.findings.map(({ idx, ...f }) => ({ ...f, name: E.PATTERNS[f.pattern].name, annexure: E.PATTERNS[f.pattern].no })),
         page_data: { line_items: s.line_items || [], dialogs: s.dialogs || [], timers: s.timers || [] },
         note: "Captured locally by the Zhapto extension. Technical evidence, not a legal finding.",
@@ -345,6 +367,7 @@
 
   (async () => {
     try { const r = await chrome.runtime.sendMessage({ type: "zx:whoami" }); if (r && r.tabId != null) tabId = String(r.tabId); } catch { /* keep default */ }
+    state.adBlocker = await detectAdBlocker();
     await scan();
     mo.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true, attributeFilter: ["checked", "class", "style", "hidden", "aria-checked", "disabled"] });
     // late-loading modals and SPA content

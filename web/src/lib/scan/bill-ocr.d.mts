@@ -1,10 +1,11 @@
 import type { Bill, Finding } from "../engine";
 import type { CheckRow, OcrLine } from "../checklist";
 export type Line = { label: string; token: string; options: number[]; kind: string; amount: number; row: number };
+export type SolvedBill = { names: string[]; lines: Line[]; bill: Bill | null; consistent: boolean; checked: boolean; undisclosed: { label: string; amount?: number | null }[]; disclosed: { label: string; amount?: number | null }[] };
 export type Analysis = {
   lines: Line[]; bill: Bill | null; consistent: boolean; checked: boolean; findings: Finding[];
   undisclosed: { label: string; amount?: number | null }[]; disclosed: { label: string; amount?: number | null }[];
-  checklist: CheckRow[]; productSeen: boolean; screens: { name: string; isBill: boolean }[];
+  bills: SolvedBill[]; checklist: CheckRow[]; productSeen: boolean; screens: { name: string; isBill: boolean }[];
 };
 export function cleanLine(raw: string): string;
 export function readings(token: string): number[];

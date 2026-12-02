@@ -17,7 +17,7 @@ export function Footer() {
               <li><a href="/extension/">Chrome and Brave extension</a></li>
               <li><a href="/self-audit/">Audit a checkout with your account</a></li>
               <li><a href="/companies/">Yearly audits for companies</a></li>
-              <li><a href="/#patterns">The 13 patterns</a></li>
+              <li><a href="/patterns/">The 13 patterns, with examples</a></li>
             </ul>
           </div>
           <div>

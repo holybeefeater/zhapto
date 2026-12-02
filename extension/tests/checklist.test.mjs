@@ -110,3 +110,10 @@ test("sale clocks are read from screenshots only, and an honest clock with a fix
   assert.ok(!kinds(C.textFindings(clock, { source: "page" })).includes("false_urgency"), "the engine reloads live countdowns instead");
   assert.ok(!kinds(C.textFindings("Festive sale ends in 23:10:04 (31 Dec, 23:59 IST)", { source: "screenshot" })).includes("false_urgency"));
 });
+
+test("with an ad blocker on, the disguised-advertisement row says it may miss hidden listings", () => {
+  const on = C.build([], { source: "page", adBlocker: true }).find((r) => r.pattern === "disguised_advertisement");
+  const off = C.build([], { source: "page" }).find((r) => r.pattern === "disguised_advertisement");
+  assert.match(on.limit, /ad blocker is on/);
+  assert.equal(off.limit, null);
+});

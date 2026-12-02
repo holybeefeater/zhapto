@@ -165,7 +165,7 @@
     page: {},
   };
 
-  /** 13 rows, in Annexure order. ctx: { source: "page" | "screenshot", billSeen, productSeen } */
+  /** 13 rows, in Annexure order. ctx: { source: "page" | "screenshot", billSeen, productSeen, billUnreadable, adBlocker } */
   function build(findings, ctx = {}) {
     const source = ctx.source === "screenshot" ? "screenshot" : "page";
     const byPattern = new Map();
@@ -177,6 +177,7 @@
       const fs = (byPattern.get(key) || []).sort((a, b) => b.confidence - a.confidence);
       let status = fs.some((f) => f.confirmed) ? "found" : fs.length ? "check" : "clear";
       let note = LIMITS[source][key] || null;
+      if (key === "disguised_advertisement" && ctx.adBlocker) note = "An ad blocker is on in this browser. Sponsored listings it hides cannot be checked, so this row may miss them.";
       if (key === "drip_pricing" && status === "clear") {
         if (ctx.billSeen && ctx.billUnreadable) { status = "not_read"; note = "The bill did not add up as read, so fees could not be checked. Correct the amounts above, or add a clearer screenshot."; }
         else if (!ctx.billSeen) { status = "not_read"; note = source === "page" ? "No bill on this page yet; it is checked at the cart." : "No bill in these screenshots; add the cart or payment screen."; }

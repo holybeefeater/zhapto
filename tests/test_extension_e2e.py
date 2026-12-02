@@ -199,3 +199,19 @@ def test_self_audit_walk_records_screens_and_builds_a_report(ext_ctx, replica_se
     assert errors == []
     popup.close()
     shop.close()
+
+
+def test_ad_blocker_is_detected_and_explained(ext_ctx, replica_server):
+    """Cosmetic ad filtering (as uBlock, AdGuard or Brave Shields apply it) makes the panel warn about row 09."""
+    page = ext_ctx.new_page()
+    page.add_init_script("""document.addEventListener('DOMContentLoaded', () => {
+        const s = document.createElement('style'); s.textContent = '.adsbox, .ad-banner { display: none !important; }';
+        document.head.appendChild(s); });""")
+    page.goto(replica_server.base_url + "/fairmart/index.html")
+    p = panel(page)
+    assert "An ad blocker is on" in p.inner_text()
+    page.close()
+    clean = ext_ctx.new_page()
+    clean.goto(replica_server.base_url + "/fairmart/index.html")
+    assert "An ad blocker is on" not in panel(clean).inner_text()
+    clean.close()

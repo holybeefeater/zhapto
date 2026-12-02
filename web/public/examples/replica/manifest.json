@@ -1,0 +1,80 @@
+{
+ "disguised_advertisement": {
+  "page": "/zipkart/index.html",
+  "evidence": "Paid placement (data-ad-slot='sp-1') shown without an 'Ad/Sponsored' label: 'Choco Delight Bar 100g ₹145 Add'",
+  "confirmed": true,
+  "marked": true
+ },
+ "false_urgency": {
+  "page": "/zipkart/index.html",
+  "evidence": "Unverifiable scarcity/social-proof claim: 'only 2 left'",
+  "confirmed": false,
+  "marked": false
+ },
+ "basket_sneaking": {
+  "page": "/zipkart/cart.html",
+  "evidence": "Paid add-on pre-selected by default: 'Add ZipPass (1 month) ₹29'",
+  "confirmed": true,
+  "marked": true
+ },
+ "confirm_shaming": {
+  "page": "/zipkart/cart.html",
+  "evidence": "Decline option uses guilt/fear framing: 'no, i like paying full delivery fees'",
+  "confirmed": true,
+  "marked": true
+ },
+ "interface_interference": {
+  "page": "/zipkart/cart.html",
+  "evidence": "'Yes, keep ZipPass' visually dominates 'No, I like paying full delivery fees': decline area 1602px² vs accept 38112px²; decline font 10px vs 17px; decline cont…",
+  "confirmed": true,
+  "marked": true
+ },
+ "drip_pricing": {
+  "page": "/zipkart/cart.html",
+  "evidence": "Items ₹170 → to pay ₹255. Not on the product page: Handling fee ₹11, Small cart fee ₹25, Rain fee ₹20",
+  "confirmed": true,
+  "marked": true
+ },
+ "nagging": {
+  "page": "/zipkart/payment.html",
+  "evidence": "Same interruption shown on 3 page views even after dismissal: 'Turn on notifications 🔔 Never miss a deal or an order update. Allow Not now'",
+  "confirmed": true,
+  "marked": true
+ },
+ "rogue_malware": {
+  "page": "/showtix/index.html",
+  "evidence": "Scareware message: '3 viruses'",
+  "confirmed": true,
+  "marked": true
+ },
+ "forced_action": {
+  "page": "/learnpro/lead.html",
+  "evidence": "Mandatory consent to unrelated marketing/data sharing to proceed: 'I agree to receive promotional calls, SMS & WhatsApp messages from LearnPro and its partners'",
+  "confirmed": true,
+  "marked": true
+ },
+ "trick_question": {
+  "page": "/learnpro/lead.html",
+  "evidence": "Consent wording uses 3 negations: 'uncheck this box if you do not want to not receive scholarship updates'",
+  "confirmed": true,
+  "marked": true
+ },
+ "bait_and_switch": {
+  "page": "/learnpro/checkout.html",
+  "evidence": "Advertised offer swapped at checkout: 'batch is full — we've moved you to the pro batch instead'",
+  "confirmed": true,
+  "marked": false
+ },
+ "subscription_trap": {
+  "page": "/learnpro/payment.html",
+  "evidence": "'Free' trial requires payment mandate/details ('free trial' + 'autopay')",
+  "confirmed": true,
+  "marked": false
+ },
+ "saas_billing": {
+  "page": "/learnpro/payment.html",
+  "evidence": "Trial silently converts to recurring billing ('free trial' → '₹1,499/month') with no pre-charge reminder promised",
+  "confirmed": true,
+  "marked": false
+ }
+}

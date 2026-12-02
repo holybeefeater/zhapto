@@ -116,3 +116,23 @@ test("a dark-mode bill with swallowed digits and a promo note still adds up", ()
   assert.equal(a.consistent, true);
   assert.deepEqual(a.lines.map((l) => `${l.label}=${l.amount}`), ["Items total=119", "Handling charge=10", "Delivery charge=35", "Grand total=164"]);
 });
+
+test("two different orders in two screenshots are read as two bills, never added together", () => {
+  const a = analyse([
+    { name: "order-1", text: "Bill details\nItem Total 101\nDelivery Fee 235\nHandling Fee 215\nTo Pay 151" },
+    { name: "order-2", text: "Bill details\nItem Total 180\nHandling Fee 5\nTo Pay 185" },
+  ]);
+  assert.equal(a.bills.length, 2);
+  assert.deepEqual(a.bills.map((b) => [b.consistent, b.bill.base, b.bill.extra, b.bill.total]), [[true, 101, 50, 151], [true, 180, 5, 185]]);
+  assert.deepEqual(a.bills[0].lines.map((l) => l.amount), [101, 35, 15, 151], "'235' and '215' are ₹35 and ₹15 with the ₹ read as 2");
+});
+
+test("two screenshots of the same order are merged into one bill", () => {
+  const a = analyse([
+    { name: "top", text: "Bill details\nItem total ₹170\nHandling fee ₹11\nSmall cart fee ₹25\nTo pay ₹206" },
+    { name: "again", text: "Item total ₹170\nHandling fee ₹11\nSmall cart fee ₹25\nTo pay ₹206" },
+  ]);
+  assert.equal(a.bills.length, 1);
+  assert.equal(a.bills[0].names.length, 2);
+  assert.equal(a.consistent, true);
+});

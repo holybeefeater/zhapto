@@ -7,7 +7,7 @@ import { Wordmark } from "./Logo";
 const LINKS = [
   { href: "/scan/", label: "Scan a bill" },
   { href: "/scoreboard/", label: "Scoreboard" },
-  { href: "/#patterns", label: "Patterns" },
+  { href: "/patterns/", label: "Patterns" },
   { href: "/extension/", label: "Extension" },
   { href: "/self-audit/", label: "Audit a checkout" },
   { href: "/companies/", label: "For companies" },
@@ -23,7 +23,7 @@ export function Nav() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
-  const current = (href: string) => (href !== "/#patterns" && path?.startsWith(href.replace(/\/$/, "")) ? "page" : undefined);
+  const current = (href: string) => (path?.startsWith(href.replace(/\/$/, "")) ? "page" : undefined);
 
   return (
     <header className="nav">

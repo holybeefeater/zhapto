@@ -478,3 +478,35 @@ a.compare__row:hover { background: var(--ink); color: var(--paper); }
 .walkthrough__fig img { width: 100%; display: block; border: 2px solid var(--ink); background: var(--paper); box-shadow: 8px 8px 0 -2px var(--void), 8px 8px 0 0 var(--ink); }
 .walkthrough__fig figcaption { font: 500 .72rem/1.4 var(--f-data); color: var(--bone-dim); }
 @media (max-width: 860px) { .walkthrough__step, .walkthrough__step:not(:has(figure)) { grid-template-columns: 48px minmax(0, 1fr); } .walkthrough__fig { grid-column: 1 / -1; } .walkthrough__no { font-size: 1.8rem; } }
+
+/* status key + multiple slips */
+.statuskey { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 8px 0 14px; border: 2px solid var(--ink); background: var(--paper); }
+.statuskey > div { padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+.statuskey > div + div { border-left: 1px solid var(--ink); }
+.statuskey dt { margin: 0; } .statuskey dd { margin: 0; font-size: .86rem; color: var(--bone-dim); }
+.statuskey .checklist__status { margin-left: 0; }
+.checklist__status--found { background: var(--riso); border-color: var(--riso); color: var(--paper); }
+.checklist__status--check { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+@media (max-width: 720px) { .statuskey { grid-template-columns: 1fr; } .statuskey > div + div { border-left: 0; border-top: 1px solid var(--ink); } }
+.scan-slips { display: grid; gap: 28px; align-content: start; }
+.scan-slips__note { margin: 0; }
+
+/* ---------------- 13-pattern example gallery */
+.examples { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.example { padding: 40px 0; border-bottom: 2px solid var(--ink); scroll-margin-top: calc(var(--nav-h) + 12px); display: grid; gap: 24px; }
+.example__head { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 20px; align-items: start; }
+.example__no { font: 900 3rem/.85 var(--f-display); font-stretch: 150%; background: var(--stripe); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.example__def { margin: 8px 0 4px; font-size: 1.08rem; max-width: 70ch; }
+.example__sig { margin: 0; }
+.example__figs { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 28px; align-items: start; }
+.example__fig { margin: 0; display: grid; gap: 10px; position: relative; }
+.example__fig img { width: 100%; display: block; border: 2px solid var(--ink); background: var(--paper); max-height: 760px; object-fit: contain; object-position: top; }
+.example__fig figcaption { display: grid; gap: 6px; font-size: .94rem; }
+.example__fig figcaption p { margin: 0; }
+.example__tag { justify-self: start; font: 600 .7rem/1 var(--f-data); text-transform: uppercase; letter-spacing: .05em; padding: 5px 7px; border: 1.5px solid var(--ink); background: var(--paper); }
+.example__tag--real { background: var(--ink); color: var(--paper); }
+.example__slot { min-height: 220px; border: 2px dashed var(--bone-dim); display: grid; place-content: center; gap: 6px; padding: 24px; text-align: center; background: repeating-linear-gradient(90deg, transparent 0 6px, rgb(11 11 12 / .04) 6px 8px); }
+.example__slot p { margin: 0; }
+.statuskey { margin-top: 24px; }
+@media (max-width: 860px) { .example__figs { grid-template-columns: 1fr; } .example__head { grid-template-columns: 56px minmax(0, 1fr); } .example__no { font-size: 2rem; } }
+a.ledger__name { text-decoration: none; }
