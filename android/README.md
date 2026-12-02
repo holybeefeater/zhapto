@@ -13,14 +13,25 @@ reader (`node scripts/build_android_core.mjs`; `web/tests/android-core.test.mjs`
 has **no internet permission** (ML Kit's network permissions are removed in the manifest); text recognition runs in
 Google Play services on the phone.
 
+## Editions
+
+| Edition | Live reader | Where it goes |
+|---|---|---|
+| `lite` | no | The download on /android/. Play Protect's enhanced fraud protection (India) blocks sideloaded apps that declare an accessibility service; Lite declares none, so it installs. |
+| `full` | yes | Google Play only, after the accessibility declaration is approved. |
+
 ## Build and test
 
 ```bash
 echo "sdk.dir=$ANDROID_HOME" > local.properties
-./gradlew testDebugUnitTest assembleDebug lintDebug
+./gradlew testLiteDebugUnitTest testFullDebugUnitTest lintLiteRelease lintFullRelease
+# signed builds: the release keystore is kept outside the repository
+export ZHAPTO_KEYSTORE=/path/to/zhapto-release.jks ZHAPTO_KEYSTORE_PASSWORD=...
+./gradlew assembleLiteRelease bundleFullRelease
 ```
 
-`app/build/outputs/apk/debug/app-debug.apk` is the test build published at `/zhapto-android.apk`.
+`app/build/outputs/apk/lite/release/app-lite-release.apk` is published at `/zhapto-android.apk`.
+Keep the keystore: every update must be signed with the same key (or enrol it in Play App Signing as the upload key).
 
 ## Before Google Play
 

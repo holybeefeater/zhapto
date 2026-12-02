@@ -64,6 +64,9 @@ class BubbleService : Service() {
         return START_NOT_STICKY
     }
 
+    // Lint misreads the lite flavour's manifest overlay; the merged manifest declares foregroundServiceType="mediaProjection"
+    // (checked with `aapt2 dump xmltree` on both APKs).
+    @SuppressLint("ForegroundServiceType")
     private fun startInForeground() {
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel(CHANNEL, getString(R.string.bubble_channel), NotificationManager.IMPORTANCE_LOW))

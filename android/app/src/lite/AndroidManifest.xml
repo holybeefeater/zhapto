@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lite edition: no accessibility service, so the APK can be installed from a download. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <service android:name=".LiveReaderService" tools:node="remove" />
+        <activity android:name=".DisclosureActivity" tools:node="remove" />
+    </application>
+</manifest>

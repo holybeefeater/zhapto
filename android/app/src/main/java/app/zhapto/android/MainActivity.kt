@@ -41,6 +41,11 @@ class MainActivity : Activity() {
             root.addView(Ui.button(this, "Start the bubble", primary = true) { startBubble() })
         }
 
+        if (BuildConfig.FLAVOR == "lite") {
+            root.addView(Ui.rule(this))
+            root.addView(Ui.label(this, "02 · Live reader"))
+            root.addView(Ui.body(this, "Not in this download. Android blocks downloaded apps that use the accessibility permission it needs, so the live reader will come with the Google Play version.", dim = true))
+        } else {
         root.addView(Ui.rule(this))
         root.addView(Ui.label(this, "02 · Live reader"))
         val on = liveReaderOn()
@@ -49,6 +54,7 @@ class MainActivity : Activity() {
         root.addView(Ui.button(this, if (on) "Turn it off in Accessibility settings" else "Read what it does, then turn it on", primary = !on) {
             if (on) startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) else startActivity(Intent(this, DisclosureActivity::class.java))
         })
+        }
 
         root.addView(Ui.rule(this))
         root.addView(Ui.label(this, "03 · Share screenshots"))
@@ -70,6 +76,7 @@ class MainActivity : Activity() {
     }
 
     private fun liveReaderOn(): Boolean {
+        if (BuildConfig.FLAVOR == "lite") return false
         val am = getSystemService(AccessibilityManager::class.java)
         val me = ComponentName(this, LiveReaderService::class.java).flattenToString()
         return am.getEnabledAccessibilityServiceList(android.accessibilityservice.AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
